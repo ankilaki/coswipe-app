@@ -1,0 +1,25 @@
+import {create} from 'zustand'; 
+
+export const useSignUpStore = create((set) => ({
+    firstName: '', 
+    lastName: '', 
+    email: '', 
+    phone: '', 
+    password: '',
+    setFirstName: (s:string) => set(() => ({firstName: s})), 
+    setLastName:  (s:string) => set(() => ({lastName: s})), 
+    setEmail:  (s:string) => set(() => ({email: s})), 
+    setPhone:  (s:string) => set(() => ({phone: s})), 
+    setPassword:  (s:string) => set(() => ({password: s})),  
+}))
+
+export const useUserStore = create((set) => ({
+    userData: null,
+    token: null, 
+    userId: null, 
+    setUser: (userId:string|null, token:string|null, userData:object|null) => set(() => ({
+        userData, 
+        token, 
+        userId
+    }))
+}))
