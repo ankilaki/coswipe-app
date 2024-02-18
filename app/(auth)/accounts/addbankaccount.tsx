@@ -17,7 +17,7 @@ export default function AddBankAccount() {
     async function handlePress() {
         try {
             setLoading(true)
-            const response = await getLinkToken(token);
+            const response = await getLinkToken(token, "bank");
             console.log(response)
             setLinkToken(response.link_token)
             setLoading(false)

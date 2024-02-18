@@ -24,7 +24,7 @@ export default function TabLayout() {
    
   React.useEffect(() => {
     if (userData && !userData.bankAccessToken) {
-      router.navigate("/(auth)/accounts/addbankaccount")
+      router.navigate("/(auth)/accounts/addcardaccount")
     }
   }, [userData])
 
