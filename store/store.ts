@@ -23,3 +23,19 @@ export const useUserStore = create((set) => ({
         userId
     }))
 }))
+
+export const useDataStore = create((set) => ({
+    groupData: null, 
+    setGroupData: (data:Object|null) => set(() => ({
+        groupData: data
+    })),
+    transactionData: null, 
+    setTransactionData: (data:Object|null) => set(() => ({
+        transactionData: data
+    })),
+    splitData: null, 
+    setSplitData: (data:Object|null) => set(() => ({
+        splitData: data
+    })),
+
+}))

@@ -4,46 +4,25 @@ import { signOut } from 'firebase/auth';
 import EditScreenInfo from '@/components/EditScreenInfo';
 import { Text, View } from '@/components/Themed';
 import { router } from 'expo-router';
-import { useUserStore } from '@/store/store';
+import { useDataStore, useUserStore } from '@/store/store';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { QuerySnapshot, collection, doc, onSnapshot, query, where } from 'firebase/firestore';
 import { AntDesign } from '@expo/vector-icons';
-const { auth, db } = require('@/firebaseConfig.native');
 
 export default function TabOneScreen() {
 
   const userData = useUserStore((state: any) => state.userData)
   const userId = useUserStore((state: any) => state.userId)
-
-  const [cardTransactions, setCardTransactions] = React.useState<Array<Object>>([])
+  const transactionData = useDataStore((state:any) => state.transactionData)
+  
+  const [formattedTransactionData, setFormattedTransactionData] = React.useState([])
 
   React.useEffect(() => {
 
-    // subscribe to splits
-    // const splits = []
-    // const q = query(collection(db, "Splits"), where('chargees', 'array-contains', userId))
-    // const unsubSplits = onSnapshot(q, (snap: QuerySnapshot) => {
-
-    // })
-
-    // subscribe to item doc
-    const unsubItem = onSnapshot(doc(db, 'Items', userData.card), {}, async (doc) => {
-      const data = doc.data();
-      const updatedCardTransactions = []
-      if (data) {
-        for (const transaction of data.transactions) {
-          if (!transaction.splitId) {
-            updatedCardTransactions.push(transaction)
-          }
-
-        }
-      }
-      setCardTransactions(updatedCardTransactions)
-    })
-    // return unsubscribe to both
-
-    return unsubItem
-  }, [])
+    if (transactionData)  [ 
+      setFormattedTransactionData(Object.values(transactionData))
+    ]
+    
+  }, [transactionData])
 
 
   return (
@@ -51,11 +30,11 @@ export default function TabOneScreen() {
       <SafeAreaView/>
 
       <FlatList
-        data={cardTransactions}
-        style={{ flex: 1 }}
+        data={formattedTransactionData}
+        style={{ flex: 1, width: '100%' }}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
-          <View>
+          <View style={{width: "100%"}}>
             <View style={{ display: 'flex', width: '100%', marginTop: 20 }}>
             </View>
             <View style={styles.balanceContainer}>
