@@ -31,7 +31,7 @@ export default function Phone() {
             }
         }).then(async (response:any) => {
             if (response.data.userId) {
-                await signInUser(email, password).then(() => router.navigate('/(tabs)'))
+                await signInUser(email, password)
             }
             else {
                 setError(response.data.error)

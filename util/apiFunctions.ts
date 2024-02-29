@@ -11,7 +11,8 @@ export async function getUserData(userId:string, token:string) {
                 Authorization: 'Bearer ' + token
             }
         })
-        return response.data.data
+        console.log(response.data)
+        return response.data
     } catch (error) {
         throw error
     }

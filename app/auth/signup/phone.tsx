@@ -1,47 +1,43 @@
 import CustomTextInput from '@/components/CustomTextInput';
 import React from 'react';
 import { KeyboardAvoidingView, SafeAreaView, View, Text, StyleSheet, Platform, TouchableOpacity } from 'react-native';
-import { router, useGlobalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { useSignUpStore } from '@/store/store';
 
-export default function Signup() {
-    const setFirstName = useSignUpStore((state:any) => state.setFirstName)
-    const firstnamezus = useSignUpStore((state:any) => state.firstName)
-    const setLastName = useSignUpStore((state:any) => state.setLastName)
+export default function Phone() {
 
+    const setPhone = useSignUpStore((state:any) => state.setPhone)
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
             <SafeAreaView style={styles.container}>
                 <View style={styles.backContainer}>
-                    <Ionicons name='chevron-back' size={32} onPress={() => router.navigate("/")}/>
+                    <Ionicons name='chevron-back' size={32} onPress={() => router.navigate({
+                        pathname: '/auth/signup/'
+                    })} />
                 </View>
                 <View style={styles.headerContainer}>
-                    <Text style={styles.header}>What's your Legal Name?</Text>
+                    <Text style={styles.header}>Phone</Text>
                 </View>
                 <View style={styles.contentContainer}>
                     <CustomTextInput
-                        onChangeText={(s: string) => setFirstName(s)}
-                        placeholder='First Name'
+                        onChangeText={(s: string) => setPhone(s)}
+                        placeholder='Phone'
                         secureTextEntry={false}
-                        textContentType={'givenName'}
-                    />
-                    <CustomTextInput
-                        onChangeText={(s: string) => setLastName(s)}
-                        placeholder='Last Name'
-                        secureTextEntry={false}
-                        textContentType={'familyName'}
+                        textContentType={'telephoneNumber'}
+                        keyboardType={'numeric'}
                     />
 
                 </View>
                 <View style={styles.buttonContainer}>
-                    <TouchableOpacity style={styles.nextButton} onPress={() => router.navigate({
-                        pathname: '/signup/phone',
-                    })}>
+                    <TouchableOpacity style={styles.nextButton} onPress={() => {
+                        router.navigate({
+                            pathname: '/auth/signup/emailpassword'
+                        })
+                    }} >
                         <Text style={styles.nextText}  >Next</Text>
                     </TouchableOpacity>
                 </View>
-
             </SafeAreaView>
         </KeyboardAvoidingView>
     )
@@ -94,10 +90,10 @@ const styles = StyleSheet.create({
         color: 'white',
         fontWeight: '600',
         fontSize: 20
-    }, 
+    },
     backContainer: {
-         display: 'flex', 
-         flexDirection: 'row', 
-         width: '95%'
+        display: 'flex',
+        flexDirection: 'row',
+        width: '95%'
     }
 })

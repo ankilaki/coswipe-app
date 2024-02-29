@@ -12,12 +12,7 @@ export default function SignIn() {
 
     async function handleLogin() {
         signInWithEmailAndPassword(getAuth(), email, password)
-            .then(user => {
-                if (user) {
-                    console.log(user)
-                    router.replace("/(tabs)")
-                }
-            }).catch(error => {
+            .catch(error => {
                 alert(error.message)
             })
     }

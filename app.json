@@ -16,17 +16,17 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true, 
+      "supportsTablet": true,
       "infoPlist": {
         "UIUserInterfaceStyle": "Light"
-      }, 
+      },
       "bundleIdentifier": "com.expo.plaid"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }, 
+      },
       "package": "com.expo.plaid"
     },
     "web": {
@@ -35,7 +35,8 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true

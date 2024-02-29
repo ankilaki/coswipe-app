@@ -8,6 +8,8 @@ import { useColorScheme } from '@/components/useColorScheme';
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
 import { useUserStore } from '@/store/store';
 import {router} from 'expo-router'
+import {doc, onSnapshot} from '@firebase/firestore'
+const { db } = require('@/firebaseConfig.native')
 
 // You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
 function TabBarIcon(props: {
@@ -20,14 +22,13 @@ function TabBarIcon(props: {
 export default function TabLayout() {
   const colorScheme = useColorScheme();
 
-  const userData = useUserStore((state:any) => state.userData)
-   
-  React.useEffect(() => {
-    if (userData && !userData.bankAccessToken) {
-      router.navigate("/(auth)/accounts/addcardaccount")
-    }
-  }, [userData])
+  const userData = useUserStore((state:any) => )
 
+  React.useEffect(() => {
+
+
+  }, [])
+  
   return (
     <Tabs
       screenOptions={{

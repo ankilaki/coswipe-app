@@ -1,59 +1,47 @@
 import CustomTextInput from '@/components/CustomTextInput';
-import { useGlobalSearchParams, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { KeyboardAvoidingView, SafeAreaView, View, Text, StyleSheet, Platform, TouchableOpacity } from 'react-native';
+import { router, useGlobalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import { signInUser } from '@/util/authFunctions';
-import axios from 'axios'
 import { useSignUpStore } from '@/store/store';
 
-export default function EmailPassword() {
-
-    
-
-    
-
-    const setEmail = useSignUpStore((state:any) => state.setEmail)
-    const setPassword = useSignUpStore((state:any) => state.setPassword)
-
-    
-
+export default function Signup() {
+    const setFirstName = useSignUpStore((state:any) => state.setFirstName)
+    const firstnamezus = useSignUpStore((state:any) => state.firstName)
+    const setLastName = useSignUpStore((state:any) => state.setLastName)
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
             <SafeAreaView style={styles.container}>
                 <View style={styles.backContainer}>
-                    <Ionicons name='chevron-back' size={32} onPress={() => router.navigate({pathname: '/signup/phone'})} />
+                    <Ionicons name='chevron-back' size={32} onPress={() => router.navigate("/auth/")}/>
                 </View>
                 <View style={styles.headerContainer}>
-                    <Text style={styles.header}>Provide Email and Set Password</Text>
+                    <Text style={styles.header}>What's your Legal Name?</Text>
                 </View>
                 <View style={styles.contentContainer}>
                     <CustomTextInput
-                        onChangeText={(s: string) => setEmail(s)}
-                        placeholder='Email'
+                        onChangeText={(s: string) => setFirstName(s)}
+                        placeholder='First Name'
                         secureTextEntry={false}
-                        textContentType={'emailAddress'}
-                        keyboardType={'email-address'}
+                        textContentType={'givenName'}
                     />
                     <CustomTextInput
-                        onChangeText={(s: string) => setPassword(s)}
-                        placeholder='Password'
-                        secureTextEntry={true}
-                        textContentType={'password'}
+                        onChangeText={(s: string) => setLastName(s)}
+                        placeholder='Last Name'
+                        secureTextEntry={false}
+                        textContentType={'familyName'}
                     />
 
                 </View>
                 <View style={styles.buttonContainer}>
-                <TouchableOpacity style={styles.nextButton} onPress={() => {
-                        router.navigate({
-                            pathname: '/signup/loading'
-                        })
-                    }} >
+                    <TouchableOpacity style={styles.nextButton} onPress={() => router.navigate({
+                        pathname: '/auth/signup/phone',
+                    })}>
                         <Text style={styles.nextText}  >Next</Text>
                     </TouchableOpacity>
                 </View>
+
             </SafeAreaView>
         </KeyboardAvoidingView>
     )
@@ -108,8 +96,8 @@ const styles = StyleSheet.create({
         fontSize: 20
     }, 
     backContainer: {
-        display: 'flex', 
-        flexDirection: 'row', 
-        width: '95%'
-   }
+         display: 'flex', 
+         flexDirection: 'row', 
+         width: '95%'
+    }
 })

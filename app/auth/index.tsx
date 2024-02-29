@@ -7,14 +7,6 @@ import { useUserStore } from '@/store/store'
 export default function Entry() {
     const user = useUserStore((state:any) => state.userId)
 
-    React.useEffect(() => {
-        if (user) {
-            console.log('ran here')
-            router.replace("/(tabs)/")
-        }
-    
-    }, [user])
-
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.contentContainer}>
@@ -23,10 +15,10 @@ export default function Entry() {
                     source={require('../../assets/images/Logo.png')}
                 />
                 <View style={styles.buttonsContainer}>
-                    <TouchableOpacity style={styles.signupButton} onPress={() => router.push('/signup/')}>
+                    <TouchableOpacity style={styles.signupButton} onPress={() => router.push('/auth/signup/')}>
                         <Text style={styles.signupText}  >SIGN UP</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.signinButton} onPress={() => router.push('/signin')}>
+                    <TouchableOpacity style={styles.signinButton} onPress={() => router.push('/auth/signin')}>
                         <Text style={styles.signinText}>LOGIN</Text>
                     </TouchableOpacity>
                 </View>
