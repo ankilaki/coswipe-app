@@ -3,7 +3,7 @@ import axios from 'axios'
 
 const API_URL = 'https://us-central1-coswipe-af54f.cloudfunctions.net/api/v1';
 
-export async function getUserData(userId:string, token:string) {
+export async function getUserData(userId: string, token: string) {
 
     try {
         const response = await axios.get(API_URL + `/users/${userId}`, {
@@ -19,36 +19,54 @@ export async function getUserData(userId:string, token:string) {
 
 }
 
-type linkTokenTypes = "bank"|"card";
-export async function getLinkToken(token:string, type:linkTokenTypes) {
+type linkTokenTypes = "bank" | "card";
+export async function getLinkToken(token: string, type: linkTokenTypes) {
 
     try {
-         const response = await axios.get(API_URL + '/plaid/link-token', {
+        const response = await axios.get(API_URL + '/plaid/link-token', {
             headers: {
                 Authorization: 'Bearer ' + token
-            }, 
+            },
             params: {
                 type: type
             }
-         })
-         return response.data
+        })
+        return response.data
     } catch (error) {
         console.error(error)
         throw error
     }
-    
+
 }
 
-export async function exchangeToken(publicToken:string, type:linkTokenTypes, token:string) {
-    try { 
+export async function exchangeToken(publicToken: string, type: linkTokenTypes, token: string) {
+    try {
         const response = await axios.post(API_URL + "/plaid/exchange-token", {
-            publicToken: publicToken, 
+            publicToken: publicToken,
             type: type
         }, {
-            headers: { 
+            headers: {
                 Authorization: 'Bearer ' + token
-            }, 
+            },
 
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
+export async function createSplit(groupId: string, transactionId: string, token: string) {
+    try {
+        const response = await axios.post(API_URL + "/splits", {
+            groupId,
+            transactionId
+
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
         })
         return response.data
     } catch (error) {

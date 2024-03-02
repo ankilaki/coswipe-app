@@ -44,7 +44,6 @@ export default function TabLayout() {
 
         }
       }
-      console.log(transactions)
       setTransactionData(transactions)
     })
 
@@ -65,7 +64,6 @@ export default function TabLayout() {
       snap.forEach((doc) => { 
         splits[doc.id] = doc.data()
       })
-      console.log(splits)
       setSplitData(splits)
     })
 

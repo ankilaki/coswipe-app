@@ -102,7 +102,7 @@ function RootLayoutNav() {
           console.log("Set initial User Data")
           const unsub = onSnapshot(doc(db, "Users", uid), (doc) => {
             console.log("received snapshot")
-            setUserStore(user, token, doc.data())
+            setUserStore(uid, token, doc.data())
             setFlag(true)
           }, (error) => {
             console.error(error)
