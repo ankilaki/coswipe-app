@@ -74,3 +74,36 @@ export async function createSplit(groupId: string, transactionId: string, token:
         throw error
     }
 }
+
+export async function searchUser(term: string, token: string) {
+    try {
+        const response = await axios.get(API_URL + "/users/", {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+            params: {
+                term: term
+            }
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
+export async function sendInvite(invited: Array<string>, groupId: string, token: string) {
+    try {
+        const response = await axios.post(API_URL + `/groups/${groupId}/invite`, {
+            invited
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}

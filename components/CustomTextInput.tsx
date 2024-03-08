@@ -2,11 +2,12 @@ import React from 'react';
 import { TextInput, StyleSheet, View } from 'react-native';
 
 type customProps = {
-    onChangeText: any
+    onChangeText?: any
     placeholder: string
     textContentType: any
     secureTextEntry?: boolean
     keyboardType?: any
+    onEndEditing?: any
 }
 
 export default function CustomTextInput(props: customProps) {
@@ -23,6 +24,7 @@ export default function CustomTextInput(props: customProps) {
                 textContentType={props.textContentType}
                 secureTextEntry={props.secureTextEntry}
                 keyboardType={props.keyboardType ? props.keyboardType : 'default'}
+                onEndEditing={props.onEndEditing}
             />
         </View>
             

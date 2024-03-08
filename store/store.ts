@@ -39,3 +39,16 @@ export const useDataStore = create((set) => ({
     })),
 
 }))
+
+export const createGroupStore = create((set) => ({
+    name: null,
+    setName: (s: string) => set(() => ({
+        name: s
+    })), 
+    monthly: null, 
+    limit: 0, 
+    setControls: (b: Boolean, n: Number) => set({
+        monthly: b, 
+        limit: n
+    })
+}))

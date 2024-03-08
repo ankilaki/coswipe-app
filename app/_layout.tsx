@@ -41,7 +41,7 @@ const MainTheme = {
     card: '#FAFAFA',
     text: '#000000',
     notification: 'rgb(255, 59, 48)',
-    border: '#7045F8'
+    border: '#FAFAFA'
   }
 }
 

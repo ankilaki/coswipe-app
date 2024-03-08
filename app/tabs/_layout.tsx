@@ -11,7 +11,7 @@ import { router } from 'expo-router'
 import { QuerySnapshot, collection, doc, onSnapshot, query, where, or, Query } from 'firebase/firestore';
 const { db } = require('@/firebaseConfig.native')
 
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
+// You can explore the built-in icon families and icons on the web at https://iconhomes.expo.fyi/
 function TabBarIcon(props: {
   name: React.ComponentProps<typeof FontAwesome>['name'];
   color: string;
@@ -20,13 +20,12 @@ function TabBarIcon(props: {
 }
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
 
   const userData = useUserStore((state: any) => state.userData)
-  const userId = useUserStore((state:any) => state.userId)
-  const setTransactionData = useDataStore((state:any) => state.setTransactionData)
-  const setGroupData = useDataStore((state:any) => state.setGroupData)
-  const setSplitData = useDataStore((state:any) => state.setSplitData)
+  const userId = useUserStore((state: any) => state.userId)
+  const setTransactionData = useDataStore((state: any) => state.setTransactionData)
+  const setGroupData = useDataStore((state: any) => state.setGroupData)
+  const setSplitData = useDataStore((state: any) => state.setSplitData)
 
   React.useEffect(() => {
 
@@ -61,7 +60,7 @@ export default function TabLayout() {
     const splitQuery = query(collection(db, 'Splits'), or(where("chargees", 'array-contains', userId), where("charger", "==", userId)))
     const unsubSplits = onSnapshot(splitQuery, (snap: QuerySnapshot) => {
       let splits: any = {}
-      snap.forEach((doc) => { 
+      snap.forEach((doc) => {
         splits[doc.id] = doc.data()
       })
       setSplitData(splits)
@@ -79,7 +78,7 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: '#7045F8',
         // Disable the static render of the header on web
         // to prevent a hydration error in React Navigation v6.
         headerShown: false,
@@ -87,29 +86,15 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable>
-                {({ pressed }) => (
-                  <FontAwesome
-                    name="info-circle"
-                    size={25}
-                    color={Colors[colorScheme ?? 'light'].text}
-                    style={{ marginRight: 15, opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
+          title: 'Home',
+          tabBarIcon: ({ color }) => <TabBarIcon name="home" color={color} />
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="groups"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
+          title: 'Groups',
+          tabBarIcon: ({ color }) => <TabBarIcon name="group" color={color} />,
         }}
       />
     </Tabs>
