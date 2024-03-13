@@ -9,15 +9,12 @@ export default function GroupsLayout() {
                 headerShown: true,
                 headerTitle: () => (<></>),
                 headerLeft:() => (
-                        <Text style={{ fontSize: 20, fontFamily: "Montserrat_700Bold" }}>Groups</Text>
+                        <Text style={{ fontSize: 20, fontFamily: "Montserrat_600SemiBold" }}>Groups</Text>
                 ), 
                 headerRight: () => (
                     <></>
                 )
             }} />
-            <Stack.Screen name='/[id]' options={{
-                headerShown: false
-            }}/>
         </Stack>
     )
 }

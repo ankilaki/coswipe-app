@@ -81,7 +81,7 @@ export default function GroupsMembersScreen() {
                                         </View>
                                         <></>
                                     </View>
-                                    <View style={styles.separator} key={memberId + "separator"} />
+                                    <View style={styles.separator} key={`seperator${memberId}`} />
                                 </>
 
                             )
@@ -112,7 +112,7 @@ export default function GroupsMembersScreen() {
                                         </View>
                                         <></>
                                     </View>
-                                    <View style={styles.separator} key={invitedId + "separator"} />
+                                    <View style={styles.separator} key={`seperator${invitedId}`} />
                                 </>
 
                             )
@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     header: {
-        backgroundColor: '#F4F4F4',
+        backgroundColor: '#FBFBFB',
         width: '100%',
         padding: 20,
         display: 'flex',

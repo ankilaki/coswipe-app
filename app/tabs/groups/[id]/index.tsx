@@ -56,33 +56,57 @@ export default function GroupIdScreen() {
 
                     <ScrollView contentContainerStyle={styles.infoContainer}>
 
-                        <View style={{ flexDirection: 'row', marginVertical: 10, justifyContent: 'center', width: '100%' }}>
-                            <View style={{ flexDirection: 'column', width: '60%', borderRadius: 10, backgroundColor: '#F4F4F4', padding: 10, marginRight: 10 }}>
-                                <Text style={styles.cardHeaderText}>Usage</Text>
-                                <View style={{ flex: 1, width: '100%', justifyContent: 'center', alignItems: 'center', marginVertical: 10 }}>
-                                    <View style={{ flexDirection: 'row', width: '100%' }}>
-                                        <View style={{ flexDirection: 'row-reverse', width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 5)}%` }}>
-                                            <Text style={styles.descriptionText}>{'$' + groupData.totalCharge}</Text>
-                                        </View>
+                        <View style={{ flexDirection: 'row', marginVertical: 10, justifyContent: 'center', width: '100%', }}>
+                            <View // Parent
+                                style={{
+                                    // No backgroundColor
+                                    shadowColor: 'darkgrey',
+                                    shadowOffset: { width: 0, height: 1 },
+                                    shadowOpacity: 0.8,
+                                    shadowRadius: 1,
+                                    backgroundColor: 'transparent',
+                                    marginRight: 10,
+                                    width: '60%'
+                                }}
+                            >
+                                <View style={{ flexDirection: 'column', borderRadius: 10, backgroundColor: '#FBFBFB', padding: 10, }}>
+                                    <Text style={styles.cardHeaderText}>Usage</Text>
+                                    <View style={{ flex: 1, width: '100%', justifyContent: 'center', alignItems: 'center', marginVertical: 10 }}>
+                                        <View style={{ flexDirection: 'row', width: '100%' }}>
+                                            <View style={{ flexDirection: 'row-reverse', width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 5)}%` }}>
+                                                <Text style={styles.descriptionText}>{'$' + groupData.totalCharge}</Text>
+                                            </View>
 
-                                    </View>
-                                    <View style={{ height: 20, width: '100%', borderRadius: 10, backgroundColor: '#E3E3E3', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start' }}>
-                                        <View style={{ backgroundColor: '#63BB30', borderRadius: 10, width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 5)}%`, height: 18, flexDirection: 'row-reverse' }} >
-
                                         </View>
-                                    </View>
-                                    <View style={{ flexDirection: 'row-reverse', width: '100%' }}>
-                                        <Text style={styles.descriptionText}>{'$' + groupData.limit}</Text>
+                                        <View style={{ height: 20, width: '100%', borderRadius: 10, backgroundColor: '#E3E3E3', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start' }}>
+                                            <View style={{ backgroundColor: '#63BB30', borderRadius: 10, width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 5)}%`, height: 18, flexDirection: 'row-reverse' }} >
+
+                                            </View>
+                                        </View>
+                                        <View style={{ flexDirection: 'row-reverse', width: '100%' }}>
+                                            <Text style={styles.descriptionText}>{'$' + groupData.limit}</Text>
+                                        </View>
                                     </View>
                                 </View>
                             </View>
+                            <View // Parent
+                                style={{
+                                    // No backgroundColor
+                                    flex: 1,
+                                    shadowColor: 'darkgrey',
+                                    shadowOffset: { width: 0, height: 1 },
+                                    shadowOpacity: 0.8,
+                                    shadowRadius: 1,
+                                    backgroundColor: 'transparent',
+                                }}
+                            >
                             <TouchableOpacity
                                 style={{
                                     flexDirection: 'column',
                                     flex: 1,
                                     padding: 10,
                                     borderRadius: 10,
-                                    backgroundColor: '#F4F4F4'
+                                    backgroundColor: '#FBFBFB'
                                 }}
                                 onPress={() => router.push(`/tabs/groups/${id}/members`)}
                             >
@@ -100,6 +124,7 @@ export default function GroupIdScreen() {
                                 </View>
 
                             </TouchableOpacity>
+                            </View>
 
                         </View>
                         <View style={{ width: '100%', marginBottom: 5, marginTop: 20 }}>
@@ -149,7 +174,7 @@ export default function GroupIdScreen() {
                                         </View>
 
                                     </TouchableOpacity>
-                                    <View style={styles.separator} key={split.timestamp + "key"} />
+                                    <View style={styles.separator} key={`key${split.timestamp}`} />
                                 </>
                             )
                         })}
@@ -167,9 +192,10 @@ const styles = StyleSheet.create({
         flex: 1,
         flexDirection: 'column',
         alignItems: 'center',
+        backgroundColor: '#F4F4F6',
     },
     header: {
-        backgroundColor: '#F4F4F4',
+        backgroundColor: '#FBFBFB',
         width: '100%',
         padding: 20,
         display: 'flex',
@@ -197,7 +223,8 @@ const styles = StyleSheet.create({
         flexDirection: 'column',
         padding: 20,
         alignItems: 'center',
-        flexGrow: 1
+        flexGrow: 1,
+        backgroundColor: '#F4F4F6'
     },
     separator: {
         marginVertical: 2,
@@ -224,7 +251,7 @@ const styles = StyleSheet.create({
     detailsContainer: {
         width: '100%',
         borderRadius: 10,
-        backgroundColor: '#F4F4F4',
+        backgroundColor: '#FBFBFB',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',

@@ -4,21 +4,24 @@ import { useLocalSearchParams } from 'expo-router';
 import { useDataStore, useUserStore } from '@/store/store';
 import MapView, { Marker } from 'react-native-maps';
 import { router } from 'expo-router';
-import { getUserData } from '@/util/apiFunctions';
+import { getGroupData, getUserData } from '@/util/apiFunctions';
 import { Float } from 'react-native/Libraries/Types/CodegenTypes';
+import CustomCard from '@/components/CustomCard';
 
 
 export default function SplitIdScreen() {
     const { id } = useLocalSearchParams<any>()
 
     const data = useDataStore((state: any) => state.splitData[id])
-    const groupData = useDataStore((state: any) => state.groupData[data.groupId])
+    const allGroupData = useDataStore((state: any) => state.groupData)
+    const cacheGroupData = useDataStore((state: any) => state.groupData[data.groupId])
     const userId = useUserStore((state: any) => state.userId)
     const token = useUserStore((state: any) => state.token)
     const userData = useUserStore((state: any) => state.userData)
     const [chargerData, setChargerData] = React.useState<any>({})
     const [chargeesData, setChargeesData] = React.useState<Array<Object>>([])
     const [loading, setLoading] = React.useState(true)
+    const [groupData, setGroupData] = React.useState(cacheGroupData)
 
     React.useEffect(() => {
         async function doEffect() {
@@ -36,6 +39,10 @@ export default function SplitIdScreen() {
                         userData: await getUserData(charge.debitUserId, token)
                     }
                 })))
+            }
+
+            if (!(data.groupId in allGroupData)) {
+                setGroupData(await getGroupData(data.groupId, token))
             }
             setLoading(false)
         }
@@ -64,7 +71,7 @@ export default function SplitIdScreen() {
                 </View>
             ) : (
                 <ScrollView contentContainerStyle={styles.infoContainer}>
-                    <View style={styles.detailsContainer}>
+                    <CustomCard borderless>
                         <View style={styles.detailsHeaderContainer}>
                             <View style={{ height: 50, width: 50, borderRadius: 50, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                                 <Text style={styles.subtitleText}>{chargerData.firstName.charAt(0).toUpperCase() + chargerData.lastName.charAt(0).toUpperCase()}</Text>
@@ -103,14 +110,17 @@ export default function SplitIdScreen() {
                             </View>
 
                         )}
-                    </View>
-                    <View style={{ ...styles.detailsContainer, padding: 20 }}>
-                        <View style={{ display: 'flex', height: 60, backgroundColor: '#F4F4F4', flexDirection: 'row', flexGrow: 1 }}>
-                            <View style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: '#F4F4F4', width: '100%' }}>
+                    </CustomCard>
+                    <CustomCard>
+                        <View style={{ display: 'flex', height: 60, backgroundColor: '#FFFFF', flexDirection: 'row', flexGrow: 1 }}>
+                            <View style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: '#FFFFFF', width: '100%' }}>
                                 <Text style={{ fontSize: 20, fontFamily: 'Montserrat_700Bold', flexWrap: 'wrap', marginBottom: 10 }}>{groupData.name}</Text>
-                                <View style={{ height: 15, width: '100%', borderRadius: 10, backgroundColor: '#E3E3E3', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start' }}>
-                                    <View style={{ backgroundColor: '#63BB30', borderRadius: 10, width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 5)}%`, height: 13 }} />
-                                </View>
+                                {"totalCharge" in groupData && (
+                                    <View style={{ height: 15, width: '100%', borderRadius: 10, backgroundColor: '#E3E3E3', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start' }}>
+                                        <View style={{ backgroundColor: '#63BB30', borderRadius: 10, width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 5)}%`, height: 13 }} />
+                                    </View>
+                                )}
+
                             </View>
                         </View>
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', flex: 1, marginVertical: 10 }}>
@@ -118,7 +128,7 @@ export default function SplitIdScreen() {
                                 console.log(charge)
                                 return (
                                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }}>
-                                        <View style={{ flexDirection: 'row', justifyContent: 'flex-start'}}>
+                                        <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
                                             <View style={{ height: 50, width: 50, borderRadius: 50, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                                                 <Text style={styles.subtitleText}>{charge.userData.firstName.charAt(0).toUpperCase() + charge.userData.lastName.charAt(0).toUpperCase()}</Text>
                                             </View>
@@ -142,26 +152,26 @@ export default function SplitIdScreen() {
                         </View>
                         <View style={styles.separator} />
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }}>
-                                        <View style={{ flexDirection: 'row', justifyContent: 'flex-start'}}>
-                                            <View style={{ height: 50, width: 50, borderRadius: 50, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                                                <Text style={styles.subtitleText}>{chargerData.firstName.charAt(0).toUpperCase() + chargerData.lastName.charAt(0).toUpperCase()}</Text>
-                                            </View>
-                                            <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'flex-start', marginLeft: 5 }}>
-                                                <Text style={styles.dateText}>{chargerData.firstName}</Text>
-                                                <Text style={styles.dateText}>{chargerData.lastName}</Text>
-                                            </View>
+                            <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
+                                <View style={{ height: 50, width: 50, borderRadius: 50, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                                    <Text style={styles.subtitleText}>{chargerData.firstName.charAt(0).toUpperCase() + chargerData.lastName.charAt(0).toUpperCase()}</Text>
+                                </View>
+                                <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'flex-start', marginLeft: 5 }}>
+                                    <Text style={styles.dateText}>{chargerData.firstName}</Text>
+                                    <Text style={styles.dateText}>{chargerData.lastName}</Text>
+                                </View>
 
-                                        </View>
+                            </View>
 
-                                        <Text style={{
-                                            color: 'black',
-                                            fontSize: 24,
-                                            fontFamily: 'Montserrat_500Medium'
-                                        }}>{'+$' + data.charges.reduce((sum: Float, val: any) => sum + parseFloat(val.amount), 0)}</Text>
+                            <Text style={{
+                                color: 'black',
+                                fontSize: 24,
+                                fontFamily: 'Montserrat_500Medium'
+                            }}>{'+$' + data.charges.reduce((sum: Float, val: any) => sum + parseFloat(val.amount), 0)}</Text>
 
-                                    </View>
+                        </View>
 
-                    </View>
+                    </CustomCard>
 
                 </ScrollView>
             )}
@@ -175,10 +185,11 @@ const styles = StyleSheet.create({
         flex: 1,
         flexDirection: 'column',
         alignItems: 'center',
-        marginBottom: 20
+        marginBottom: 20,
+        backgroundColor: '#F4F4F6',
     },
     header: {
-        backgroundColor: '#F4F4F4',
+        backgroundColor: '#FBFBFB',
         width: '100%',
         padding: 20,
         display: 'flex',
@@ -206,12 +217,13 @@ const styles = StyleSheet.create({
         display: 'flex',
         flexDirection: 'column',
         padding: 20,
-        justifyContent: 'center'
+        justifyContent: 'center',
+        backgroundColor: '#F4F4F6'
     },
     detailsContainer: {
         width: '100%',
         borderRadius: 10,
-        backgroundColor: '#F4F4F4',
+        backgroundColor: '#FBFBFB',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
@@ -238,6 +250,7 @@ const styles = StyleSheet.create({
     },
     mapContainer: {
         height: 250,
+        width: '100%'
     },
     map: {
         ...StyleSheet.absoluteFillObject,
@@ -251,7 +264,7 @@ const styles = StyleSheet.create({
         fontFamily: "Montserrat_700Bold"
     },
     groupButton: {
-        backgroundColor: '#F4F4F4',
+        backgroundColor: '#FBFBFB',
         marginVertical: 10,
         borderRadius: 10,
         display: 'flex',
@@ -294,6 +307,6 @@ const styles = StyleSheet.create({
         height: 1,
         width: '100%',
         backgroundColor: '#E3E3E3'
-      },
+    },
 
 })

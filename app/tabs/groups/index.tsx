@@ -3,16 +3,97 @@ import { ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { AntDesign } from '@expo/vector-icons';
 import { Text, View } from '@/components/Themed';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useDataStore } from '@/store/store';
+import { useDataStore, useUserStore } from '@/store/store';
 import { router } from 'expo-router';
+import { getGroupData, joinGroup } from '@/util/apiFunctions';
+import CustomCard from '@/components/CustomCard';
 
 export default function GroupsScreen() {
 
     const groupData = useDataStore((state: any) => state.groupData)
+    const userData = useUserStore((state: any) => state.userData)
+    const token = useUserStore((state: any) => state.token)
+    const [invitedData, setInvitedData] = React.useState<any>({})
+
+    React.useEffect(() => {
+        async function doEffect() {
+            const tempInvitedData: any = {}
+            await Promise.all(userData.invited.map((groupId: string) => {
+                return getGroupData(groupId, token).then((data) => {
+                    tempInvitedData[groupId] = data
+                })
+            }))
+            setInvitedData(tempInvitedData)
+            console.log(invitedData)
+        }
+
+        doEffect()
+    }, [groupData])
 
     return (
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.groupContainer}>
+                {Object.keys(invitedData).map((groupId) => {
+
+                    const data = invitedData[groupId]
+
+                    return (
+
+                        <CustomCard>
+                            <Text style={{ fontSize: 20, fontFamily: 'Montserrat_600SemiBold', marginBottom: 10 }}>{data.name}</Text>
+                            <View style={{ flexDirection: 'row', width: '100%', marginVertical: 10 }}>
+                                <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                                    <Text style={{ fontSize: 20, fontFamily: 'Montserrat_600SemiBold', color: '#7045F8' }}>{data.members.length}</Text>
+                                    <Text style={{ fontSize: 14, fontFamily: 'Montserrat_400Regular' }}>Members</Text>
+                                </View>
+                                <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                                    <Text style={{ fontSize: 20, fontFamily: 'Montserrat_600SemiBold', color: '#7045F8' }}>{`$${data.limit}`}</Text>
+                                    <Text style={{ fontSize: 14, fontFamily: 'Montserrat_400Regular' }}>Limit</Text>
+                                </View>
+                            </View>
+                            <View style={{ flexDirection: 'row', width: '100%', marginVertical: 10 }}>
+                                <TouchableOpacity
+                                    onPress={() => console.log('Decline Pressed')}
+                                    style={{
+                                        display: 'flex',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        padding: 10,
+                                        marginHorizontal: 10,
+                                        flex: 1,
+                                        borderRadius: 10,
+                                        backgroundColor: '#F4F4F6'
+                                    }}
+                                >
+                                    <Text
+                                        style={{ fontFamily: 'Montserrat_400Regular' }}
+                                    >
+                                        Discard
+                                    </Text>
+                                </TouchableOpacity>
+                                <TouchableOpacity
+                                    onPress={() => joinGroup(groupId, token)}
+                                    style={{
+                                        display: 'flex',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        padding: 10,
+                                        marginHorizontal: 10,
+                                        flex: 1,
+                                        borderRadius: 10,
+                                        backgroundColor: '#E0D7FD'
+                                    }}
+                                >
+                                    <Text
+                                        style={{ fontFamily: 'Montserrat_400Regular' }}
+                                    >
+                                        Join
+                                    </Text>
+                                </TouchableOpacity>
+                            </View>
+                        </CustomCard>
+                    )
+                })}
                 {Object.keys(groupData).map((groupId) => {
 
                     return (
@@ -33,23 +114,42 @@ function GroupCard(props: any) {
     const item = useDataStore((state: any) => state.groupData[props.id])
 
     return (
-        <TouchableOpacity
-            style={{ display: 'flex', height: 85, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#F4F4F4', marginVertical: 10, alignItems: 'center', overflow: 'hidden' }}
-            onPress={() => props.onPress()}
+        <View // Parent
+            style={{
+                // No backgroundColor
+                flex: 1,
+                shadowColor: 'darkgrey',
+                shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.8,
+                shadowRadius: 1,
+                backgroundColor: 'transparent'
+            }}
         >
-            <View style={{ display: 'flex', height: '100%', padding: 10, backgroundColor: '#F4F4F4', flexDirection: 'row', flexGrow: 1 }}>
-                <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#F4F4F4', flex: 1 }}>
-                    <Text style={{ fontSize: 20, fontFamily: 'Montserrat_700Bold', flexWrap: 'wrap', flexGrow: 1 }}>{item.name}</Text>
-                    <View style={{ height: 15, width: '100%', borderRadius: 10, backgroundColor: '#E3E3E3', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start' }}>
-                        <View style={{ backgroundColor: '#63BB30', borderRadius: 10, width: `${Math.max(item.totalCharge / item.limit * 100, 5)}%`, height: 13 }} />
+            <TouchableOpacity
+                style={{
+                    display: 'flex',
+                    height: 60,
+                    width: '100%',
+                    flexDirection: 'row',
+                    borderRadius: 10,
+                    backgroundColor: '#FBFBFB',
+
+                    alignItems: 'center',
+                    overflow: 'hidden'
+                }}
+                onPress={() => props.onPress()}
+            >
+                <View style={{ display: 'flex', height: '100%', padding: 10, backgroundColor: '#FBFBFB', flexDirection: 'row', flexGrow: 1 }}>
+                    <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FBFBFB', flex: 1 }}>
+                        <Text style={{ fontSize: 18, fontFamily: 'Montserrat_400Regular', flexWrap: 'wrap', flexGrow: 1 }}>{item.name}</Text>
+                        <View style={{ height: 12, width: '100%', borderRadius: 10, backgroundColor: '#F4F4F6', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center' }}>
+                            <View style={{ backgroundColor: '#E0D7FD', borderRadius: 10, width: `${Math.max(item.totalCharge / item.limit * 100, 5)}%`, height: 10 }} />
+                        </View>
                     </View>
                 </View>
-                <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: '#F4F4F4', paddingHorizontal: 10 }}>
-                    <AntDesign name="right" size={20} color="black" />
-                </View>
-            </View>
 
-        </TouchableOpacity>
+            </TouchableOpacity>
+        </View>
     )
 }
 
@@ -58,8 +158,8 @@ const styles = StyleSheet.create({
         flex: 1,
         flexDirection: 'column',
         justifyContent: 'center',
-        paddingHorizontal: 25, 
-        paddingTop: 20
+        backgroundColor: '#F4F4F6',
+
     },
     title: {
         fontSize: 20,
@@ -70,12 +170,16 @@ const styles = StyleSheet.create({
         height: 1,
         width: '80%',
     },
+
     groupContainer: {
         flex: 1,
-        flexDirection: 'column'
-    }, 
+        flexDirection: 'column',
+        backgroundColor: '#F4F4F6',
+        paddingHorizontal: 25,
+        paddingTop: 20
+    },
     headerContainer: {
         flexDirection: 'row',
-        alignItems: 'center', 
+        alignItems: 'center',
     },
 });

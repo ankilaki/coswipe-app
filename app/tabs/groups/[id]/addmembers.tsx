@@ -41,7 +41,7 @@ export default function AddMembersScreen() {
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
             <SafeAreaView style={styles.container}>
 
-                <View style={{ borderRadius: 10, margin: 10, backgroundColor: '#F4F4F4', flex: 1 }}>
+                <View style={{ borderRadius: 10, margin: 10, backgroundColor: '#FBFBFB', flex: 1 }}>
                     <TextInput
                         style={styles.input}
                         onChangeText={(s: any) => setSearchTerm(s)}
@@ -60,7 +60,7 @@ export default function AddMembersScreen() {
             <ScrollView contentContainerStyle={styles.infoContainer}>
                 <View style={{ width: '100%', flexWrap: 'wrap', alignItems: 'center', marginVertical: 2 }}>
                     {selectedUsers.map((user) => (
-                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderRadius: 10, backgroundColor: '#E0D7FD', padding: 5, margin: 5 }}>
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderRadius: 10, backgroundColor: '#E0D7FD', padding: 5, margin: 5 }} key={user.userId}>
                             <Text style={{ ...styles.nameText, marginRight: 5 }}>{user.firstName + " " + user.lastName}</Text>
                             <TouchableOpacity
                                 onPress={() => {
@@ -125,7 +125,7 @@ export default function AddMembersScreen() {
                                 </View>
 
                             </View>
-                            <View style={styles.separator} key={userId + "key"} />
+                            <View style={styles.separator} key={`key${userId}`} />
                         </>
                     )
                 })}

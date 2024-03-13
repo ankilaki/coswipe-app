@@ -1,5 +1,5 @@
 import React from 'react'
-import { FlatList, SectionList, SectionListData, StyleSheet, Touchable, TouchableHighlight, TouchableOpacity, Image } from 'react-native';
+import { FlatList, SectionList, SectionListData, StyleSheet, Touchable, TouchableHighlight, TouchableOpacity, Image, ScrollView } from 'react-native';
 import { signOut } from 'firebase/auth';
 import EditScreenInfo from '@/components/EditScreenInfo';
 import { Text, View } from '@/components/Themed';
@@ -7,6 +7,7 @@ import { router } from 'expo-router';
 import { useDataStore, useUserStore } from '@/store/store';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AntDesign } from '@expo/vector-icons';
+import CustomCard from '@/components/CustomCard';
 
 export default function TabOneScreen() {
 
@@ -44,24 +45,19 @@ export default function TabOneScreen() {
 
   return (
     <View style={styles.container}>
-      <SafeAreaView />
 
-      <FlatList
-        data={type == "TRANSACTIONS" ? formattedTransactionData : formattedSplitData}
-        style={{ flex: 1, width: '100%' }}
-        showsVerticalScrollIndicator={false}
-        ListHeaderComponent={
-          <View style={{ width: "100%" }}>
-            <View style={{ display: 'flex', width: '100%', marginTop: 20 }}>
+      <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
+        <View style={{ width: "100%", backgroundColor: 'transparent' }}>
+          <View style={{ display: 'flex', width: '100%', marginTop: 20 }}>
+          </View>
+          <View style={styles.balanceContainer}>
+            <Text style={styles.balanceText}>{"$" + userData.balance}</Text>
+          </View>
+          <CustomCard>
+            <View style={{ display: 'flex', width: '100%', backgroundColor: 'transparent' }}>
+              <Text style={{ fontSize: 18, fontFamily: "Montserrat_600SemiBold" }}>Recent Activity</Text>
             </View>
-            <View style={styles.balanceContainer}>
-              <Text style={styles.balanceText}>{"$" + userData.balance}</Text>
-            </View>
-            <View style={{ display: 'flex', width: '100%', marginTop: 20 }}>
-              <Text style={{ fontSize: 20, fontFamily: "Montserrat_700Bold" }}>Activity</Text>
-            </View>
-            <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-            <View style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-around', width: '100%', marginVertical: 10 }}>
+            <View style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-around', width: '100%', marginVertical: 10, backgroundColor: 'transparent' }}>
               <TouchableOpacity
                 onPress={() => setType("TRANSACTIONS")}
                 style={{
@@ -72,7 +68,7 @@ export default function TabOneScreen() {
                   marginHorizontal: 10,
                   flex: 1,
                   borderRadius: 10,
-                  backgroundColor: type == "TRANSACTIONS" ? '#E0D7FD' : '#F4F4F4'
+                  backgroundColor: type == "TRANSACTIONS" ? '#E0D7FD' : '#FFFFFF'
                 }}
               >
                 <Text
@@ -91,7 +87,7 @@ export default function TabOneScreen() {
                   marginHorizontal: 10,
                   flex: 1,
                   borderRadius: 10,
-                  backgroundColor: type == "SPLITS" ? '#E0D7FD' : '#F4F4F4'
+                  backgroundColor: type == "SPLITS" ? '#E0D7FD' : '#FFFFFF'
                 }}
               >
                 <Text
@@ -101,68 +97,93 @@ export default function TabOneScreen() {
                 </Text>
               </TouchableOpacity>
             </View>
-
-          </View>}
-        renderItem={({ item }: any) => {
-
-          if (type == "SPLITS") {
-            return (
-              <TouchableOpacity
-                style={{ display: 'flex', height: 85, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#F4F4F4', marginVertical: 10, alignItems: 'center', flex: 1, overflow: 'hidden' }}
-                onPress={() => router.push(`/splits/${item.splitId}`)}
-              >
-                <Image
-                  style={{ height: 65, width: 65, marginHorizontal: 10, borderRadius: 10 }}
-                  source={{
-                    uri: item.transactionData.logo_url ? item.transactionData.logo_url : item.transactionData.personal_finance_category_icon_url
+            {type == 'TRANSACTIONS' ? formattedTransactionData.map((item: any) => {
+              return (
+                <View // Parent
+                  key={item.transaction_id}
+                  style={{
+                    // No backgroundColor
+                    // shadowColor: 'darkgrey',
+                    // shadowOffset: { width: 0, height: 1 },
+                    // shadowOpacity: 0.8,
+                    // shadowRadius: 1,
+                    backgroundColor: 'transparent',
+                    width: '100%',
+                    marginVertical: 5,
                   }}
-                />
-                <View style={{ display: 'flex', height: '100%', paddingVertical: 10, backgroundColor: '#F4F4F4', flexDirection: 'row', flexGrow: 1 }}>
-                  <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#F4F4F4', flexWrap: 'wrap' }}>
-                    <Text style={{ fontSize: 20, fontFamily: 'Montserrat_700Bold', flexWrap: 'wrap', flexGrow: 1 }}>{item.transactionData.merchant_name.substring(0, 15)}</Text>
-                    <Text style={{ fontSize: 16, fontFamily: 'Montserrat_400Regular' }}>{groupData[item.groupId].name}</Text>
+                >
+                  <TouchableOpacity
+                    style={{ display: 'flex', height: 60, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden' }}
+                    onPress={() => router.push(`/transactions/${item.transaction_id}`)}
+                  >
+                    <Image
+                      style={{ height: 40, width: 40, marginHorizontal: 10, borderRadius: 10 }}
+                      source={{
+                        uri: item.logo_url ? item.logo_url : item.personal_finance_category_icon_url
+                      }}
+                    />
+                    <View style={{ display: 'flex', height: '100%', paddingVertical: 10, backgroundColor: '#FFFFFF', flexDirection: 'row', flexGrow: 1 }}>
+                      <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', flexWrap: 'wrap' }}>
+                        <Text style={{ fontSize: 16, fontFamily: 'Montserrat_700Bold', flexWrap: 'wrap', flexGrow: 1 }}>{item.merchant_name.substring(0, 15)}</Text>
+                        <Text style={{ fontSize: 12, fontFamily: 'Montserrat_400Regular' }}>{item.date}</Text>
+                      </View>
+                      <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', flexGrow: 1, alignItems: 'flex-end', marginRight: 10 }}>
+                        <Text style={{ fontSize: 16, fontFamily: 'Montserrat_700Bold' }}>{'$' + item.amount}</Text>
+                      </View>
+                    </View>
+
+                  </TouchableOpacity>
+                </View>
+              )
+            }) : (
+              formattedSplitData.map((item: any) => {
+                return (
+                  <View // Parent
+                    key={item.splitId}
+                    style={{
+                      // No backgroundColor
+                      // shadowColor: 'darkgrey',
+                      // shadowOffset: { width: 0, height: 1 },
+                      // shadowOpacity: 0.8,
+                      // shadowRadius: 1,
+                      backgroundColor: 'transparent',
+                      width: '100%',
+                      marginVertical: 5,
+                    }}
+                  >
+                    <TouchableOpacity
+                      style={{ display: 'flex', height: 60, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden' }}
+                      onPress={() => router.push(`/splits/${item.splitId}`)}
+                    >
+                      <Image
+                        style={{ height: 40, width: 40, marginHorizontal: 10, borderRadius: 10 }}
+                        source={{
+                          uri: item.transactionData.logo_url ? item.transactionData.logo_url : item.transactionData.personal_finance_category_icon_url
+                        }}
+                      />
+                      <View style={{ display: 'flex', height: '100%', paddingVertical: 10, backgroundColor: '#FFFFFF', flexDirection: 'row', flexGrow: 1 }}>
+                        <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', flexWrap: 'wrap' }}>
+                          <Text style={{ fontSize: 16, fontFamily: 'Montserrat_600SemiBold', flexWrap: 'wrap', flexGrow: 1 }}>{item.transactionData.merchant_name.substring(0, 15)}</Text>
+                          <Text style={{ fontSize: 12, fontFamily: 'Montserrat_400Regular' }}>{item.groupId in groupData ? groupData[item.groupId].name : "Exited"}</Text>
+                        </View>
+                        <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', flexGrow: 1, alignItems: 'flex-end', marginRight: 10 }}>
+                          <Text style={{ fontSize: 16, fontFamily: 'Montserrat_600SemiBold' }}>{'$' + item.transactionData.amount}</Text>
+                        </View>
+                      </View>
+
+                    </TouchableOpacity>
                   </View>
-                  <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#F4F4F4', flexGrow: 1, alignItems: 'flex-end', marginRight: 10 }}>
-                    <Text style={{ fontSize: 20, fontFamily: 'Montserrat_700Bold' }}>{'$' + item.transactionData.amount}</Text>
-                  </View>
-                  <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: '#F4F4F4', paddingRight: 10 }}>
-                    <AntDesign name="right" size={20} color="black" />
-                  </View>
-                </View>
+                )
+              })
+            )}
 
-              </TouchableOpacity>
-            )
-          }
+          </CustomCard>
 
 
-          return (
-            <TouchableOpacity
-              style={{ display: 'flex', height: 85, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#F4F4F4', marginVertical: 10, alignItems: 'center', flex: 1, overflow: 'hidden' }}
-              onPress={() => router.push(`/transactions/${item.transaction_id}`)}
-            >
-              <Image
-                style={{ height: 65, width: 65, marginHorizontal: 10, borderRadius: 10 }}
-                source={{
-                  uri: item.logo_url ? item.logo_url : item.personal_finance_category_icon_url
-                }}
-              />
-              <View style={{ display: 'flex', height: '100%', paddingVertical: 10, backgroundColor: '#F4F4F4', flexDirection: 'row', flexGrow: 1 }}>
-                <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#F4F4F4', flexWrap: 'wrap' }}>
-                  <Text style={{ fontSize: 20, fontFamily: 'Montserrat_700Bold', flexWrap: 'wrap', flexGrow: 1 }}>{item.merchant_name.substring(0, 15)}</Text>
-                  <Text style={{ fontSize: 16, fontFamily: 'Montserrat_400Regular' }}>Me</Text>
-                </View>
-                <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#F4F4F4', flexGrow: 1, alignItems: 'flex-end', marginRight: 10 }}>
-                  <Text style={{ fontSize: 20, fontFamily: 'Montserrat_700Bold' }}>{'$' + item.amount}</Text>
-                </View>
-                <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: '#F4F4F4', paddingRight: 10 }}>
-                  <AntDesign name="right" size={20} color="black" />
-                </View>
-              </View>
 
-            </TouchableOpacity>
-          )
-        }}
-      />
+        </View>
+
+      </ScrollView>
     </View>
   );
 }
@@ -174,12 +195,28 @@ const styles = StyleSheet.create({
     paddingLeft: 25,
     paddingRight: 25,
     paddingBottom: 0,
-    marginBottom: 0
+    marginBottom: 0,
+    backgroundColor: '#F4F4F6'
+  },
+  scrollContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    flexGrow: 1,
+    width: '100%'
+  },
+  card: {
+    backgroundColor: '#FFFFFF',
+    padding: 15,
+    width: '100%',
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    borderRadius: 10,
   },
   balanceContainer: {
     display: 'flex',
     alignItems: 'center',
-
+    backgroundColor: 'transparent',
     marginTop: 40,
     marginBottom: 40,
     width: '100%'

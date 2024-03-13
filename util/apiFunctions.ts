@@ -19,6 +19,47 @@ export async function getUserData(userId: string, token: string) {
 
 }
 
+export async function getGroupData(groupId: string, token: string) {
+    try {
+        const response = await axios.get(API_URL + `/groups/${groupId}`, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            }
+        })
+        return response.data
+    } catch (error) {
+        throw error
+    }
+}
+
+export async function getItemData(itemId: string, token: string) {
+    try {
+        const response = await axios.get(API_URL + `/items/${itemId}`, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            }
+        })
+        return response.data
+    } catch (error) {
+        throw error
+    }
+}
+
+export async function joinGroup(groupId: string, token: string) {
+    try {
+        const response = await axios.post(API_URL + `/groups/${groupId}/join`, {
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
 type linkTokenTypes = "bank" | "card";
 export async function getLinkToken(token: string, type: linkTokenTypes) {
 

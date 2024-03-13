@@ -1,7 +1,7 @@
 import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
+import { Feather } from '@expo/vector-icons';
 import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { useColorScheme } from '@/components/useColorScheme';
@@ -13,10 +13,10 @@ const { db } = require('@/firebaseConfig.native')
 
 // You can explore the built-in icon families and icons on the web at https://iconhomes.expo.fyi/
 function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
+  name: React.ComponentProps<typeof Feather>['name'];
   color: string;
 }) {
-  return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
+  return <Feather size={25} style={{ marginBottom: -3 }} {...props} />;
 }
 
 export default function TabLayout() {
@@ -30,21 +30,26 @@ export default function TabLayout() {
   React.useEffect(() => {
 
     // Subscribe to Transaction data
-    const unsubItem = onSnapshot(doc(db, 'Items', userData.card), {}, async (doc) => {
-      const data = doc.data();
-      const updatedCardTransactions = []
-      let transactions: any = {}
-      if (data) {
-        for (const transaction of data.transactions) {
-          if (!transaction.splitId) {
-            updatedCardTransactions.push(transaction)
-            transactions[transaction.transaction_id] = transaction
-          }
+    let unsubItem: any = () => null
+    if (userData.card) {
+      unsubItem = onSnapshot(doc(db, 'Items', userData.card), {}, async (doc) => {
+        const data = doc.data();
+        const updatedCardTransactions = []
+        let transactions: any = {}
+        if (data) {
+          for (const transaction of data.transactions) {
+            if (!transaction.splitId) {
+              updatedCardTransactions.push(transaction)
+              transactions[transaction.transaction_id] = transaction
+            }
 
+          }
         }
-      }
-      setTransactionData(transactions)
-    })
+        setTransactionData(transactions)
+      })
+
+    }
+
 
     // Subscribe to Group Data
     const groupQuery = query(collection(db, "Groups"), where('members', 'array-contains', userId))
@@ -81,20 +86,47 @@ export default function TabLayout() {
         tabBarActiveTintColor: '#7045F8',
         // Disable the static render of the header on web
         // to prevent a hydration error in React Navigation v6.
-        headerShown: false,
+        tabBarShowLabel: false
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <TabBarIcon name="home" color={color} />
+          title: "Home",
+          tabBarIcon: ({ color }) => <TabBarIcon name="home" color={color} />,
+          headerTitle: () => (<></>),
+          headerLeft: () => (
+            <Text style={{ fontSize: 16, fontFamily: "Montserrat_400Regular", marginLeft: 15 }}>{`Welcome, ${userData.firstName}`}</Text>
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <TouchableOpacity
+                style={{ justifyContent: 'center', alignItems: 'center', padding: 5, marginHorizontal: 10, height: 30, width: 30, borderRadius: 20, backgroundColor: '#E0D7FD' }}
+                onPress={() => router.push('/account/')}
+              >
+                <Feather size={16} name='user'></Feather>
+              </TouchableOpacity>
+
+            </View>
+          ),
+          headerStyle: {
+            backgroundColor: '#FFFFFF',
+          }
         }}
       />
       <Tabs.Screen
         name="groups"
         options={{
           title: 'Groups',
-          tabBarIcon: ({ color }) => <TabBarIcon name="group" color={color} />,
+          tabBarIcon: ({ color }) => <TabBarIcon name="users" color={color} />,
+          headerShown: false,
+        }}
+      />
+      <Tabs.Screen
+        name="cards"
+        options={{
+          title: 'Cards',
+          tabBarIcon: ({ color }) => <TabBarIcon name="credit-card" color={color} />,
+          headerShown: false,
         }}
       />
     </Tabs>
