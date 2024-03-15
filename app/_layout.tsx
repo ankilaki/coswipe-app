@@ -99,7 +99,9 @@ export default function RootLayout() {
             console.error(error)
           })
           setUnsubUserDoc(() => unsub)
-          router.replace('/tabs/')
+          navigation.reset({
+            routes: [{name: 'tabs'}]
+          });
 
         } else {
           const state = navigation.getState()

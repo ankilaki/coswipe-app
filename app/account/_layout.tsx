@@ -5,7 +5,7 @@ import { Feather } from '@expo/vector-icons';
 
 export default function AccountsLayout() {
     return (
-        <Stack screenOptions={{ headerShown: false, }}>
+        <Stack screenOptions={{ headerShown: false, presentation: 'modal'}}>
             <Stack.Screen name="index" options={{
                 title: "Account",
                 headerShown: true,
@@ -14,7 +14,9 @@ export default function AccountsLayout() {
                         <Feather name="x"size={20} color="black"></Feather>
                     </TouchableOpacity>
                 ), 
-                presentation: 'modal'
+                headerTitleStyle: {
+                    fontFamily: 'Montserrat_400Regular'
+                },
             }} />
         </Stack>
     )

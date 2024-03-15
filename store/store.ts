@@ -13,6 +13,15 @@ export const useSignUpStore = create((set) => ({
     setPassword:  (s:string) => set(() => ({password: s})),  
 }))
 
+export const useCreateGroupStore = create((set) => ({
+    name: "", 
+    setName: (s: string) => set(() => ({name: s})), 
+    monthly: false, 
+    setMonthly: (b: boolean) => set(() => ({monthly: b})), 
+    limit: 500, 
+    setLimit: (n: number) => set(() => ({limit: n}))
+}))
+
 export const useUserStore = create((set) => ({
     userData: null,
     token: null, 

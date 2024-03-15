@@ -39,7 +39,8 @@ const styles = StyleSheet.create({
         padding: 10,
         margin: 0,
         width: 300, 
-        fontSize: 18, 
+        fontSize: 16, 
         height: 50, 
+        fontFamily: 'Montserrat_400Regular'
     }
 })
