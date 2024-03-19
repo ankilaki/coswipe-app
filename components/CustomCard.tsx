@@ -2,11 +2,11 @@ import React, { PropsWithChildren, ReactNode, } from 'react'
 import { Props } from 'react-loader-spinner'
 import { View } from 'react-native'
 
-type CustomCard = {
+type CustomCardProps = {
     borderless?: boolean
     children: ReactNode | undefined
 }
-export default function CustomCard({borderless, children }: CustomCard) {
+export default function CustomCard({borderless, children }: CustomCardProps) {
     return (
         <View
             style={{
