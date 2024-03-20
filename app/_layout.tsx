@@ -1,6 +1,6 @@
 import React from 'react'
 import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { DarkTheme, DefaultTheme, NavigationProp, ThemeProvider } from '@react-navigation/native';
+import { DarkTheme, DefaultTheme, NavigationProp, ThemeProvider, createNavigationContainerRef } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { Stack, useNavigation, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -34,6 +34,8 @@ export const unstable_settings = {
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
+
+const navigationRef = createNavigationContainerRef()
 
 const MainTheme = {
   dark: false,
@@ -100,14 +102,19 @@ export default function RootLayout() {
           })
           setUnsubUserDoc(() => unsub)
           navigation.reset({
-            routes: [{name: 'tabs'}]
+            routes: [{ name: 'tabs' }]
           });
 
         } else {
-          const state = navigation.getState()
-          navigation.reset({
-            routes: [{name: 'auth'}]
-          });
+          if (navigationRef.isReady()) {
+            const state = navigation.getState()
+            navigation.reset({
+              routes: [{ name: 'auth' }]
+            });
+          } else { 
+            router.navigate('/auth/')
+          }
+
           setUser(null)
           setUserStore(null, null, null)
           console.log('Cleared User Store')
@@ -137,7 +144,7 @@ export default function RootLayout() {
         </Stack>
       </ThemeProvider>
     )
-  } 
+  }
   else {
     return <RootLayoutNav />;
   }

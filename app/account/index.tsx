@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { Montserrat_400Regular } from '@expo-google-fonts/montserrat';
 import { Feather } from '@expo/vector-icons';
 import { useUserStore } from '@/store/store';
-import UserIcon from '@/components/userIcon';
+import UserIcon from '@/components/UserIcon';
 const { auth } = require('@/firebaseConfig.native');
 
 
