@@ -18,50 +18,47 @@ export default function SignIn() {
     }
 
     return (
-        <KeyboardAvoidingView style={styles.keyboardContainer}  behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-        <SafeAreaView style={styles.container}>
-            
-            <View style={styles.contentContainer}>
-                <CustomTextInput
-                    onChangeText={setEmail}
-                    placeholder='Email'
-                    secureTextEntry={false}
-                    textContentType={'emailAddress'}
-                />
-                <CustomTextInput
-                    onChangeText={setPassword}
-                    placeholder='Password'
-                    secureTextEntry={true}
-                    textContentType={'password'}
-                />
-                <TouchableOpacity style={styles.loginButton} onPress={() => handleLogin()}>
-                    <Text style={styles.loginText}>LOGIN</Text>
-                </TouchableOpacity>
-            </View>
-            
-        </SafeAreaView>
+        <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+            <SafeAreaView style={styles.container}/>
+                <View style={styles.contentContainer}>
+                    <CustomTextInput
+                        onChangeText={setEmail}
+                        placeholder='Email'
+                        secureTextEntry={false}
+                        textContentType={'emailAddress'}
+                    />
+                    <CustomTextInput
+                        onChangeText={setPassword}
+                        placeholder='Password'
+                        secureTextEntry={true}
+                        textContentType={'password'}
+                    />
+                    <TouchableOpacity style={styles.loginButton} onPress={() => handleLogin()}>
+                        <Text style={styles.loginText}>Login</Text>
+                    </TouchableOpacity>
+                </View>
+
+
+
         </KeyboardAvoidingView>
     )
 }
 
 const styles = StyleSheet.create({
-    keyboardContainer: { 
-        flex: 1
+    keyboardContainer: {
+        flex: 1,
+        alignItems: 'center',
+        backgroundColor: '#FFFFFF'
     },
     container: {
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        flex: 1,
-        padding: 10
+        alignItems: 'flex-start',
+        paddingHorizontal: 10, 
+        width: '100%'
     },
     contentContainer: {
-        display: 'flex',
-        flexDirection: 'column',
         alignItems: 'center',
-        height: '30%',
-        width: '80%'
+        justifyContent: 'center',
+        flex: 1
     },
     loginButton: {
         alignItems: 'center',
@@ -72,12 +69,11 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         margin: 5,
         marginTop: 30
-
     },
     loginText: {
         color: 'white',
-        fontWeight: '600',
-        fontSize: 20
+        fontFamily: 'Montserrat_500Medium',
+        fontSize: 16
     }
 
 })

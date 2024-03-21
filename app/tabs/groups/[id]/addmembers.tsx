@@ -6,6 +6,7 @@ import { signInWithEmailAndPassword, getAuth } from 'firebase/auth';
 import { router, useLocalSearchParams } from 'expo-router'
 import { searchUser, sendInvite } from '@/util/apiFunctions';
 import { useDataStore, useUserStore } from '@/store/store';
+import UserIcon from '@/components/UserIcon';
 
 export default function AddMembersScreen() {
 
@@ -94,9 +95,7 @@ export default function AddMembersScreen() {
                                 key={userId}
                             >
                                 <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', marginRight: 10 }}>
-                                    <View style={{ height: 50, width: 50, borderRadius: 50, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                                        <Text style={styles.subtitleText}>{data.firstName.charAt(0).toUpperCase() + data.lastName.charAt(0).toUpperCase()}</Text>
-                                    </View>
+                                <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={userId} />
 
                                 </View>
                                 <View style={{justifyContent: 'flex-start', alignItems: 'flex-start', flex: 1}}>
@@ -125,7 +124,6 @@ export default function AddMembersScreen() {
                                 </View>
 
                             </View>
-                            <View style={styles.separator} key={`key${userId}`} />
                         </>
                     )
                 })}

@@ -7,6 +7,7 @@ import { router } from 'expo-router';
 import { getGroupData, getUserData } from '@/util/apiFunctions';
 import { Float } from 'react-native/Libraries/Types/CodegenTypes';
 import CustomCard from '@/components/CustomCard';
+import UserIcon from '@/components/UserIcon';
 
 
 export default function SplitIdScreen() {
@@ -73,9 +74,7 @@ export default function SplitIdScreen() {
                 <ScrollView contentContainerStyle={styles.infoContainer}>
                     <CustomCard borderless>
                         <View style={styles.detailsHeaderContainer}>
-                            <View style={{ height: 50, width: 50, borderRadius: 50, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                                <Text style={styles.subtitleText}>{chargerData.firstName.charAt(0).toUpperCase() + chargerData.lastName.charAt(0).toUpperCase()}</Text>
-                            </View>
+                            <UserIcon size={50} firstName={chargerData.firstName} lastName={chargerData.lastName} userId={data.charger} />
                             <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'flex-start', flex: 1, paddingHorizontal: 5, height: 40 }}>
                                 <Text style={styles.dateText}>{chargerData.firstName}</Text>
                                 <Text style={styles.dateText}>{chargerData.lastName}</Text>
@@ -125,13 +124,10 @@ export default function SplitIdScreen() {
                         </View>
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', flex: 1, marginVertical: 10 }}>
                             {chargeesData.map((charge: any) => {
-                                console.log(charge)
                                 return (
                                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }}>
                                         <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
-                                            <View style={{ height: 50, width: 50, borderRadius: 50, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                                                <Text style={styles.subtitleText}>{charge.userData.firstName.charAt(0).toUpperCase() + charge.userData.lastName.charAt(0).toUpperCase()}</Text>
-                                            </View>
+                                            <UserIcon size={50} firstName={charge.userData.firstName} lastName={charge.userData.lastName} userId={charge.debitUserId} />
                                             <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'flex-start', marginLeft: 5 }}>
                                                 <Text style={styles.dateText}>{charge.userData.firstName}</Text>
                                                 <Text style={styles.dateText}>{charge.userData.lastName}</Text>
@@ -153,9 +149,7 @@ export default function SplitIdScreen() {
                         <View style={styles.separator} />
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }}>
                             <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
-                                <View style={{ height: 50, width: 50, borderRadius: 50, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                                    <Text style={styles.subtitleText}>{chargerData.firstName.charAt(0).toUpperCase() + chargerData.lastName.charAt(0).toUpperCase()}</Text>
-                                </View>
+                                <UserIcon size={50} firstName={chargerData.firstName} lastName={chargerData.lastName} userId={data.charger} />
                                 <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'flex-start', marginLeft: 5 }}>
                                     <Text style={styles.dateText}>{chargerData.firstName}</Text>
                                     <Text style={styles.dateText}>{chargerData.lastName}</Text>

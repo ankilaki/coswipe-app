@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView, View, Text, ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { useDataStore, useUserStore } from '@/store/store';
 import { getUserData } from '@/util/apiFunctions';
+import UserIcon from '@/components/UserIcon';
 
 export default function GroupsMembersScreen() {
     const { id } = useLocalSearchParams<any>()
@@ -61,7 +62,6 @@ export default function GroupsMembersScreen() {
                 <>
 
                     <ScrollView contentContainerStyle={styles.infoContainer}>
-                        <View style={styles.separator} />
                         {Object.keys(membersData).map((memberId) => {
 
                             const data = membersData[memberId]
@@ -70,18 +70,14 @@ export default function GroupsMembersScreen() {
                                 <>
                                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', width: '100%', paddingVertical: 10 }} key={memberId}>
                                         <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', width: '100%'}}>
-                                            <View style={{ height: 50, width: 50, borderRadius: 50, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                                                <Text style={styles.subtitleText}>{data.firstName.charAt(0).toUpperCase() + data.lastName.charAt(0).toUpperCase()}</Text>
-                                            </View>
+                                        <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={memberId} />
                                             <View>
-                                                <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.firstName}</Text>
-                                                <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.lastName}</Text>
+                                                <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.firstName + " " + data.lastName}</Text>
                                             </View>
 
                                         </View>
                                         <></>
                                     </View>
-                                    <View style={styles.separator} key={`seperator${memberId}`} />
                                 </>
 
                             )
@@ -100,9 +96,7 @@ export default function GroupsMembersScreen() {
                                 <>
                                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', width: '100%', paddingVertical: 10 }} key={invitedId}>
                                         <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', width: '100%', }} >
-                                            <View style={{ height: 50, width: 50, borderRadius: 50, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                                                <Text style={styles.subtitleText}>{data.firstName.charAt(0).toUpperCase() + data.lastName.charAt(0).toUpperCase()}</Text>
-                                            </View>
+                                        <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={invitedId} />
                                             <View>
                                                 <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.firstName}</Text>
                                                 <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.lastName}</Text>
@@ -112,7 +106,6 @@ export default function GroupsMembersScreen() {
                                         </View>
                                         <></>
                                     </View>
-                                    <View style={styles.separator} key={`seperator${invitedId}`} />
                                 </>
 
                             )

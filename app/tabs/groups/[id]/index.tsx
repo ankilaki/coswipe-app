@@ -5,6 +5,7 @@ import { useDataStore, useUserStore } from '@/store/store';
 import { getUserData } from '@/util/apiFunctions';
 import { AntDesign } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import UserIcon from '@/components/UserIcon';
 
 
 export default function GroupIdScreen() {
@@ -114,13 +115,13 @@ export default function GroupIdScreen() {
                                     Members
                                 </Text>
                                 <View style={{ flexDirection: 'row', width: '100%', flexWrap: 'wrap', marginVertical: 10 }}>
-                                    {Object.values(membersData).map((member: any) => (
-                                        <View style={{ justifyContent: 'center', alignItems: 'center', width: '50%', marginVertical: 5 }} key={member.memberId}>
-                                            <View style={{ height: 50, width: 50, borderRadius: 50, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                                                <Text style={styles.subtitleText}>{member.firstName.charAt(0).toUpperCase() + member.lastName.charAt(0).toUpperCase()}</Text>
-                                            </View>
+                                    {Object.keys(membersData).map((member: string) => {
+                                        const data = membersData[member]
+                                        return (
+                                        <View style={{ justifyContent: 'center', alignItems: 'center', width: '50%', marginVertical: 5 }} key={member}>
+                                            <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={member} />
                                         </View>
-                                    ))}
+                                    )})}
                                 </View>
 
                             </TouchableOpacity>
@@ -162,9 +163,7 @@ export default function GroupIdScreen() {
 
                                         </View>
                                         <View>
-                                            <View style={{ height: 40, width: 40, borderRadius: 40, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                                                <Text style={styles.subtitleText}>{chargerData.firstName.charAt(0).toUpperCase() + chargerData.lastName.charAt(0).toUpperCase()}</Text>
-                                            </View>
+                                        <UserIcon size={40} firstName={chargerData.firstName} lastName={chargerData.lastName} userId={split.charger} />
 
                                         </View>
 

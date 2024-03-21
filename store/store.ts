@@ -30,7 +30,11 @@ export const useUserStore = create((set) => ({
         userData, 
         token, 
         userId
-    }))
+    })), 
+    profilePic: null, 
+    setProfilePic: (uri: string) => set(() => ({
+        profilePic: uri
+    })) 
 }))
 
 export const useDataStore = create((set) => ({

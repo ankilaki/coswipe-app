@@ -36,12 +36,14 @@
     },
     "plugins": [
       "expo-router",
-      "expo-font", 
-      "expo-image-picker",
-      {
-        "photosPermission": "CoSwipe accesses your photos to set a profile picture for your account.", 
-        "cameraPermission": "CoSwipe accesses your camera to set a profile picture for your account."
-      }
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "CoSwipe accesses your photos to set a profile picture for your account.",
+          "cameraPermission": "CoSwipe accesses your camera to set a profile picture for your account."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

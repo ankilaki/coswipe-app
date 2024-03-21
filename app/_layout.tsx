@@ -27,15 +27,8 @@ export {
   ErrorBoundary,
 } from 'expo-router';
 
-export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
-  initialRouteName: 'auth',
-};
-
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
-
-const navigationRef = createNavigationContainerRef()
 
 const MainTheme = {
   dark: false,
@@ -101,20 +94,19 @@ export default function RootLayout() {
             console.error(error)
           })
           setUnsubUserDoc(() => unsub)
+          console.log('redirecting to tabs')
           navigation.reset({
             routes: [{ name: 'tabs' }]
           });
+          router.replace("/tabs/")
 
         } else {
-          if (navigationRef.isReady()) {
-            const state = navigation.getState()
-            navigation.reset({
-              routes: [{ name: 'auth' }]
-            });
-          } else { 
-            router.navigate('/auth/')
-          }
-
+          const state = navigation.getState()
+          console.log('redirecting to auth')
+          navigation.reset({
+            routes: [{ name: 'auth' }]
+          });
+          router.replace("/auth/")
           setUser(null)
           setUserStore(null, null, null)
           console.log('Cleared User Store')
@@ -133,6 +125,7 @@ export default function RootLayout() {
   }, [])
 
   if (!loaded) {
+    console.log("App Loading")
     return null
   }
   else if (!user) {
@@ -146,6 +139,7 @@ export default function RootLayout() {
     )
   }
   else {
+    console.log("User: redirecting to tabs pages")
     return <RootLayoutNav />;
   }
 

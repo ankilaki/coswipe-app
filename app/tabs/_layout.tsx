@@ -9,6 +9,7 @@ import { useClientOnlyValue } from '@/components/useClientOnlyValue';
 import { useDataStore, useUserStore } from '@/store/store';
 import { router } from 'expo-router'
 import { QuerySnapshot, collection, doc, onSnapshot, query, where, or, Query } from 'firebase/firestore';
+import UserIcon from '@/components/UserIcon';
 const { db } = require('@/firebaseConfig.native')
 
 // You can explore the built-in icon families and icons on the web at https://iconhomes.expo.fyi/
@@ -103,7 +104,12 @@ export default function TabLayout() {
                 style={{ justifyContent: 'center', alignItems: 'center', padding: 5, marginHorizontal: 10, height: 30, width: 30, borderRadius: 20, backgroundColor: '#E0D7FD' }}
                 onPress={() => router.push('/account/')}
               >
-                <Feather size={16} name='user'></Feather>
+                <UserIcon
+                size={30}
+                firstName={userData.firstName}
+                lastName={userData.lastName}
+                userId={userId}
+              />
               </TouchableOpacity>
 
             </View>

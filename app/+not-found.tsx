@@ -2,8 +2,10 @@ import { Link, Stack } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
 import { Text, View } from '@/components/Themed';
+import React from 'react';
 
 export default function NotFoundScreen() {
+
   return (
     <>
       <Stack.Screen options={{ title: 'Oops!' }} />

@@ -6,7 +6,7 @@ import { Text, View } from '@/components/Themed';
 import { router } from 'expo-router';
 import { useDataStore, useUserStore } from '@/store/store';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { AntDesign } from '@expo/vector-icons';
+import { AntDesign, Feather } from '@expo/vector-icons';
 import CustomCard from '@/components/CustomCard';
 
 export default function TabOneScreen() {
@@ -26,14 +26,14 @@ export default function TabOneScreen() {
     if (transactionData) {
       const values: Array<Object> = Object.values(transactionData)
       values.reverse()
-      setFormattedTransactionData(values)
+      setFormattedTransactionData(values.slice(0, 4))
     }
 
   }, [transactionData])
 
   React.useEffect(() => {
     if (splitData) {
-      setFormattedSplitData(Object.keys(splitData).map((splitId) => {
+      setFormattedSplitData(Object.keys(splitData).slice(0, 4).map((splitId) => {
         return {
           splitId,
           ...splitData[splitId]
@@ -98,6 +98,8 @@ export default function TabOneScreen() {
               </TouchableOpacity>
             </View>
             {type == 'TRANSACTIONS' ? formattedTransactionData.map((item: any) => {
+
+
               return (
                 <View // Parent
                   key={item.transaction_id}
@@ -124,11 +126,12 @@ export default function TabOneScreen() {
                     />
                     <View style={{ display: 'flex', height: '100%', paddingVertical: 10, backgroundColor: '#FFFFFF', flexDirection: 'row', flexGrow: 1 }}>
                       <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', flexWrap: 'wrap' }}>
-                        <Text style={{ fontSize: 16, fontFamily: 'Montserrat_700Bold', flexWrap: 'wrap', flexGrow: 1 }}>{item.merchant_name.substring(0, 15)}</Text>
-                        <Text style={{ fontSize: 12, fontFamily: 'Montserrat_400Regular' }}>{item.date}</Text>
+                        <Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium', flexWrap: 'wrap', flexGrow: 1 }}>{item.merchant_name.substring(0, 15)}</Text>
+                        <Text style={{ fontSize: 14, fontFamily: 'Montserrat_400Regular' }}>{item.date}</Text>
                       </View>
                       <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', flexGrow: 1, alignItems: 'flex-end', marginRight: 10 }}>
-                        <Text style={{ fontSize: 16, fontFamily: 'Montserrat_700Bold' }}>{'$' + item.amount}</Text>
+                        <Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium' }}>{'$' + item.amount}</Text>
+
                       </View>
                     </View>
 
@@ -137,15 +140,28 @@ export default function TabOneScreen() {
               )
             }) : (
               formattedSplitData.map((item: any) => {
+
+                let amount = "";
+                let color = 'black'
+                if (userId == item.charger) {
+                  const sum = item.charges.reduce((total: number, charge: any) => total + parseFloat(charge.amount), 0)
+                  amount = `+$${sum}`
+                  color = 'green'
+                } else {
+
+                  for (const charge of item.charges) {
+                    if (charge.debitUserId == userId) {
+                      amount = `-$${charge.amount}`
+                    }
+                  }
+                  color = 'red'
+
+                }
+
                 return (
                   <View // Parent
                     key={item.splitId}
                     style={{
-                      // No backgroundColor
-                      // shadowColor: 'darkgrey',
-                      // shadowOffset: { width: 0, height: 1 },
-                      // shadowOpacity: 0.8,
-                      // shadowRadius: 1,
                       backgroundColor: 'transparent',
                       width: '100%',
                       marginVertical: 5,
@@ -163,11 +179,12 @@ export default function TabOneScreen() {
                       />
                       <View style={{ display: 'flex', height: '100%', paddingVertical: 10, backgroundColor: '#FFFFFF', flexDirection: 'row', flexGrow: 1 }}>
                         <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', flexWrap: 'wrap' }}>
-                          <Text style={{ fontSize: 16, fontFamily: 'Montserrat_600SemiBold', flexWrap: 'wrap', flexGrow: 1 }}>{item.transactionData.merchant_name.substring(0, 15)}</Text>
-                          <Text style={{ fontSize: 12, fontFamily: 'Montserrat_400Regular' }}>{item.groupId in groupData ? groupData[item.groupId].name : "Exited"}</Text>
+                          <Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium', flexWrap: 'wrap', flexGrow: 1 }}>{item.transactionData.merchant_name.substring(0, 15)}</Text>
+                          <Text style={{ fontSize: 14, fontFamily: 'Montserrat_400Regular' }}>{item.groupId in groupData ? groupData[item.groupId].name : "Exited"}</Text>
                         </View>
                         <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', flexGrow: 1, alignItems: 'flex-end', marginRight: 10 }}>
-                          <Text style={{ fontSize: 16, fontFamily: 'Montserrat_600SemiBold' }}>{'$' + item.transactionData.amount}</Text>
+                          <Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium' }}>{'$' + item.transactionData.amount}</Text>
+                          <Text style={{ fontSize: 16, fontFamily: 'Montserrat_400Regular', color: color }}>{amount}</Text>
                         </View>
                       </View>
 
@@ -176,6 +193,19 @@ export default function TabOneScreen() {
                 )
               })
             )}
+
+            <TouchableOpacity
+              style={{ width: '100%', alignItems: 'center', justifyContent: 'center', flexDirection: 'row', marginVertical: 10 }}
+              onPress={() => {
+                if (type == 'TRANSACTIONS') {
+                  router.navigate('/transactions/')
+                } else { 
+                  router.navigate('/splits/')
+                }
+              }}
+            >
+              <Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium', color: '#7045F8' }}>See All</Text>
+            </TouchableOpacity>
 
           </CustomCard>
 

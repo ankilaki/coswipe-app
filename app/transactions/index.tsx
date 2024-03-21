@@ -1,0 +1,76 @@
+import CustomCard from '@/components/CustomCard'
+import { useDataStore } from '@/store/store'
+import React from 'react'
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image } from 'react-native'
+import {router} from 'expo-router'
+
+export default function TransactionsScreen() {
+
+
+    const transactionData = useDataStore((state: any) => state.transactionData)
+    const [formattedTransactionData, setFormattedTransactionData] = React.useState<Array<Object>>([])
+
+    React.useEffect(() => {
+
+        if (transactionData) {
+            const values: Array<Object> = Object.values(transactionData)
+            values.reverse()
+            setFormattedTransactionData(values)
+        }
+
+    }, [transactionData])
+
+    return (
+        <View style={styles.container}>
+            <ScrollView contentContainerStyle={styles.scrollContainer}>
+                {formattedTransactionData.map((item: any) => {
+                    return (
+                            <TouchableOpacity
+                                style={{ display: 'flex', height: 60, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden', marginVertical: 10 }}
+                                onPress={() => router.push(`/transactions/${item.transaction_id}`)}
+                                key={item.transaction_id}
+                            >
+                                <Image
+                                    style={{ height: 40, width: 40, marginHorizontal: 10, borderRadius: 10 }}
+                                    source={{
+                                        uri: item.logo_url ? item.logo_url : item.personal_finance_category_icon_url
+                                    }}
+                                />
+                                <View style={{ display: 'flex', height: '100%', paddingVertical: 10, backgroundColor: '#FFFFFF', flexDirection: 'row', flexGrow: 1 }}>
+                                    <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', flexWrap: 'wrap' }}>
+                                        <Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium', flexWrap: 'wrap', flexGrow: 1 }}>{item.merchant_name.substring(0, 15)}</Text>
+                                        <Text style={{ fontSize: 14, fontFamily: 'Montserrat_400Regular' }}>{item.date}</Text>
+                                    </View>
+                                    <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', flexGrow: 1, alignItems: 'flex-end', marginRight: 10 }}>
+                                        <Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium' }}>{'$' + item.amount}</Text>
+
+                                    </View>
+                                </View>
+
+                            </TouchableOpacity>
+                    )
+                })}
+                <CustomCard borderless>
+                    <TouchableOpacity>
+
+                    </TouchableOpacity>
+                </CustomCard>
+
+            </ScrollView>
+        </View>
+    )
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#FFFFFF',
+    },
+    scrollContainer: {
+        flexDirection: 'column',
+        padding: 20,
+        alignItems: 'center',
+        flexGrow: 1,
+        backgroundColor: '#FFFFFF',
+    },
+})

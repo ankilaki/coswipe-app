@@ -12,6 +12,7 @@ const { auth } = require('@/firebaseConfig.native');
 export default function AccountsScreen() {
 
     const userData = useUserStore((state: any) => state.userData)
+    const userId = useUserStore((state: any) => state.userId)
 
     function handlePress() {
         signOut(auth).catch((error) => {
@@ -23,7 +24,7 @@ export default function AccountsScreen() {
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
                 <TouchableOpacity style={{...styles.itemContainer, marginBottom: 30}} onPress={() => router.navigate('/account/profile')}>
-                    <UserIcon size={40} firstName={userData.firstName} lastName={userData.lastName}/>
+                    <UserIcon size={40} firstName={userData.firstName} lastName={userData.lastName} userId={userId}/>
                     <View style={styles.itemDescriptionContainer}>
                         <Text style={styles.itemText}>{`${userData.firstName} ${userData.lastName}`}</Text>
                         <Text style={{...styles.itemText, fontSize: 14}}>{userData.email}</Text>
