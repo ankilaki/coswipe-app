@@ -12,7 +12,7 @@ export default function Signup() {
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
             <SafeAreaView style={styles.container}>
-                <Feather name='chevron-left' size={24} onPress={() => router.navigate("/auth/")} />
+                <Feather name='chevron-left' size={24} onPress={() => router.navigate("/")} />
             </SafeAreaView>
             <Text style={styles.header}>What's your Legal Name?</Text>
             <View style={styles.contentContainer}>
@@ -31,7 +31,7 @@ export default function Signup() {
 
             </View>
                 <TouchableOpacity style={styles.nextButton} onPress={() => router.navigate({
-                    pathname: '/auth/signup/phone',
+                    pathname: '/signup/phone',
                 })}>
                     <Text style={styles.nextText}  >Next</Text>
                     <Feather name='chevron-right' color='#7045F8' size={24}/>

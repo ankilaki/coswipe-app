@@ -23,7 +23,7 @@ export default function CreateGroupChooseName() {
                 textContentType="none"
             />
             <View style={styles.buttonContainer}>
-                <TouchableOpacity style={styles.button} onPress={() => router.push("/tabs/groups/create/setcontrols")}>
+                <TouchableOpacity style={styles.button} onPress={() => router.push("/groups/create/setcontrols")}>
                     <Text style={styles.buttonText}>{'Continue'}</Text>
                     <Feather name='chevron-right' size={16} color={'#7045F8'}/>
                 </TouchableOpacity>

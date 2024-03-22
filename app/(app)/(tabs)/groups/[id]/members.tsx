@@ -47,7 +47,7 @@ export default function GroupsMembersScreen() {
                 <View style={styles.titleContainer}>
                     <Text style={styles.titleText}>{"Members"}</Text>
                     <TouchableOpacity
-                        onPress={() => router.navigate(`/tabs/groups/${id}/addmembers`)}
+                        onPress={() => router.navigate(`/groups/${id}/addmembers`)}
                         style={{ height: 35, width: 35, borderRadius: 40, justifyContent: 'center', alignItems: 'center', backgroundColor: "#E3E3E3" }}
                     >
                         <Text style={{ fontSize: 18, fontWeight: "600" }}>+</Text>

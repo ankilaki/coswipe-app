@@ -50,7 +50,7 @@ export default function ChangePasswordScreen() {
             }
 
             alert("Password Changed Successfully")
-            router.navigate('/tabs/')
+            router.navigate('/')
             
 
         } catch (error: any) {

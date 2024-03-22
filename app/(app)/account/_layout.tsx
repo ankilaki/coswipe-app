@@ -22,7 +22,7 @@ export default function AccountsLayout() {
                 title: "Profile",
                 headerShown: true,
                 headerRight: () => (
-                    <TouchableOpacity onPress={() => router.navigate('/tabs/')}>
+                    <TouchableOpacity onPress={() => router.navigate('/')}>
                         <Feather name="x"size={20} color="black"></Feather>
                     </TouchableOpacity>
                 ), 
@@ -39,7 +39,7 @@ export default function AccountsLayout() {
                 title: "Change Your Password",
                 headerShown: true,
                 headerRight: () => (
-                    <TouchableOpacity onPress={() => router.navigate('/tabs/')}>
+                    <TouchableOpacity onPress={() => router.navigate('/')}>
                         <Feather name="x"size={20} color="black"></Feather>
                     </TouchableOpacity>
                 ), 

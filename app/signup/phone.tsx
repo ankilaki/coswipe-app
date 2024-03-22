@@ -15,7 +15,7 @@ export default function Phone() {
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
             <SafeAreaView style={styles.container}>
                 <Feather name='chevron-left' size={24} onPress={() => router.navigate({
-                    pathname: '/auth/signup/'
+                    pathname: '/signup/'
                 })} />
             </SafeAreaView>
             <Text style={styles.header}>Phone</Text>
@@ -31,7 +31,7 @@ export default function Phone() {
             </View>
             <TouchableOpacity style={styles.nextButton} onPress={() => {
                 router.navigate({
-                    pathname: '/auth/signup/emailpassword'
+                    pathname: '/signup/emailpassword'
                 })
             }} >
                 <Text style={styles.nextText}  >Next</Text>

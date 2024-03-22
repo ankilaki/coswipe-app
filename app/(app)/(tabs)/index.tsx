@@ -1,8 +1,7 @@
 import React from 'react'
-import { FlatList, SectionList, SectionListData, StyleSheet, Touchable, TouchableHighlight, TouchableOpacity, Image, ScrollView } from 'react-native';
+import { FlatList, SectionList, SectionListData, StyleSheet, Touchable, TouchableHighlight, TouchableOpacity, Image, ScrollView, Text, View } from 'react-native';
 import { signOut } from 'firebase/auth';
 import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
 import { router } from 'expo-router';
 import { useDataStore, useUserStore } from '@/store/store';
 import { SafeAreaView } from 'react-native-safe-area-context';

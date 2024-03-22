@@ -26,7 +26,7 @@ export default function transactionsId() {
             const response = await createSplit(selectedGroup, id, token)
             console.log(response)
             setLoading(false)
-            router.navigate("/tabs")
+            router.navigate("/")
         }
 
     }

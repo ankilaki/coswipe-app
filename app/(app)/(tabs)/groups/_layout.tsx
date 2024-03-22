@@ -13,7 +13,7 @@ export default function GroupsLayout() {
                         <Text style={{ fontSize: 20, fontFamily: "Montserrat_600SemiBold" }}>Groups</Text>
                 ), 
                 headerRight: () => (
-                    <TouchableOpacity onPress={() => router.navigate("/tabs/groups/create/")}>
+                    <TouchableOpacity onPress={() => router.navigate("/groups/create/")}>
                         <Feather name="plus"size={20} color="black"></Feather>
                     </TouchableOpacity>
                 ), 

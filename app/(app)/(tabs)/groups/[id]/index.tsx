@@ -109,7 +109,7 @@ export default function GroupIdScreen() {
                                     borderRadius: 10,
                                     backgroundColor: '#FBFBFB'
                                 }}
-                                onPress={() => router.push(`/tabs/groups/${id}/members`)}
+                                onPress={() => router.push(`/groups/${id}/members`)}
                             >
                                 <Text style={styles.cardHeaderText}>
                                     Members

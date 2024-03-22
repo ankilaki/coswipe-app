@@ -23,7 +23,7 @@ export default function EmailPassword() {
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
             <SafeAreaView style={styles.container}>
-                <Feather name='chevron-left' size={24} onPress={() => router.navigate({ pathname: '/auth/signup/phone' })} />
+                <Feather name='chevron-left' size={24} onPress={() => router.navigate('/signup/phone')} />
             </SafeAreaView>
             <Text style={styles.header}>Provide Email and Set Password</Text>
             <View style={styles.contentContainer}>
@@ -45,7 +45,7 @@ export default function EmailPassword() {
             <View style={styles.buttonContainer}>
                 <TouchableOpacity style={styles.nextButton} onPress={() => {
                     router.navigate({
-                        pathname: '/auth/signup/loading'
+                        pathname: '/signup/loading'
                     })
                 }} >
                     <Text style={styles.nextText}  >Next</Text>

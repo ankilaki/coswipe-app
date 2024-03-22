@@ -1,7 +1,6 @@
 import React from 'react'
-import { ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, Text, View } from 'react-native';
 import { AntDesign } from '@expo/vector-icons';
-import { Text, View } from '@/components/Themed';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDataStore, useUserStore } from '@/store/store';
 import { router } from 'expo-router';
@@ -100,7 +99,7 @@ export default function GroupsScreen() {
                         <GroupCard
                             key={groupId}
                             id={groupId}
-                            onPress={() => router.push(`/tabs/groups/${groupId}/`)}
+                            onPress={() => router.push(`/groups/${groupId}/`)}
                         />
                     )
                 })}

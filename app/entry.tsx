@@ -12,13 +12,13 @@ export default function Entry() {
             <View style={styles.contentContainer}>
                 <Image
                     style={styles.logo}
-                    source={require('../../assets/images/Logo.png')}
+                    source={require('@/assets/images/Logo.png')}
                 />
                 <View style={styles.buttonsContainer}>
-                    <TouchableOpacity style={styles.signupButton} onPress={() => router.push('/auth/signup/')}>
+                    <TouchableOpacity style={styles.signupButton} onPress={() => router.push('/signup/')}>
                         <Text style={styles.signupText}  >SIGN UP</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.signinButton} onPress={() => router.push('/auth/signin')}>
+                    <TouchableOpacity style={styles.signinButton} onPress={() => router.push('/signin')}>
                         <Text style={styles.signinText}>LOGIN</Text>
                     </TouchableOpacity>
                 </View>
