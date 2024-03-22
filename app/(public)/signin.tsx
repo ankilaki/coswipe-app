@@ -11,10 +11,11 @@ export default function SignIn() {
     const [password, setPassword] = React.useState<string>('')
 
     async function handleLogin() {
-        signInWithEmailAndPassword(getAuth(), email, password)
+        await signInWithEmailAndPassword(getAuth(), email, password)
             .catch(error => {
                 alert(error.message)
             })
+        
     }
 
     return (

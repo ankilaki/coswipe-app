@@ -9,8 +9,8 @@
     "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/images/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "resizeMode": "cover",
+      "backgroundColor": "#7045F8"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -47,6 +47,6 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    } 
   }
 }

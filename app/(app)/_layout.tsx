@@ -3,7 +3,7 @@ import { useDataStore, useUserStore } from '@/store/store'
 import { Redirect, Slot, SplashScreen, Stack } from 'expo-router'
 import { QuerySnapshot, collection, doc, getFirestore, onSnapshot, or, query, where } from 'firebase/firestore'
 import React from 'react'
-import { Text } from 'react-native'
+import { View, Image } from 'react-native'
 
 const db = getFirestore()
 export default function AuthenticatedAppLayout() {
@@ -71,7 +71,9 @@ export default function AuthenticatedAppLayout() {
 
     if (loading) {
         return (
-            <Text>Auth State Loading</Text>
+            <View style={{flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#7045F8'}}>
+                <Image source={require('@/assets/images/splash.png')} style={{flex: 1}} resizeMode='cover'/>
+            </View>
         )
     }
     if (!userId) {
@@ -81,7 +83,6 @@ export default function AuthenticatedAppLayout() {
         <Stack>
             <Stack.Screen name='(tabs)' options={{headerShown: false}}/>
             <Stack.Screen name='account' options={{headerShown: false, presentation: 'modal'}}/>
-            <Stack.Screen name='accounts' options={{headerShown: false}}/>
             <Stack.Screen name='splits' options={{headerShown: false}}/>
             <Stack.Screen name='transactions' options={{headerShown: false}}/>
 

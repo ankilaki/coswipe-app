@@ -5,47 +5,52 @@ import { router } from 'expo-router'
 import { useUserStore } from '@/store/store'
 
 export default function Entry() {
-    const user = useUserStore((state:any) => state.userId)
+    const user = useUserStore((state: any) => state.userId)
 
     return (
-        <SafeAreaView style={styles.container}>
+        <View style={styles.container}>
+            <SafeAreaView />
+            <Image
+                style={styles.logo}
+                source={require('@/assets/images/Logo.png')}
+            />
+            <Text style={styles.headerText}>
+                Split Bills
+                <Text style={{ color: '#7045F8' }}>{' Instantly'}</Text>
+            </Text>
+            <View style={{ flex: 1 }}></View>
             <View style={styles.contentContainer}>
-                <Image
-                    style={styles.logo}
-                    source={require('@/assets/images/Logo.png')}
-                />
-                <View style={styles.buttonsContainer}>
-                    <TouchableOpacity style={styles.signupButton} onPress={() => router.push('/signup/')}>
-                        <Text style={styles.signupText}  >SIGN UP</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity style={styles.signinButton} onPress={() => router.push('/signin')}>
-                        <Text style={styles.signinText}>LOGIN</Text>
-                    </TouchableOpacity>
-                </View>
+                <TouchableOpacity style={styles.signupButton} onPress={() => router.push('/signup/')}>
+                    <Text style={styles.signupText}  >SIGN UP</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.signinButton} onPress={() => router.push('/signin')}>
+                    <Text style={styles.signinText}>LOGIN</Text>
+                </TouchableOpacity>
             </View>
-        </SafeAreaView>
+
+        </View>
     )
 }
 
 const styles = StyleSheet.create({
     container: {
-        display: 'flex',
         flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
         flex: 1,
-        padding: 10
+        paddingHorizontal: 25,
+        paddingBottom: 40
     },
     contentContainer: {
-        display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        justifyContent: 'space-between',
-        height: '30%'
+    },
+    headerText: {
+        fontSize: 64,
+        fontFamily: 'Montserrat_600SemiBold',
+        color: 'black'
     },
     logo: {
-        width: 200,
-        height: 100,
+        width: 125,
+        height: 40,
         resizeMode: 'contain'
     },
     buttonsContainer: {
@@ -59,13 +64,13 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         padding: 10,
         backgroundColor: '#7045F8',
-        width: 300,
+        width: '100%',
         borderRadius: 10,
         margin: 10
     },
     signupText: {
         color: 'white',
-        fontWeight: '600', 
+        fontFamily: 'Montserrat_500Medium',
         fontSize: 20
     },
     signinButton: {
@@ -73,13 +78,13 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         padding: 10,
         borderColor: '#7045F8',
-        width: 300,
+        width: '100%',
         borderRadius: 10,
         margin: 10,
         borderWidth: 1
     },
     signinText: {
-        fontWeight: '600',
+        fontFamily: 'Montserrat_500Medium',
         fontSize: 20,
         color: '#7045F8'
     }

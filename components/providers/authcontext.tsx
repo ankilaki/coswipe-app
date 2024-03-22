@@ -3,20 +3,15 @@ import { getUserData } from '@/util/apiFunctions';
 import { User, createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
 import React from 'react';
+import {router} from 'expo-router'
 
 
 const { auth, db } = require('@/firebaseConfig.native')
 
 export const AuthContext = React.createContext<{
-    signIn: (email: string, password: string) => void;
-    signOut: () => void;
-    signUp: (email: string, password: string) => void;
     userId?: string | null;
     loading: boolean;
 }>({
-    signIn: (email: string, password: string) => null,
-    signOut: () => null,
-    signUp: (email: string, password: string) => null,
     userId: null,
     loading: false,
 });
@@ -53,7 +48,7 @@ export const SessionProvider = ({ children }: any) => {
                         console.error(error)
                     })
                     setUnsubUserDoc(() => unsub)
-                    setLoading(false)
+
 
                 } else {
                     setUser(null)
@@ -64,43 +59,21 @@ export const SessionProvider = ({ children }: any) => {
             } catch (error) {
                 console.error(error)
             }
+            const temp = loading
+            setLoading(false)
+                router.replace('/')
         });
 
         return unsubscribe;
     }, []);
 
-    const signIn = async (email: string, password: string) => {
-        try {
-            await signInWithEmailAndPassword(auth, email, password);
-        } catch (error) {
-            console.error(error);
-        }
-    };
-
-    const signUp = async (email: string, password: string) => {
-        try {
-            await createUserWithEmailAndPassword(auth, email, password);
-        } catch (error) {
-            console.error(error);
-        }
-    };
-
-    const logOut = async () => {
-        try {
-            await signOut(auth);
-        } catch (error) {
-            console.error(error);
-        }
-    };
+    
 
     return (
         <AuthContext.Provider
             value={{
                 userId: user,
                 loading,
-                signIn,
-                signOut: logOut,
-                signUp,
             }}>
             {children}
         </AuthContext.Provider>
