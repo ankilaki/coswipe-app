@@ -19,7 +19,9 @@ export const useCreateGroupStore = create((set) => ({
     monthly: false, 
     setMonthly: (b: boolean) => set(() => ({monthly: b})), 
     limit: 500, 
-    setLimit: (n: number) => set(() => ({limit: n}))
+    setLimit: (n: number) => set(() => ({limit: n})), 
+    onlyAdminCharges: true, 
+    setOnlyAdminCharges: (b: boolean) => set(() => ({onlyAdminCharges: b}))
 }))
 
 export const useUserStore = create((set) => ({
@@ -50,18 +52,10 @@ export const useDataStore = create((set) => ({
     setSplitData: (data:Object|null) => set(() => ({
         splitData: data
     })),
+    clear: () => set(() => ({
+        groupData: null, 
+        splitData: null, 
+        transactionData: null
+    }))
 
-}))
-
-export const createGroupStore = create((set) => ({
-    name: null,
-    setName: (s: string) => set(() => ({
-        name: s
-    })), 
-    monthly: null, 
-    limit: 0, 
-    setControls: (b: Boolean, n: Number) => set({
-        monthly: b, 
-        limit: n
-    })
 }))

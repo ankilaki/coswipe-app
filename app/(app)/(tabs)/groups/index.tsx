@@ -1,16 +1,15 @@
 import React from 'react'
 import { ScrollView, StyleSheet, TouchableOpacity, Text, View } from 'react-native';
-import { AntDesign } from '@expo/vector-icons';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDataStore, useUserStore } from '@/store/store';
 import { router } from 'expo-router';
-import { getGroupData, joinGroup } from '@/util/apiFunctions';
+import { cancelInvite, getGroupData, joinGroup } from '@/util/apiFunctions';
 import CustomCard from '@/components/CustomCard';
 
 export default function GroupsScreen() {
 
     const groupData = useDataStore((state: any) => state.groupData)
     const userData = useUserStore((state: any) => state.userData)
+    const userId = useUserStore((state: any) => state.userId)
     const token = useUserStore((state: any) => state.token)
     const [invitedData, setInvitedData] = React.useState<any>({})
 
@@ -27,7 +26,7 @@ export default function GroupsScreen() {
         }
 
         doEffect()
-    }, [groupData])
+    }, [groupData, userData.invited])
 
     return (
         <View style={styles.container}>
@@ -38,7 +37,7 @@ export default function GroupsScreen() {
 
                     return (
 
-                        <CustomCard>
+                        <CustomCard key={"invited" + groupId}>
                             <Text style={{ fontSize: 20, fontFamily: 'Montserrat_600SemiBold', marginBottom: 10 }}>{data.name}</Text>
                             <View style={{ flexDirection: 'row', width: '100%', marginVertical: 10 }}>
                                 <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -52,7 +51,7 @@ export default function GroupsScreen() {
                             </View>
                             <View style={{ flexDirection: 'row', width: '100%', marginVertical: 10 }}>
                                 <TouchableOpacity
-                                    onPress={() => console.log('Decline Pressed')}
+                                    onPress={() => cancelInvite(groupId, userId, token)}
                                     style={{
                                         display: 'flex',
                                         justifyContent: 'center',
@@ -93,7 +92,7 @@ export default function GroupsScreen() {
                         </CustomCard>
                     )
                 })}
-                {Object.keys(groupData).map((groupId) => {
+                {Object.keys(groupData).filter((groupId) => groupData[groupId].active).map((groupId) => {
 
                     return (
                         <GroupCard
@@ -103,6 +102,20 @@ export default function GroupsScreen() {
                         />
                     )
                 })}
+                <View style={{ width: '100%', marginBottom: 5, marginTop: 40 }}>
+                    <Text style={{ fontSize: 18, fontFamily: "Montserrat_600SemiBold" }}>Archived</Text>
+                </View>
+                {Object.keys(groupData).filter((groupId) => !groupData[groupId].active).map((groupId) => {
+
+                    return (
+                        <GroupCard
+                            key={groupId}
+                            id={groupId}
+                            onPress={() => router.push(`/groups/${groupId}/`)}
+                        />
+                    )
+                })}
+
             </ScrollView>
         </View>
     );
@@ -113,17 +126,7 @@ function GroupCard(props: any) {
     const item = useDataStore((state: any) => state.groupData[props.id])
 
     return (
-        <View // Parent
-            style={{
-                // No backgroundColor
-                flex: 1,
-                shadowColor: 'darkgrey',
-                shadowOffset: { width: 0, height: 1 },
-                shadowOpacity: 0.8,
-                shadowRadius: 1,
-                backgroundColor: 'transparent'
-            }}
-        >
+        <CustomCard borderless>
             <TouchableOpacity
                 style={{
                     display: 'flex',
@@ -148,7 +151,7 @@ function GroupCard(props: any) {
                 </View>
 
             </TouchableOpacity>
-        </View>
+        </CustomCard>
     )
 }
 
@@ -165,9 +168,9 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
     },
     separator: {
-        marginVertical: 30,
         height: 1,
-        width: '80%',
+        width: '100%',
+        backgroundColor: 'black'
     },
 
     groupContainer: {

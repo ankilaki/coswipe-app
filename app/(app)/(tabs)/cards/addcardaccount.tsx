@@ -22,9 +22,7 @@ export default function AddBankAccount() {
     const [linkToken, setLinkToken] = React.useState('')
 
     const token = useUserStore((state: any) => state.token)
-
-
-
+    
     React.useEffect(() => {
         async function onLoad() {
             try {
@@ -45,7 +43,8 @@ export default function AddBankAccount() {
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <SafeAreaView style={styles.container}>
+            <SafeAreaView/>
+            <View style={styles.container}>
                 <View style={styles.headerContainer}>
                     <Text style={styles.header}>Connect your Credit or Debit Card</Text>
                 </View>
@@ -78,7 +77,7 @@ export default function AddBankAccount() {
                     )}
 
                 </View>
-            </SafeAreaView>
+            </View>
         </KeyboardAvoidingView>
     )
 
@@ -109,8 +108,8 @@ const styles = StyleSheet.create({
         width: '80%',
     },
     header: {
-        fontWeight: '800',
-        fontSize: 36,
+        fontFamily: 'Montserrat_500Medium',
+        fontSize: 32,
         color: 'black'
     },
     buttonContainer: {
@@ -128,8 +127,8 @@ const styles = StyleSheet.create({
     },
     nextText: {
         color: 'white',
-        fontWeight: '600',
-        fontSize: 20
+        fontFamily: 'Montserrat_500Medium',
+        fontSize: 18
     },
     backContainer: {
         display: 'flex',

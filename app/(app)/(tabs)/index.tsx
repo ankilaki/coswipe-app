@@ -192,19 +192,58 @@ export default function TabOneScreen() {
                 )
               })
             )}
+            {type == 'TRANSACTIONS' && formattedTransactionData.length == 0 ? (
+              <>
+                {!userData.card ? (
+                  <>
+                    <Text style={styles.infoText}>Add a card to start splitting your transactions.</Text>
+                    <TouchableOpacity
+                      style={{ width: '100%', alignItems: 'center', justifyContent: 'center', flexDirection: 'row', marginVertical: 10 }}
+                      onPress={() => {
+                        router.navigate('/cards/addcardaccount')
+                      }}
+                    ><Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium', color: '#7045F8' }}>Add Card</Text></TouchableOpacity>
+                  </>
 
-            <TouchableOpacity
-              style={{ width: '100%', alignItems: 'center', justifyContent: 'center', flexDirection: 'row', marginVertical: 10 }}
-              onPress={() => {
-                if (type == 'TRANSACTIONS') {
-                  router.navigate('/transactions/')
-                } else { 
-                  router.navigate('/splits/')
+                ) : (
+                  <>
+                    <Text style={styles.infoText}>No Transactions</Text>
+                  </>
+
+                )
+
                 }
-              }}
-            >
-              <Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium', color: '#7045F8' }}>See All</Text>
-            </TouchableOpacity>
+              </>
+            ) : (
+              <>
+                {type == 'TRANSACTIONS' && (
+                  <TouchableOpacity
+                    style={{ width: '100%', alignItems: 'center', justifyContent: 'center', flexDirection: 'row', marginVertical: 10 }}
+                    onPress={() => {
+                      router.navigate('/transactions/')
+                    }}
+                  ><Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium', color: '#7045F8' }}>See All</Text></TouchableOpacity>
+                )}
+              </>
+
+
+
+            )}
+            {type == 'SPLITS' && formattedSplitData.length == 0 ? (
+              <Text style={styles.infoText}>No Splits</Text>
+            ) : (
+              <>
+                {type == 'SPLITS' && (
+                  <TouchableOpacity
+                    style={{ width: '100%', alignItems: 'center', justifyContent: 'center', flexDirection: 'row', marginVertical: 10 }}
+                    onPress={() => {
+                      router.navigate('/splits/')
+                    }}
+                  ><Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium', color: '#7045F8' }}>See All</Text></TouchableOpacity>
+                )}
+              </>
+
+            )}
 
           </CustomCard>
 
@@ -263,4 +302,10 @@ const styles = StyleSheet.create({
     height: 1,
     width: '100%',
   },
+  infoText: {
+    fontSize: 14,
+    fontFamily: 'Montserrat_400Regular',
+    color: 'black',
+    marginVertical: 10
+  }
 });

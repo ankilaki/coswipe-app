@@ -57,7 +57,7 @@ export default function SplitIdScreen() {
         <View style={styles.container}>
             <SafeAreaView style={styles.header}>
                 <Image
-                    style={{ height: 65, width: 65, margin: 10, borderRadius: 10 }}
+                    style={{ height: 50, width: 50, margin: 10, borderRadius: 10 }}
                     source={{
                         uri: data.transactionData.logo_url ? data.transactionData.logo_url : data.transactionData.personal_finance_category_icon_url
                     }} />
@@ -74,7 +74,7 @@ export default function SplitIdScreen() {
                 <ScrollView contentContainerStyle={styles.infoContainer}>
                     <CustomCard borderless>
                         <View style={styles.detailsHeaderContainer}>
-                            <UserIcon size={50} firstName={chargerData.firstName} lastName={chargerData.lastName} userId={data.charger} />
+                            <UserIcon size={40} firstName={chargerData.firstName} lastName={chargerData.lastName} userId={data.charger} />
                             <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'flex-start', flex: 1, paddingHorizontal: 5, height: 40 }}>
                                 <Text style={styles.dateText}>{chargerData.firstName}</Text>
                                 <Text style={styles.dateText}>{chargerData.lastName}</Text>
@@ -113,10 +113,10 @@ export default function SplitIdScreen() {
                     <CustomCard>
                         <View style={{ display: 'flex', height: 60, backgroundColor: '#FFFFF', flexDirection: 'row', flexGrow: 1 }}>
                             <View style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: '#FFFFFF', width: '100%' }}>
-                                <Text style={{ fontSize: 20, fontFamily: 'Montserrat_700Bold', flexWrap: 'wrap', marginBottom: 10 }}>{groupData.name}</Text>
+                                <Text style={{ fontSize: 18, fontFamily: 'Montserrat_400Regular', flexWrap: 'wrap', marginBottom: 10 }}>{groupData.name}</Text>
                                 {"totalCharge" in groupData && (
-                                    <View style={{ height: 15, width: '100%', borderRadius: 10, backgroundColor: '#E3E3E3', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start' }}>
-                                        <View style={{ backgroundColor: '#63BB30', borderRadius: 10, width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 5)}%`, height: 13 }} />
+                                    <View style={{ height: 15, width: '100%', borderRadius: 10, backgroundColor: '#F4F4F6', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start' }}>
+                                        <View style={{ backgroundColor: '#E0D7FD', borderRadius: 10, width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 5)}%`, height: 13 }} />
                                     </View>
                                 )}
 
@@ -125,9 +125,9 @@ export default function SplitIdScreen() {
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', flex: 1, marginVertical: 10 }}>
                             {chargeesData.map((charge: any) => {
                                 return (
-                                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }}>
+                                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }} key={charge.debitUserId}>
                                         <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
-                                            <UserIcon size={50} firstName={charge.userData.firstName} lastName={charge.userData.lastName} userId={charge.debitUserId} />
+                                            <UserIcon size={40} firstName={charge.userData.firstName} lastName={charge.userData.lastName} userId={charge.debitUserId} />
                                             <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'flex-start', marginLeft: 5 }}>
                                                 <Text style={styles.dateText}>{charge.userData.firstName}</Text>
                                                 <Text style={styles.dateText}>{charge.userData.lastName}</Text>
@@ -137,8 +137,8 @@ export default function SplitIdScreen() {
 
                                         <Text style={{
                                             color: 'black',
-                                            fontSize: 24,
-                                            fontFamily: 'Montserrat_500Medium'
+                                            fontSize: 18,
+                                            fontFamily: 'Montserrat_400Regular'
                                         }}>{'-$' + charge.amount}</Text>
 
                                     </View>
@@ -149,7 +149,7 @@ export default function SplitIdScreen() {
                         <View style={styles.separator} />
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }}>
                             <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
-                                <UserIcon size={50} firstName={chargerData.firstName} lastName={chargerData.lastName} userId={data.charger} />
+                                <UserIcon size={40} firstName={chargerData.firstName} lastName={chargerData.lastName} userId={data.charger} />
                                 <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'flex-start', marginLeft: 5 }}>
                                     <Text style={styles.dateText}>{chargerData.firstName}</Text>
                                     <Text style={styles.dateText}>{chargerData.lastName}</Text>
@@ -159,8 +159,8 @@ export default function SplitIdScreen() {
 
                             <Text style={{
                                 color: 'black',
-                                fontSize: 24,
-                                fontFamily: 'Montserrat_500Medium'
+                                fontSize: 18,
+                                fontFamily: 'Montserrat_400Regular'
                             }}>{'+$' + data.charges.reduce((sum: Float, val: any) => sum + parseFloat(val.amount), 0)}</Text>
 
                         </View>
@@ -199,13 +199,13 @@ const styles = StyleSheet.create({
     },
     titleText: {
         color: 'black',
-        fontSize: 28,
-        fontFamily: 'Montserrat_700Bold'
+        fontSize: 22,
+        fontFamily: 'Montserrat_600SemiBold'
     },
     subtitleText: {
         color: 'black',
-        fontSize: 16,
-        fontFamily: 'Montserrat_700Bold'
+        fontSize: 14,
+        fontFamily: 'Montserrat_500Medium'
     },
     infoContainer: {
         display: 'flex',
@@ -239,8 +239,8 @@ const styles = StyleSheet.create({
     },
     amountText: {
         color: 'black',
-        fontSize: 28,
-        fontFamily: 'Montserrat_700Bold'
+        fontSize: 22,
+        fontFamily: 'Montserrat_600SemiBold'
     },
     mapContainer: {
         height: 250,

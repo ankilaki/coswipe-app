@@ -5,9 +5,9 @@ import { getDownloadURL, getStorage, ref } from 'firebase/storage'
 
 type UserIcon = {
     size: number
-    firstName: string
-    lastName: string
-    userId: string
+    firstName?: string
+    lastName?: string
+    userId?: string
 }
 export default function UserIcon({ size, firstName, lastName, userId }: UserIcon) {
 
@@ -38,9 +38,16 @@ export default function UserIcon({ size, firstName, lastName, userId }: UserIcon
         )
     }
 
+    if (firstName && lastName) {
+        return (
+            <View style={{ height: size, width: size, borderRadius: size, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                <Text style={{color: 'black',fontSize: 16, fontFamily: 'Montserrat_700Bold'}}>{firstName.charAt(0).toUpperCase() + lastName.charAt(0).toUpperCase()}</Text>
+            </View>
+        )
+    }
+
     return (
         <View style={{ height: size, width: size, borderRadius: size, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-            <Text style={{color: 'black',fontSize: 16, fontFamily: 'Montserrat_700Bold'}}>{firstName.charAt(0).toUpperCase() + lastName.charAt(0).toUpperCase()}</Text>
         </View>
     )
 }

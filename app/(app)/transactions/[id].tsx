@@ -6,6 +6,7 @@ import MapView, { Marker } from 'react-native-maps';
 import { createSplit } from '@/util/apiFunctions';
 import { router } from 'expo-router';
 import CustomCard from '@/components/CustomCard';
+import ActionButton from '@/components/ActionButton';
 
 
 export default function transactionsId() {
@@ -23,8 +24,9 @@ export default function transactionsId() {
     async function handlePress() {
         if (selectedGroup) {
             setLoading(true)
-            const response = await createSplit(selectedGroup, id, token)
-            console.log(response)
+            await createSplit(selectedGroup, id, token).then((res) => console.log(res)).catch((err) => {
+             alert(err.response.data)   
+            })
             setLoading(false)
             router.navigate("/")
         }
@@ -47,7 +49,7 @@ export default function transactionsId() {
         <View style={styles.container}>
             <SafeAreaView style={styles.header}>
                 <Image
-                    style={{ height: 65, width: 65, margin: 10, borderRadius: 10 }}
+                    style={{ height: 50, width: 50, margin: 10, borderRadius: 10 }}
                     source={{
                         uri: data.logo_url ? data.logo_url : data.personal_finance_category_icon_url
                     }} />
@@ -116,21 +118,7 @@ export default function transactionsId() {
 
 
             <View style={styles.splitContainer}>
-                <TouchableOpacity
-                    onPress={() => handlePress()}
-                    style={{
-                        ...styles.splitButton,
-                        backgroundColor: selectedGroup == null ? "#FBFBFB" : "#7045F8"
-                    }}
-                    disabled={selectedGroup == null}>
-                    <Text style={{
-                        ...styles.splitButtonText,
-                        color: selectedGroup == null ? "#E3E3E3" : "white"
-                    }}
-                    >
-                        SPLIT
-                    </Text>
-                </TouchableOpacity>
+                <ActionButton label='Split' onPress={() => handlePress()} disabled={selectedGroup == null}/>
             </View>
             <Modal
                 animationType="slide"
@@ -142,7 +130,7 @@ export default function transactionsId() {
                         <Text style={styles.headerText}>Select a Group</Text>
                     </SafeAreaView>
                     <FlatList
-                        data={formattedGroupData}
+                        data={formattedGroupData.filter((group: any) => group.active)}
                         style={{ flex: 1, width: '100%' }}
                         showsVerticalScrollIndicator={false}
                         renderItem={({ item }: any) => {
@@ -166,7 +154,6 @@ export default function transactionsId() {
                 animationType='fade'
                 transparent={true}
                 visible={loading}
-
             >
                 <View
                     style={{ ...styles.container, justifyContent: 'center', backgroundColor: 'rgba(244, 244, 244, 0.5)', paddingHorizontal: 20 }}
@@ -185,14 +172,14 @@ function GroupCard(props: any) {
 
     return (
         <TouchableOpacity
-            style={{ display: 'flex', height: 85, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden' }}
+            style={{ display: 'flex', height: 60, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden' }}
             onPress={() => props.onPress()}
         >
             <View style={{ display: 'flex', height: '100%', padding: 10, backgroundColor: '#FFFFFF', flexDirection: 'row', flexGrow: 1 }}>
                 <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', width: '100%' }}>
-                    <Text style={{ fontSize: 20, fontFamily: 'Montserrat_700Bold', flexWrap: 'wrap', flexGrow: 1 }}>{item.name}</Text>
+                    <Text style={{ fontSize: 18, fontFamily: 'Montserrat_400Regular', flexWrap: 'wrap', flexGrow: 1 }}>{item.name}</Text>
                     <View style={{ height: 15, width: '100%', borderRadius: 10, backgroundColor: '#E3E3E3', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start' }}>
-                        <View style={{ backgroundColor: '#63BB30', borderRadius: 10, width: `${Math.max(item.totalCharge / item.limit * 100, 5)}%`, height: 13 }} />
+                        <View style={{ backgroundColor: '#E0D7FD', borderRadius: 10, width: `${Math.max(item.totalCharge / item.limit * 100, 5)}%`, height: 13 }} />
                     </View>
                 </View>
             </View>
@@ -233,13 +220,13 @@ const styles = StyleSheet.create({
     },
     titleText: {
         color: 'black',
-        fontSize: 28,
-        fontFamily: 'Montserrat_700Bold'
+        fontSize: 22,
+        fontFamily: 'Montserrat_600SemiBold'
     },
     subtitleText: {
         color: 'black',
-        fontSize: 16,
-        fontFamily: 'Montserrat_700Bold'
+        fontSize: 14,
+        fontFamily: 'Montserrat_500Medium'
     },
     infoContainer: {
         display: 'flex',
@@ -273,8 +260,8 @@ const styles = StyleSheet.create({
     },
     amountText: {
         color: 'black',
-        fontSize: 28,
-        fontFamily: 'Montserrat_700Bold'
+        fontSize: 22,
+        fontFamily: 'Montserrat_600SemiBold'
     },
     mapContainer: {
         height: 250,
@@ -287,9 +274,9 @@ const styles = StyleSheet.create({
     headerText: {
         marginTop: 20,
         marginBottom: 10,
-        fontSize: 20,
+        fontSize: 18,
         color: 'black',
-        fontFamily: "Montserrat_700Bold"
+        fontFamily: "Montserrat_500Medium"
     },
     groupButton: {
         backgroundColor: '#FBFBFB',
@@ -298,7 +285,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         padding: 20,
-        height: 85, 
+        height: 60, 
         width: '100%'
     },
     groupButtonText: {
@@ -313,9 +300,11 @@ const styles = StyleSheet.create({
     splitContainer: {
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'flex-end',
+        justifyContent: 'center',
+        alignItems: 'center',
         padding: 20,
         width: '100%',
+        backgroundColor: '#F4F4F6'
     },
     splitButton: {
         borderRadius: 10,

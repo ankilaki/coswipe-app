@@ -52,7 +52,8 @@ const styles = StyleSheet.create({
     buttonContainer: {
         flexGrow: 1,
         alignItems: 'center', 
-        marginVertical: 20, 
+        marginTop: 20, 
+        marginBottom: 40,  
         justifyContent: 'flex-end'
     }, 
     button: {

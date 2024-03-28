@@ -1,4 +1,4 @@
-import { useUserStore } from '@/store/store';
+import { useDataStore, useUserStore } from '@/store/store';
 import { getUserData } from '@/util/apiFunctions';
 import { User, createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
@@ -25,6 +25,7 @@ export const SessionProvider = ({ children }: any) => {
 
     const [loading, setLoading] = React.useState(true);
     const setUserStore = useUserStore((state: any) => state.setUser)
+    const clearDataStore = useDataStore((state: any) => state.clear)
     const [user, setUser] = React.useState<any>(null)
     const [unsubUserDoc, setUnsubUserDoc] = React.useState<Function>(() => () => console.log("Ran Unsub"))
 
@@ -53,6 +54,7 @@ export const SessionProvider = ({ children }: any) => {
                 } else {
                     setUser(null)
                     setUserStore(null, null, null)
+                    clearDataStore()
                     console.log('Cleared User Store')
                     unsubUserDoc()
                 }

@@ -2,23 +2,24 @@ import CustomCard from '@/components/CustomCard';
 import { useUserStore } from '@/store/store';
 import { getItemData } from '@/util/apiFunctions';
 import { Feather } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React from 'react';
-import { View, Text, ActivityIndicator, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 
 function capitalizeFirstLetterOfEveryWord(str: string) {
     // Split the string into an array of words
     const words = str.split(' ');
-  
+
     // Iterate through each word in the array
     const capitalizedWords = words.map(word => {
-      // Capitalize the first letter of each word and append the rest of the word
-      return word.charAt(0).toUpperCase() + word.slice(1);
+        // Capitalize the first letter of each word and append the rest of the word
+        return word.charAt(0).toUpperCase() + word.slice(1);
     });
-  
+
     // Join the capitalized words back into a single string
     return capitalizedWords.join(' ');
-  }
-  
+}
+
 
 export default function CardsScreen() {
 
@@ -60,6 +61,17 @@ export default function CardsScreen() {
     return (
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
+                {!userData.card && (
+                    <View style={styles.sectionContainer}>
+                        <Text style={styles.descriptionText}>Add a Card to Start Splitting Your Transactions</Text>
+                        <TouchableOpacity onPress={() => router.navigate('/cards/addcardaccount')} style={styles.button}>
+                            <Text style={styles.buttonText}>Add Card</Text>
+                        </TouchableOpacity>
+
+
+                    </View>
+
+                )}
                 {Object.keys(itemData).map((itemId: string) => {
 
                     const data = itemData[itemId]
@@ -67,14 +79,14 @@ export default function CardsScreen() {
                     return (
                         <CustomCard key={itemId}>
                             <View style={{ width: '100%', flexDirection: 'row', alignItems: 'center' }}>
-                                <Feather name={data.accountType == 'bank' ? 'briefcase' : 'credit-card'} size={30} color='black' style={{marginRight: 20}}/>
+                                <Feather name={data.accountType == 'bank' ? 'briefcase' : 'credit-card'} size={30} color='black' style={{ marginRight: 20 }} />
                                 <View>
-                                    <Text style={{fontSize: 16, fontFamily: 'Montserrat_600SemiBold', marginBottom: 5}}>
+                                    <Text style={{ fontSize: 16, fontFamily: 'Montserrat_600SemiBold', marginBottom: 5 }}>
                                         {data.name}
                                     </Text>
-                                    <Text style={{fontSize: 14, fontFamily: 'Montserrat_400Regular'}}>
+                                    <Text style={{ fontSize: 14, fontFamily: 'Montserrat_400Regular' }}>
                                         {`\u2022\u2022 ${data.mask}   ${capitalizeFirstLetterOfEveryWord(data.subtype)}`}
-                                        </Text>
+                                    </Text>
                                 </View>
                             </View>
                         </CustomCard>
@@ -88,10 +100,7 @@ export default function CardsScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        flexDirection: 'column',
-        justifyContent: 'center',
         backgroundColor: '#F4F4F6',
-
     },
     separator: {
         marginVertical: 30,
@@ -99,10 +108,37 @@ const styles = StyleSheet.create({
         width: '80%',
     },
     scrollContainer: {
-        flex: 1,
-        flexDirection: 'column',
+        flexGrow: 1,
         backgroundColor: '#F4F4F6',
         paddingHorizontal: 25,
         paddingTop: 20
     },
+    sectionContainer: {
+        width: '100%',
+        alignItems: 'center'
+    },
+
+    buttonText: {
+        fontFamily: 'Montserrat_400Regular',
+        fontSize: 16,
+        color: 'black'
+    },
+    button: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 10,
+        margin: 10,
+        borderRadius: 10,
+        backgroundColor: '#E0D7FD'
+    },
+    descriptionText: {
+        fontFamily: 'Montserrat_400Regular',
+        fontSize: 16,
+        color: 'black',
+        width: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+        textAlign: 'center',
+        marginVertical: 20
+    }
 });

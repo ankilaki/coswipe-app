@@ -94,8 +94,8 @@ const styles = StyleSheet.create({
         width: '80%',
     },
     header: {
-        fontWeight: '800',
-        fontSize: 36,
+        fontFamily: 'Montserrat_500Medium',
+        fontSize: 32,
         color: 'black'
     },
     buttonContainer: {
@@ -113,8 +113,8 @@ const styles = StyleSheet.create({
     },
     nextText: {
         color: 'white',
-        fontWeight: '600',
-        fontSize: 20
+        fontFamily: 'Montserrat_500Medium',
+        fontSize: 18
     },
     backContainer: {
         display: 'flex',

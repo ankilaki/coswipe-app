@@ -2,10 +2,12 @@ import React from 'react';
 import { View, Text, StyleSheet, SafeAreaView, Image, ScrollView, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useDataStore, useUserStore } from '@/store/store';
-import { getUserData } from '@/util/apiFunctions';
-import { AntDesign } from '@expo/vector-icons';
+import { deactivateGroup, getUserData, leaveGroup } from '@/util/apiFunctions';
+import { AntDesign, Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import UserIcon from '@/components/UserIcon';
+import CustomCard from '@/components/CustomCard';
+import ActionButton from '@/components/ActionButton';
 
 
 export default function GroupIdScreen() {
@@ -24,6 +26,7 @@ export default function GroupIdScreen() {
     const token = useUserStore((state: any) => state.token)
     const [membersData, setMembersData] = React.useState<any>({})
     const [loading, setLoading] = React.useState(true)
+    const userId = useUserStore((state: any) => state.userId)
 
     React.useEffect(() => {
         async function doEffect() {
@@ -43,11 +46,6 @@ export default function GroupIdScreen() {
 
     return (
         <View style={styles.container}>
-            <SafeAreaView style={styles.header}>
-                <View style={styles.titleContainer}>
-                    <Text style={styles.titleText}>{groupData.name}</Text>
-                </View>
-            </SafeAreaView>
             {loading ? (
                 <View style={{ ...styles.infoContainer, alignItems: 'center', flex: 1 }}>
                     <ActivityIndicator size="large" color="#7045F8" />
@@ -57,86 +55,70 @@ export default function GroupIdScreen() {
 
                     <ScrollView contentContainerStyle={styles.infoContainer}>
 
-                        <View style={{ flexDirection: 'row', marginVertical: 10, justifyContent: 'center', width: '100%', }}>
-                            <View // Parent
-                                style={{
-                                    // No backgroundColor
-                                    shadowColor: 'darkgrey',
-                                    shadowOffset: { width: 0, height: 1 },
-                                    shadowOpacity: 0.8,
-                                    shadowRadius: 1,
-                                    backgroundColor: 'transparent',
-                                    marginRight: 10,
-                                    width: '60%'
-                                }}
-                            >
-                                <View style={{ flexDirection: 'column', borderRadius: 10, backgroundColor: '#FBFBFB', padding: 10, }}>
-                                    <Text style={styles.cardHeaderText}>Usage</Text>
-                                    <View style={{ flex: 1, width: '100%', justifyContent: 'center', alignItems: 'center', marginVertical: 10 }}>
-                                        <View style={{ flexDirection: 'row', width: '100%' }}>
-                                            <View style={{ flexDirection: 'row-reverse', width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 5)}%` }}>
-                                                <Text style={styles.descriptionText}>{'$' + groupData.totalCharge}</Text>
-                                            </View>
 
-                                        </View>
-                                        <View style={{ height: 20, width: '100%', borderRadius: 10, backgroundColor: '#E3E3E3', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start' }}>
-                                            <View style={{ backgroundColor: '#63BB30', borderRadius: 10, width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 5)}%`, height: 18, flexDirection: 'row-reverse' }} >
+                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginVertical: 0, width: '100%', }}>
+                            <CustomCard shrink grow={1}>
+                                <Text style={styles.cardHeaderText}>Status</Text>
+                                {groupData.active ? (
+                                    <Feather name='check-circle' size={30} color={'#7045F8'} />
+                                ) : (
+                                    <Feather name='archive' size={30} color={'#7045F8'} />
+                                )}
+                            </CustomCard>
+                            <CustomCard shrink grow={1} borderless>
+                                <TouchableOpacity
+                                    style={{
+                                        flexDirection: 'column',
+                                        borderRadius: 10,
+                                        width: '100%', 
+                                        padding: 15 
+                                    }}
+                                    onPress={() => router.push(`/groups/${id}/members`)}
+                                >
+                                    <Text style={styles.cardHeaderText}>
+                                        Members
+                                    </Text>
+                                    <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+                                        {Object.keys(membersData).map((member: string) => {
+                                            const data = membersData[member]
+                                            return (
+                                                <View style={{ justifyContent: 'center', alignItems: 'center', margin: 5 }} key={member}>
+                                                    <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={member} />
+                                                </View>
+                                            )
+                                        })}
+                                    </View>
 
-                                            </View>
+                                </TouchableOpacity>
+
+                            </CustomCard>
+                            <CustomCard>
+                                <Text style={styles.cardHeaderText}>Usage</Text>
+                                <View style={{ width: '100%', justifyContent: 'center', alignItems: 'center', marginVertical: 10 }}>
+                                    <View style={{ flexDirection: 'row', width: '100%' }}>
+                                        <View style={{ flexDirection: 'row-reverse', width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 10)}%` }}>
+                                            <Text style={styles.descriptionText}>{'$' + groupData.totalCharge}</Text>
                                         </View>
-                                        <View style={{ flexDirection: 'row-reverse', width: '100%' }}>
-                                            <Text style={styles.descriptionText}>{'$' + groupData.limit}</Text>
+
+                                    </View>
+                                    <View style={{ height: 20, width: '100%', borderRadius: 10, backgroundColor: '#E3E3E3', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start', overflow: 'hidden' }}>
+                                        <View style={{ backgroundColor: '#E0D7FD', borderRadius: 10, width: `${groupData.totalCharge / groupData.limit * 100}%`, height: 18, flexDirection: 'row-reverse' }} >
+
                                         </View>
                                     </View>
+                                    <View style={{ flexDirection: 'row-reverse', width: '100%' }}>
+                                        <Text style={styles.descriptionText}>{'$' + groupData.limit}</Text>
+                                    </View>
                                 </View>
-                            </View>
-                            <View // Parent
-                                style={{
-                                    // No backgroundColor
-                                    flex: 1,
-                                    shadowColor: 'darkgrey',
-                                    shadowOffset: { width: 0, height: 1 },
-                                    shadowOpacity: 0.8,
-                                    shadowRadius: 1,
-                                    backgroundColor: 'transparent',
-                                }}
-                            >
-                            <TouchableOpacity
-                                style={{
-                                    flexDirection: 'column',
-                                    flex: 1,
-                                    padding: 10,
-                                    borderRadius: 10,
-                                    backgroundColor: '#FBFBFB'
-                                }}
-                                onPress={() => router.push(`/groups/${id}/members`)}
-                            >
-                                <Text style={styles.cardHeaderText}>
-                                    Members
-                                </Text>
-                                <View style={{ flexDirection: 'row', width: '100%', flexWrap: 'wrap', marginVertical: 10 }}>
-                                    {Object.keys(membersData).map((member: string) => {
-                                        const data = membersData[member]
-                                        return (
-                                        <View style={{ justifyContent: 'center', alignItems: 'center', width: '50%', marginVertical: 5 }} key={member}>
-                                            <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={member} />
-                                        </View>
-                                    )})}
-                                </View>
-
-                            </TouchableOpacity>
-                            </View>
-
+                            </CustomCard>
                         </View>
                         <View style={{ width: '100%', marginBottom: 5, marginTop: 20 }}>
-                            <Text style={{ fontSize: 20, fontFamily: "Montserrat_700Bold" }}>Activity</Text>
+                            <Text style={{ fontSize: 18, fontFamily: "Montserrat_700Bold" }}>Activity</Text>
                         </View>
 
-                        <View style={styles.separator} ></View>
+                        {Object.values(splitData).map( (split: any) => {
 
-                        {Object.values(splitData).map((split: any) => {
 
-                            const chargerData = membersData[split.charger]
 
                             return (
                                 <>
@@ -163,20 +145,41 @@ export default function GroupIdScreen() {
 
                                         </View>
                                         <View>
-                                        <UserIcon size={40} firstName={chargerData.firstName} lastName={chargerData.lastName} userId={split.charger} />
+                                            <UserIcon size={40} userId={split.charger} />
 
                                         </View>
 
                                         <View style={{ flexDirection: 'row', justifyContent: "flex-end", alignItems: 'center', width: 100 }}>
                                             <Text style={{ ...styles.splitText, marginRight: 5 }}>{"$" + split.amount}</Text>
-                                            <AntDesign name="right" size={15} color="black" />
+                                            <Feather name="chevron-right" size={20} color="black" />
                                         </View>
 
                                     </TouchableOpacity>
-                                    <View style={styles.separator} key={`key${split.timestamp}`} />
                                 </>
                             )
                         })}
+                        <View style={styles.separator}/>
+                        <View style={{height: 30}}/>
+                        {groupData.active && (
+                            <>
+                            
+                             {userId == groupData.owner ? (
+                                <ActionButton label='Deactivate' soft={true} onPress={async () => {
+                                    setLoading(true)
+                                    await deactivateGroup(id, token)
+                                    setLoading(false)
+                                }}/>
+                            ) : (
+                                <ActionButton label='Leave' soft={true} onPress={async () => {
+                                    setLoading(true)
+                                    await leaveGroup(id, token)
+                                    router.navigate('/groups/')
+                                    setLoading(false)
+                                }}/>
+                            )}
+                            </>
+                        )}
+                       
 
                     </ScrollView>
                 </>
@@ -189,8 +192,6 @@ export default function GroupIdScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        flexDirection: 'column',
-        alignItems: 'center',
         backgroundColor: '#F4F4F6',
     },
     header: {
@@ -235,7 +236,7 @@ const styles = StyleSheet.create({
         fontFamily: 'Montserrat_600SemiBold',
         fontSize: 18,
         color: 'black',
-        marginBottom: 10
+        marginBottom: 10, width: '100%'
     },
     descriptionText: {
         fontFamily: "Montserrat_400Regular",
@@ -243,8 +244,8 @@ const styles = StyleSheet.create({
         color: 'black',
     },
     splitText: {
-        fontFamily: 'Montserrat_600SemiBold',
-        fontSize: 18,
+        fontFamily: 'Montserrat_500Medium',
+        fontSize: 16,
         color: 'black'
     },
     detailsContainer: {

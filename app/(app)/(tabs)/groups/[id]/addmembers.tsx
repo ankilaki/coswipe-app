@@ -7,6 +7,7 @@ import { router, useLocalSearchParams } from 'expo-router'
 import { searchUser, sendInvite } from '@/util/apiFunctions';
 import { useDataStore, useUserStore } from '@/store/store';
 import UserIcon from '@/components/UserIcon';
+import LoadingModal from '@/components/LoadingModal';
 
 export default function AddMembersScreen() {
 
@@ -21,7 +22,7 @@ export default function AddMembersScreen() {
 
     async function handlePress() {
         setLoading(true)
-        await sendInvite(selectedUsers.map((item) => item.userId), id, token); //TOPDO
+        await sendInvite(selectedUsers.map((item) => item.userId), id, token);
         setLoading(false)
         router.back()
     }
@@ -40,9 +41,9 @@ export default function AddMembersScreen() {
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <SafeAreaView style={styles.container}>
+            <View style={styles.container}>
 
-                <View style={{ borderRadius: 10, margin: 10, backgroundColor: '#FBFBFB', flex: 1 }}>
+                <View style={{ borderRadius: 10, margin: 10, backgroundColor: '#FFFFFF', flex: 1 }}>
                     <TextInput
                         style={styles.input}
                         onChangeText={(s: any) => setSearchTerm(s)}
@@ -54,10 +55,10 @@ export default function AddMembersScreen() {
                     style={{padding: 10, borderRadius: 10, backgroundColor: '#7045F8', justifyContent: 'center', alignItems: 'center'}}
                     onPress={() => handlePress()}
                 >
-                    <Text style={{fontSize: 16, fontFamily:'Montserrat_700Bold', color: 'white'}}>DONE</Text>
+                    <Text style={{fontSize: 16, fontFamily:'Montserrat_500Medium', color: 'white'}}>Done</Text>
                 </TouchableOpacity>
 
-            </SafeAreaView>
+            </View>
             <ScrollView contentContainerStyle={styles.infoContainer}>
                 <View style={{ width: '100%', flexWrap: 'wrap', alignItems: 'center', marginVertical: 2 }}>
                     {selectedUsers.map((user) => (
@@ -130,19 +131,7 @@ export default function AddMembersScreen() {
 
 
             </ScrollView>
-            <Modal
-                animationType='fade'
-                transparent={true}
-                visible={loading}
-
-            >
-                <View
-                    style={{ ...styles.container, justifyContent: 'center', backgroundColor: 'rgba(244, 244, 244, 0.5)', paddingHorizontal: 20 }}
-                >
-                    <ActivityIndicator size="large" color="#7045F8"/>
-                </View>
-
-            </Modal>
+           <LoadingModal loading={loading}/>
         </KeyboardAvoidingView>
     )
 }

@@ -2,8 +2,10 @@ import React from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView, View, Text, ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { useDataStore, useUserStore } from '@/store/store';
-import { getUserData } from '@/util/apiFunctions';
+import { cancelInvite, getUserData } from '@/util/apiFunctions';
 import UserIcon from '@/components/UserIcon';
+import { Feather } from '@expo/vector-icons';
+import LoadingModal from '@/components/LoadingModal';
 
 export default function GroupsMembersScreen() {
     const { id } = useLocalSearchParams<any>()
@@ -39,82 +41,75 @@ export default function GroupsMembersScreen() {
 
         doEffect()
 
-    }, [])
+    }, [groupData.members, groupData.invited])
 
     return (
         <View style={styles.container}>
-            <SafeAreaView style={styles.header}>
-                <View style={styles.titleContainer}>
-                    <Text style={styles.titleText}>{"Members"}</Text>
-                    <TouchableOpacity
-                        onPress={() => router.navigate(`/groups/${id}/addmembers`)}
-                        style={{ height: 35, width: 35, borderRadius: 40, justifyContent: 'center', alignItems: 'center', backgroundColor: "#E3E3E3" }}
-                    >
-                        <Text style={{ fontSize: 18, fontWeight: "600" }}>+</Text>
-                    </TouchableOpacity>
-                </View>
-            </SafeAreaView>
-            {loading ? (
-                <View style={{ ...styles.infoContainer, alignItems: 'center', flex: 1 }}>
-                    <ActivityIndicator size="large" color="#7045F8" />
-                </View>
-            ) : (
-                <>
 
-                    <ScrollView contentContainerStyle={styles.infoContainer}>
-                        {Object.keys(membersData).map((memberId) => {
 
-                            const data = membersData[memberId]
+            <ScrollView contentContainerStyle={styles.infoContainer}>
+                {Object.keys(membersData).map((memberId) => {
 
-                            return (
-                                <>
-                                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', width: '100%', paddingVertical: 10 }} key={memberId}>
-                                        <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', width: '100%'}}>
-                                        <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={memberId} />
-                                            <View>
-                                                <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.firstName + " " + data.lastName}</Text>
-                                            </View>
+                    const data = membersData[memberId]
 
-                                        </View>
-                                        <></>
-                                    </View>
-                                </>
+                    return (
 
-                            )
-                        })}
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', width: '100%', paddingVertical: 10 }} key={memberId}>
+                            <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center' }}>
+                                <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={memberId} />
+                                <View>
+                                    <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.firstName + " " + data.lastName}</Text>
+                                </View>
 
-                        <View style={{ display: 'flex', width: '100%', marginTop: 20 }}>
-                            <Text style={{ fontSize: 20, fontFamily: "Montserrat_700Bold" }}>Invited</Text>
+                            </View>
+                            {memberId == groupData.owner && (
+                                <View>
+                                <Text style={{ ...styles.subtitleText, marginHorizontal: 10, color: '#7045F8' }}>{"Admin"}</Text>
+                            </View>
+                            )}
                         </View>
-                        <View style={styles.separator} />
-
-                        {Object.keys(invitedData).map((invitedId) => {
-
-                            const data = invitedData[invitedId]
-
-                            return (
-                                <>
-                                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', width: '100%', paddingVertical: 10 }} key={invitedId}>
-                                        <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', width: '100%', }} >
-                                        <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={invitedId} />
-                                            <View>
-                                                <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.firstName}</Text>
-                                                <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.lastName}</Text>
-
-                                            </View>
-
-                                        </View>
-                                        <></>
-                                    </View>
-                                </>
-
-                            )
-                        })}
 
 
-                    </ScrollView>
-                </>
-            )}
+                    )
+                })}
+
+                <View style={{ display: 'flex', width: '100%', marginTop: 20 }}>
+                    <Text style={{ fontSize: 20, fontFamily: "Montserrat_700Bold" }}>Invited</Text>
+                </View>
+                <View style={styles.separator} />
+
+                {Object.keys(invitedData).map((invitedId) => {
+
+                    const data = invitedData[invitedId]
+
+                    return (
+
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', width: '100%', paddingVertical: 10 }} key={invitedId}>
+                            <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', }} >
+                                <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={invitedId} />
+                                <View>
+                                    <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.firstName}</Text>
+                                    <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.lastName}</Text>
+
+                                </View>
+
+                            </View>
+                            <TouchableOpacity onPress={async () => {
+                                setLoading(true)
+                                await cancelInvite(id, invitedId, token)
+                                setLoading(false)
+                            }}>
+                                <Feather name='x' size={20} color={'black'} />
+                            </TouchableOpacity>
+                        </View>
+
+
+                    )
+                })}
+
+
+            </ScrollView>
+            <LoadingModal loading={loading} />
 
         </View>
     )

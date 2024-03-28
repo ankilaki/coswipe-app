@@ -19,6 +19,25 @@ export async function getUserData(userId: string, token: string) {
 
 }
 
+export async function createGroup(name: string, limit: number, monthly: boolean, onlyAdminCharges: boolean, token: string) {
+    try {
+        const response = await axios.post(API_URL + `/groups/`, {
+            name,
+            monthly, 
+            limit, 
+            onlyAdminCharges
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
 export async function getGroupData(groupId: string, token: string) {
     try {
         const response = await axios.get(API_URL + `/groups/${groupId}`, {
@@ -137,6 +156,53 @@ export async function sendInvite(invited: Array<string>, groupId: string, token:
     try {
         const response = await axios.post(API_URL + `/groups/${groupId}/invite`, {
             invited
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
+export async function cancelInvite(groupId: string, invited: string, token: string) {
+    try {
+        const response = await axios.post(API_URL + `/groups/${groupId}/cancelInvite`, {
+            invited
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
+
+export async function deactivateGroup(groupId: string, token: string) {
+    try {
+        const response = await axios.post(API_URL + `/groups/${groupId}/deactivate`, {
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
+export async function leaveGroup(groupId: string, token: string) {
+    try {
+        const response = await axios.post(API_URL + `/groups/${groupId}/leave`, {
         }, {
             headers: {
                 Authorization: 'Bearer ' + token
