@@ -1,69 +1,86 @@
 import React from 'react';
-import { KeyboardAvoidingView, SafeAreaView, View, Text, StyleSheet, Platform, TouchableOpacity } from 'react-native';
-import {PlaidLink, LinkLogLevel, LinkSuccess, LinkIOSPresentationStyle } from 'react-native-plaid-link-sdk';
+import { KeyboardAvoidingView, SafeAreaView, View, Text, StyleSheet, Platform, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { PlaidLink, LinkLogLevel, LinkSuccess, LinkIOSPresentationStyle, openLink, LinkExit } from 'react-native-plaid-link-sdk';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import { getLinkToken } from '@/util/apiFunctions';
+import { Redirect, router } from 'expo-router';
+import { exchangeToken, getLinkToken } from '@/util/apiFunctions';
 import { useUserStore } from '@/store/store';
+
+const CustomPlaidLink = (props:any) => {
+    function onPress() {
+        var _a;
+        (_a = props.onPress) === null || _a === void 0 ? void 0 : _a.call(props);
+        openLink(props);
+    }
+    return <TouchableOpacity style={styles.nextButton} onPress={onPress}>{props.children}</TouchableOpacity>;
+};
 
 export default function AddBankAccount() {
 
     const [loading, setLoading] = React.useState(false)
-
     const [linkToken, setLinkToken] = React.useState('')
-
     const token = useUserStore((state: any) => state.token)
+    const bank = useUserStore((state: any) => state.userData?.bank)
+    
+    React.useEffect(() => {
+        async function onLoad() {
+            try {
+                setLoading(true)
+                const response = await getLinkToken(token, "bank");
+                console.log(response)
+                setLinkToken(response.link_token)
+                setLoading(false)
+                console.log(linkToken)
 
-    async function handlePress() {
-        try {
-            setLoading(true)
-            const response = await getLinkToken(token, "bank");
-            console.log(response)
-            setLinkToken(response.link_token)
-            setLoading(false)
-            console.log(linkToken)
-
-        } catch (error) {
-            console.error(error)
+            } catch (error) {
+                console.error(error)
+            }
         }
 
+        onLoad()
+    }, [])
+
+    if (bank) {
+        return <Redirect href={"/authorization"}/>
     }
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <SafeAreaView style={styles.container}>
+            <SafeAreaView/>
+            <View style={styles.container}>
                 <View style={styles.headerContainer}>
                     <Text style={styles.header}>Connect your Bank Account</Text>
                 </View>
                 <View style={styles.contentContainer}>
-                    
-                        <PlaidLink
+                    {loading && (
+                        <ActivityIndicator size="large" color="#7045F8" />
+                    )}
+
+
+
+
+                </View>
+                <View style={styles.buttonContainer}>
+                    {linkToken && (
+                        <CustomPlaidLink
                             tokenConfig={{
                                 token: linkToken,
                                 noLoadingState: false,
                                 logLevel: LinkLogLevel.ERROR
                             }}
-                            onSuccess={() => console.log('successful')}
+                            onSuccess={(success:LinkSuccess) => exchangeToken(success.publicToken, "card", token)}
 
-                            onExit={() => console.log('exited')}
-
-                            // OPTIONAL - MODAL or FULL_SCREEEN presentation on iOS. Defaults to MODAL.
-                            // UI is always presented in full screen on Android.
+                            onExit={(exit:LinkExit) => console.log(exit.error)}
+                            
                             iOSPresentationStyle={LinkIOSPresentationStyle.MODAL}
                         >
-                            <Text>Connect Account</Text>
-                        </PlaidLink>
+                            <Text style={styles.nextText}>Connect Account</Text>
+                        </CustomPlaidLink>
 
-                    
-
+                    )}
 
                 </View>
-                <View style={styles.buttonContainer}>
-                    <TouchableOpacity style={styles.nextButton} onPress={handlePress}>
-                        <Text style={styles.nextText}  >Connect Account</Text>
-                    </TouchableOpacity>
-                </View>
-            </SafeAreaView>
+            </View>
         </KeyboardAvoidingView>
     )
 
@@ -71,7 +88,8 @@ export default function AddBankAccount() {
 
 const styles = StyleSheet.create({
     keyboardContainer: {
-        flex: 1
+        flex: 1, 
+        marginBottom: 25
     },
     container: {
         display: 'flex',

@@ -7,6 +7,7 @@ export default function AuthLayout() {
             <Stack.Screen name="index" options={{headerShown: false, animation: 'flip'}}/>
             <Stack.Screen name="phone" options={{headerShown: false, animation: 'flip'}}/>
             <Stack.Screen name="emailpassword" options={{headerShown: false, animation: 'flip'}}/>
+            <Stack.Screen name="address" options={{headerShown: false, animation: 'flip'}}/>
             <Stack.Screen name="loading" options={{headerShown: false, animation: 'flip'}}/>
         </Stack>
     )

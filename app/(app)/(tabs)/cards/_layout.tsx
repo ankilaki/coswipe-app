@@ -16,7 +16,6 @@ export default function CardsLayout() {
                 )
             }} />
             <Stack.Screen name='addcardaccount' options={{headerShown: false}}/>
-            <Stack.Screen name='addbankaccount' options={{headerShown: false}}/>
         </Stack>
     )
 }

@@ -6,11 +6,13 @@ export const useSignUpStore = create((set) => ({
     email: '', 
     phone: '', 
     password: '',
+    address: {},
     setFirstName: (s:string) => set(() => ({firstName: s})), 
     setLastName:  (s:string) => set(() => ({lastName: s})), 
     setEmail:  (s:string) => set(() => ({email: s})), 
     setPhone:  (s:string) => set(() => ({phone: s})), 
-    setPassword:  (s:string) => set(() => ({password: s})),  
+    setPassword:  (s:string) => set(() => ({password: s})), 
+    setAddress: (o: any) => set(() => ({address: o})) 
 }))
 
 export const useCreateGroupStore = create((set) => ({
@@ -27,7 +29,8 @@ export const useCreateGroupStore = create((set) => ({
 export const useUserStore = create((set) => ({
     userData: null,
     token: null, 
-    userId: null, 
+    userId: null,
+    
     setUser: (userId:string|null, token:string|null, userData:object|null) => set(() => ({
         userData, 
         token, 
@@ -36,6 +39,10 @@ export const useUserStore = create((set) => ({
     profilePic: null, 
     setProfilePic: (uri: string) => set(() => ({
         profilePic: uri
+    })), 
+    emailVerified: null,
+    setEmailVerified: (b: boolean) => set(() => ({
+        emailVerified: b
     })) 
 }))
 

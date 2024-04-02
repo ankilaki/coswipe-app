@@ -31,7 +31,7 @@ export default function Phone() {
             </View>
             <TouchableOpacity style={styles.nextButton} onPress={() => {
                 router.navigate({
-                    pathname: '/signup/emailpassword'
+                    pathname: '/signup/address'
                 })
             }} >
                 <Text style={styles.nextText}  >Next</Text>

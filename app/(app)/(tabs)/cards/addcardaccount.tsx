@@ -65,7 +65,7 @@ export default function AddBankAccount() {
                                 noLoadingState: false,
                                 logLevel: LinkLogLevel.ERROR
                             }}
-                            onSuccess={(success:LinkSuccess) => exchangeToken(success.publicToken, "card", token)}
+                            onSuccess={(success:LinkSuccess) => exchangeToken(success.publicToken, "bank", token)}
 
                             onExit={(exit:LinkExit) => console.log(exit.error)}
                             
@@ -85,7 +85,8 @@ export default function AddBankAccount() {
 
 const styles = StyleSheet.create({
     keyboardContainer: {
-        flex: 1
+        flex: 1, 
+        marginBottom: 25
     },
     container: {
         display: 'flex',

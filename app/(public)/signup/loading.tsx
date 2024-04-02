@@ -15,6 +15,7 @@ export default function Phone() {
     const phone = useSignUpStore((state: any) => state.phone)
     const email = useSignUpStore((state: any) => state.email)
     const password = useSignUpStore((state: any) => state.password)
+    const address = useSignUpStore((state: any) => state.address)
 
     const [error, setError] = React.useState(null)
 
@@ -24,7 +25,8 @@ export default function Phone() {
             lastName,
             phone,
             email,
-            password
+            password, 
+            address
         }, {
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded'

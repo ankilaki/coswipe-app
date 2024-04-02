@@ -25,6 +25,7 @@ export const SessionProvider = ({ children }: any) => {
 
     const [loading, setLoading] = React.useState(true);
     const setUserStore = useUserStore((state: any) => state.setUser)
+    const setEmailVerified = useUserStore((state: any) => state.setEmailVerified)
     const clearDataStore = useDataStore((state: any) => state.clear)
     const [user, setUser] = React.useState<any>(null)
     const [unsubUserDoc, setUnsubUserDoc] = React.useState<Function>(() => () => console.log("Ran Unsub"))
@@ -39,6 +40,7 @@ export const SessionProvider = ({ children }: any) => {
                     const uid = user.uid
                     const token = await user.getIdToken()
                     const data = await getUserData(uid, token)
+                    setEmailVerified(user.emailVerified)
                     setUserStore(uid, token, data)
                     setUser(uid)
                     console.log("Set initial User Data")

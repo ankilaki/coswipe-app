@@ -214,3 +214,33 @@ export async function leaveGroup(groupId: string, token: string) {
         throw error
     }
 }
+
+export async function acceptTerms(token: string) {
+    try {
+        const response = await axios.post(API_URL + `/auth/accept-terms`, {
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
+export async function acceptAuthorization(token: string) {
+    try {
+        const response = await axios.post(API_URL + `/auth/authorize`, {
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
