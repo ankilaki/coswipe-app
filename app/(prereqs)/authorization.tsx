@@ -4,7 +4,6 @@ import { Redirect } from 'expo-router';
 import { acceptAuthorization, acceptTerms, getItemData } from '@/util/apiFunctions';
 import { useUserStore } from '@/store/store';
 import ActionButton from '@/components/ActionButton';
-import WebView from 'react-native-webview';
 
 
 export default function Authorization() {
