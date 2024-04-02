@@ -1,10 +1,10 @@
 import React from 'react';
-import {SafeAreaView, View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import {SafeAreaView, View, Text, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { Redirect } from 'expo-router';
 import { acceptTerms} from '@/util/apiFunctions';
 import { useUserStore } from '@/store/store';
 import ActionButton from '@/components/ActionButton';
-import WebView from 'react-native-webview';
+import { termsandconditions } from '@/assets/termsandconditions';
 
 
 export default function EmailVerification() {
@@ -34,8 +34,9 @@ export default function EmailVerification() {
                     {loading ? (
                         <ActivityIndicator size="large" color="#7045F8" />
                     ) : (
-                        <WebView source={{uri: 'https://coswipe.net/terms-and-conditions'}} style={{width: 300}}/>
-
+                        <ScrollView>
+                            <Text style={{fontFamily: 'Montserrat_400Regular'}}>{termsandconditions}</Text>
+                        </ScrollView>
                     )}
                 </View>
                 <View style={styles.buttonContainer}>
