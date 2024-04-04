@@ -16,6 +16,8 @@ export default function Authorization() {
     async function handlePress() {
         setLoading(true)
         await acceptAuthorization(token)
+        const data = await getItemData(bank, token)
+        setBankData(data)
         setLoading(false)
     }
 
@@ -26,6 +28,8 @@ export default function Authorization() {
             setBankData(data)
             setLoading(false)
         }
+
+        doEffect()
 
     }, [])
 
@@ -45,7 +49,7 @@ export default function Authorization() {
                         <ActivityIndicator size="large" color="#7045F8" />
                     ) : (
                         <ScrollView showsVerticalScrollIndicator={false}>
-                            <AuthorizationAgreement/>
+                            <AuthorizationAgreement />
                         </ScrollView>
 
                     )}
@@ -62,7 +66,7 @@ export default function Authorization() {
 function AuthorizationAgreement() {
     return (
         <View>
-            <Text style={{fontFamily: 'Montserrat_400Regular'}}>
+            <Text style={{ fontFamily: 'Montserrat_400Regular' }}>
                 Your Authorization for ACH Debits and Credits{'\n\n'}
                 By agreeing to these Terms, you authorize CoSwipe, Inc. (CoSwipe”) to electronically debit and credit your designated deposit account at your designated depository financial institution (your “Bank Account”) via ACH and, if ever applicable, to correct erroneous debits and credits via ACH for subsequent entries (initiated under the terms of my standing authorization) that require my affirmative action to initiate those future entries{'\n\n'}
                 You also acknowledge that the amount and frequency of the foregoing debits and credits may vary and that you waive your right to receive prior notice of the amount and date of each debit and credit.{'\n\n'}
