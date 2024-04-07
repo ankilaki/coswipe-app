@@ -6,8 +6,44 @@ import { Feather } from '@expo/vector-icons';
 import { useSignUpStore } from '@/store/store';
 
 export default function Signup() {
-    const setFirstName = useSignUpStore((state: any) => state.setFirstName)
-    const setLastName = useSignUpStore((state: any) => state.setLastName)
+    const [firstName, setFirstName] = useSignUpStore((state: any) => [state.firstName, state.setFirstName])
+    const [lastName, setLastName] = useSignUpStore((state: any) => [state.lastName, state.setLastName])
+    const [error, setError] = React.useState<any>({ firstName: null, lastName: null });
+    const isFirstRenderFirstName = React.useRef(true);
+    const isFirstRenderLastName = React.useRef(true);
+
+    React.useEffect(() => {
+      if (isFirstRenderFirstName.current) {
+        isFirstRenderFirstName.current = false;
+        return; // Skip the effect during the initial mount
+      }
+
+      setError({
+        ...error,
+        firstName: firstName.length < 2 ? "First name must be at least 2 characters" : null,
+      });
+    }, [firstName]);
+
+    React.useEffect(() => {
+        if (isFirstRenderLastName.current) {
+            isFirstRenderLastName.current = false;
+          return; // Skip the effect during the initial mount
+        }
+  
+        setError({
+          ...error,
+          lastName: lastName.length < 2 ? "Last name must be at least 2 characters" : null
+        });
+      }, [lastName]);
+
+
+    async function handlePress() {
+        if (firstName.length >= 2 && lastName.length >= 2) {
+            router.navigate({
+                pathname: '/signup/phone',
+            })
+        }
+    }
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
@@ -22,20 +58,20 @@ export default function Signup() {
                     secureTextEntry={false}
                     textContentType={'givenName'}
                 />
+                {error.firstName && (<View style={{width: 280}}><Text style={styles.errorText}>{error.firstName}</Text></View>)}
                 <CustomTextInput
                     onChangeText={(s: string) => setLastName(s)}
                     placeholder='Last Name'
                     secureTextEntry={false}
                     textContentType={'familyName'}
                 />
+                {error.lastName && (<View style={{width: 280}}><Text style={styles.errorText}>{error.lastName}</Text></View>)}
 
             </View>
-                <TouchableOpacity style={styles.nextButton} onPress={() => router.navigate({
-                    pathname: '/signup/phone',
-                })}>
-                    <Text style={styles.nextText}  >Next</Text>
-                    <Feather name='chevron-right' color='#7045F8' size={24}/>
-                </TouchableOpacity>
+            <TouchableOpacity style={styles.nextButton} onPress={() => handlePress()}>
+                <Text style={styles.nextText}  >Next</Text>
+                <Feather name='chevron-right' color='#7045F8' size={24} />
+            </TouchableOpacity>
 
 
         </KeyboardAvoidingView>
@@ -51,7 +87,7 @@ const styles = StyleSheet.create({
     },
     container: {
         alignItems: 'flex-start',
-        paddingHorizontal: 10, 
+        paddingHorizontal: 10,
         width: '100%'
     },
     contentContainer: {
@@ -75,8 +111,8 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         padding: 10,
         borderRadius: 10,
-        margin: 10, 
-        marginBottom: 30, 
+        margin: 10,
+        marginBottom: 30,
         flexDirection: 'row'
     },
     nextText: {
@@ -84,4 +120,9 @@ const styles = StyleSheet.create({
         color: '#7045F8',
         fontSize: 20
     },
+    errorText: {
+        fontFamily: 'Montserrat_400Regular',
+        fontSize: 14,
+        color: '#7045F8',
+    }
 })

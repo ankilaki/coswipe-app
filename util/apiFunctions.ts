@@ -244,3 +244,18 @@ export async function acceptAuthorization(token: string) {
         throw error
     }
 }
+
+export async function transfer(token: string) {
+    try {
+        const response = await axios.post(API_URL + `/transfer`, {
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}

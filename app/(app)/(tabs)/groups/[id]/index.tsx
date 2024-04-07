@@ -54,32 +54,42 @@ export default function GroupIdScreen() {
                 <>
 
                     <ScrollView contentContainerStyle={styles.infoContainer}>
-
-
-                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginVertical: 0, width: '100%', }}>
-                            <CustomCard shrink grow={1}>
-                                <Text style={styles.cardHeaderText}>Status</Text>
-                                {groupData.active ? (
-                                    <Feather name='check-circle' size={30} color={'#7045F8'} />
-                                ) : (
-                                    <Feather name='archive' size={30} color={'#7045F8'} />
-                                )}
-                            </CustomCard>
-                            <CustomCard shrink grow={1} borderless>
+                        <View style={{ flexDirection: 'row', width: '100%' }}>
+                            <View style={{ width: '60%' }}>
+                                <CustomCard>
+                                    <Text style={{ width: '100%', fontFamily: 'Montserrat_400Regular', fontSize: 16 }}>
+                                        Status:
+                                        <Text style={{ color: '#7045F8' }}>
+                                            {` ${groupData.active ? "Active" : "Archived"}`}
+                                        </Text>
+                                    </Text>
+                                    <Text style={{ width: '100%', fontFamily: 'Montserrat_400Regular', fontSize: 16 }}>
+                                        Limit:
+                                        <Text style={{ color: '#7045F8' }}>
+                                            {` ${groupData.monthly ? "Monthly" : "One-Time"}`}
+                                        </Text>
+                                    </Text>
+                                    <Text style={{ width: '100%', fontFamily: 'Montserrat_400Regular', fontSize: 16 }}>
+                                        Chargers:
+                                        <Text style={{ color: '#7045F8' }}>
+                                            {` ${groupData.onlyAdminCharges ? "Admins" : "Everyone"}`}
+                                        </Text>
+                                    </Text>
+                                </CustomCard>
+                            </View>
+                            <View style={{ flex: 1, marginLeft: 10,}}>
+                                <CustomCard borderless>
                                 <TouchableOpacity
                                     style={{
                                         flexDirection: 'column',
                                         borderRadius: 10,
-                                        width: '100%', 
-                                        padding: 15 
+                                        width: '100%', flex: 1, 
+                                        padding: 10
                                     }}
                                     onPress={() => router.push(`/groups/${id}/members`)}
                                 >
-                                    <Text style={styles.cardHeaderText}>
-                                        Members
-                                    </Text>
-                                    <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-                                        {Object.keys(membersData).map((member: string) => {
+                                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', flex: 1, justifyContent: 'space-around' }}>
+                                        {Object.keys(membersData).slice(0, 4).map((member: string) => {
                                             const data = membersData[member]
                                             return (
                                                 <View style={{ justifyContent: 'center', alignItems: 'center', margin: 5 }} key={member}>
@@ -87,14 +97,17 @@ export default function GroupIdScreen() {
                                                 </View>
                                             )
                                         })}
+                                        
                                     </View>
 
                                 </TouchableOpacity>
 
-                            </CustomCard>
-                            <CustomCard>
-                                <Text style={styles.cardHeaderText}>Usage</Text>
-                                <View style={{ width: '100%', justifyContent: 'center', alignItems: 'center', marginVertical: 10 }}>
+                                </CustomCard>
+                            </View>
+                        </View>
+                        <View style={{ flexDirection: 'row', width: '100%' }}>
+                        <CustomCard>
+                                <View style={{ width: '100%', justifyContent: 'center', alignItems: 'center',}}>
                                     <View style={{ flexDirection: 'row', width: '100%' }}>
                                         <View style={{ flexDirection: 'row-reverse', width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 10)}%` }}>
                                             <Text style={styles.descriptionText}>{'$' + groupData.totalCharge}</Text>
@@ -116,7 +129,7 @@ export default function GroupIdScreen() {
                             <Text style={{ fontSize: 18, fontFamily: "Montserrat_700Bold" }}>Activity</Text>
                         </View>
 
-                        {Object.values(splitData).map( (split: any) => {
+                        {Object.values(splitData).map((split: any) => {
 
 
 
@@ -158,28 +171,28 @@ export default function GroupIdScreen() {
                                 </>
                             )
                         })}
-                        <View style={styles.separator}/>
-                        <View style={{height: 30}}/>
+                        <View style={styles.separator} />
+                        <View style={{ height: 30 }} />
                         {groupData.active && (
                             <>
-                            
-                             {userId == groupData.owner ? (
-                                <ActionButton label='Deactivate' soft={true} onPress={async () => {
-                                    setLoading(true)
-                                    await deactivateGroup(id, token)
-                                    setLoading(false)
-                                }}/>
-                            ) : (
-                                <ActionButton label='Leave' soft={true} onPress={async () => {
-                                    setLoading(true)
-                                    await leaveGroup(id, token)
-                                    router.navigate('/groups/')
-                                    setLoading(false)
-                                }}/>
-                            )}
+
+                                {userId == groupData.owner ? (
+                                    <ActionButton label='Deactivate' soft={true} onPress={async () => {
+                                        setLoading(true)
+                                        await deactivateGroup(id, token)
+                                        setLoading(false)
+                                    }} />
+                                ) : (
+                                    <ActionButton label='Leave' soft={true} onPress={async () => {
+                                        setLoading(true)
+                                        await leaveGroup(id, token)
+                                        router.navigate('/groups/')
+                                        setLoading(false)
+                                    }} />
+                                )}
                             </>
                         )}
-                       
+
 
                     </ScrollView>
                 </>

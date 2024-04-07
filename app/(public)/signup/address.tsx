@@ -9,6 +9,64 @@ import { useSignUpStore } from '@/store/store';
 export default function Address() {
 
     const [address, setAddress] = useSignUpStore((state: any) => [state.address, state.setAddress])
+    const [error, setError] = React.useState<any>({ address1: null, city: null, state: null, zip: null });
+    const isFirstRenderAddress1 = React.useRef(true);
+    const isFirstRenderCity = React.useRef(true);
+    const isFirstRenderState = React.useRef(true);
+    const isFirstRenderZip = React.useRef(true);
+
+    React.useEffect(() => {
+        if (isFirstRenderAddress1.current) {
+            isFirstRenderAddress1.current = false;
+            return; // Skip the effect during the initial mount
+        }
+
+        setError({
+            ...error,
+            address1: address.address1.length < 5 ? "Address Line 1 must be at least 5 characters" : null,
+        });
+    }, [address.address1]);
+    React.useEffect(() => {
+        if (isFirstRenderCity.current) {
+            isFirstRenderCity.current = false;
+            return; // Skip the effect during the initial mount
+        }
+
+        setError({
+            ...error,
+            city: address.city.length < 2 ? "City must be at least 2 characters" : null,
+        });
+    }, [address.city]);
+    React.useEffect(() => {
+        if (isFirstRenderState.current) {
+            isFirstRenderState.current = false;
+            return; // Skip the effect during the initial mount
+        }
+
+        setError({
+            ...error,
+            state: !states.includes(address.state) ? "Must be a valid state" : null,
+        });
+    }, [address.state]);
+    React.useEffect(() => {
+        if (isFirstRenderZip.current) {
+            isFirstRenderZip.current = false;
+            return; // Skip the effect during the initial mount
+        }
+
+        setError({
+            ...error,
+            zip: address.zip.length != 5 ? "Zipcode must be 5 digits" : null,
+        });
+    }, [address.zip]);
+
+    async function handlePress() {
+        if (Object.values(error).reduce((prev, curr) => prev && !curr, true)) {
+            router.navigate({
+                pathname: '/signup/emailpassword',
+            })
+        }
+    }
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
@@ -20,47 +78,47 @@ export default function Address() {
             <Text style={styles.header}>Address</Text>
             <ScrollView contentContainerStyle={styles.contentContainer}>
                 <CustomTextInput
-                    onChangeText={(s: string) => setAddress({...address, address1: s})}
+                    onChangeText={(s: string) => setAddress({ ...address, address1: s })}
                     placeholder='Address Line 1'
                     secureTextEntry={false}
                     textContentType={'streetAddressLine1'}
                     keyboardType={'default'}
                 />
+                {error.address1 && (<View style={{width: 280}}><Text style={styles.errorText}>{error.address1}</Text></View>)}
                 <CustomTextInput
-                    onChangeText={(s: string) => setAddress({...address, address2: s})}
+                    onChangeText={(s: string) => setAddress({ ...address, address2: s })}
                     placeholder='Address Line 2'
                     secureTextEntry={false}
                     textContentType={'streetAddressLine2'}
                     keyboardType={'default'}
                 />
                 <CustomTextInput
-                    onChangeText={(s: string) => setAddress({...address, city: s})}
+                    onChangeText={(s: string) => setAddress({ ...address, city: s })}
                     placeholder='City'
                     secureTextEntry={false}
                     textContentType={'addressCity'}
                     keyboardType={'default'}
                 />
+                {error.city && (<View style={{width: 280}}><Text style={styles.errorText}>{error.city}</Text></View>)}
                 <CustomTextInput
-                    onChangeText={(s: string) => setAddress({...address, state: s})}
+                    onChangeText={(s: string) => setAddress({ ...address, state: s })}
                     placeholder='State'
                     secureTextEntry={false}
                     textContentType={'addressState'}
                     keyboardType={'default'}
                 />
+                {error.state && (<View style={{width: 280}}><Text style={styles.errorText}>{error.state}</Text></View>)}
                 <CustomTextInput
-                    onChangeText={(s: string) => setAddress({...address, zip: s})}
+                    onChangeText={(s: string) => setAddress({ ...address, zip: s })}
                     placeholder='Zipcode'
                     secureTextEntry={false}
                     textContentType={'postalCode'}
                     keyboardType={'numeric'}
                 />
+                {error.zip && (<View style={{width: 280}}><Text style={styles.errorText}>{error.zip}</Text></View>)}
 
             </ScrollView>
-            <TouchableOpacity style={styles.nextButton} onPress={() => {
-                router.navigate({
-                    pathname: '/signup/emailpassword'
-                })
-            }} >
+            <TouchableOpacity style={styles.nextButton} onPress={() => handlePress()} >
                 <Text style={styles.nextText}  >Next</Text>
                 <Feather name='chevron-right' color='#7045F8' size={24} />
             </TouchableOpacity>
@@ -111,4 +169,62 @@ const styles = StyleSheet.create({
         color: '#7045F8',
         fontSize: 20
     },
+    errorText: {
+        fontFamily: 'Montserrat_400Regular',
+        fontSize: 14,
+        color: '#7045F8'
+    }
 })
+
+const states = [
+    "Alabama",
+    "Alaska",
+    "Arizona",
+    "Arkansas",
+    "California",
+    "Colorado",
+    "Connecticut",
+    "Delaware",
+    "Florida",
+    "Georgia",
+    "Hawaii",
+    "Idaho",
+    "Illinois",
+    "Indiana",
+    "Iowa",
+    "Kansas",
+    "Kentucky",
+    "Louisiana",
+    "Maine",
+    "Maryland",
+    "Massachusetts",
+    "Michigan",
+    "Minnesota",
+    "Mississippi",
+    "Missouri",
+    "Montana",
+    "Nebraska",
+    "Nevada",
+    "New Hampshire",
+    "New Jersey",
+    "New Mexico",
+    "New York",
+    "North Carolina",
+    "North Dakota",
+    "Ohio",
+    "Oklahoma",
+    "Oregon",
+    "Pennsylvania",
+    "Rhode Island",
+    "South Carolina",
+    "South Dakota",
+    "Tennessee",
+    "Texas",
+    "Utah",
+    "Vermont",
+    "Virginia",
+    "Washington",
+    "West Virginia",
+    "Wisconsin",
+    "Wyoming"
+];

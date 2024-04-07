@@ -10,7 +10,17 @@ import { useCreateGroupStore } from '@/store/store';
 export default function CreateGroupChooseName() {
  
     const height = useHeaderHeight()
-    const setName = useCreateGroupStore((state: any) => state.setName)
+    const [name, setName] = useCreateGroupStore((state: any) => [state.name, state.setName])
+    const [error, setError] = React.useState<string | null>(null)
+
+    async function handlePress() {
+        setError(null)
+        if (name.length < 2) {
+            setError("Group name must be at least 2 characters")
+        } else { 
+            router.push("/groups/create/setcontrols")
+        }
+    }
 
     return (
         <KeyboardAvoidingView style={styles.container}  behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={height * 1.3}>
@@ -22,8 +32,9 @@ export default function CreateGroupChooseName() {
                 placeholder="Name"
                 textContentType="none"
             />
+            <Text style={styles.errorText}>{error}</Text>
             <View style={styles.buttonContainer}>
-                <TouchableOpacity style={styles.button} onPress={() => router.push("/groups/create/setcontrols")}>
+                <TouchableOpacity style={styles.button} onPress={() => handlePress()}>
                     <Text style={styles.buttonText}>{'Continue'}</Text>
                     <Feather name='chevron-right' size={16} color={'#7045F8'}/>
                 </TouchableOpacity>
@@ -63,6 +74,11 @@ const styles = StyleSheet.create({
     buttonText: {
         fontFamily: 'Montserrat_400Regular', 
         fontSize: 16, 
+        color: '#7045F8'
+    }, 
+    errorText: {
+        fontSize: 14, 
+        fontFamily: 'Montserrat_400Regular', 
         color: '#7045F8'
     }
 })

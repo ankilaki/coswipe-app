@@ -1,5 +1,5 @@
-import React from 'react'
-import { FlatList, SectionList, SectionListData, StyleSheet, Touchable, TouchableHighlight, TouchableOpacity, Image, ScrollView, Text, View } from 'react-native';
+import React, { Dispatch, SetStateAction } from 'react'
+import { FlatList, SectionList, SectionListData, StyleSheet, Touchable, TouchableHighlight, TouchableOpacity, Image, ScrollView, Text, View, Modal, ActivityIndicator } from 'react-native';
 import { signOut } from 'firebase/auth';
 import EditScreenInfo from '@/components/EditScreenInfo';
 import { router } from 'expo-router';
@@ -7,6 +7,9 @@ import { useDataStore, useUserStore } from '@/store/store';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AntDesign, Feather } from '@expo/vector-icons';
 import CustomCard from '@/components/CustomCard';
+import ActionButton from '@/components/ActionButton';
+import { transfer } from '@/util/apiFunctions';
+import { AxiosError } from 'axios';
 
 export default function TabOneScreen() {
 
@@ -19,6 +22,7 @@ export default function TabOneScreen() {
   const [formattedTransactionData, setFormattedTransactionData] = React.useState<Array<Object>>([])
   const [formattedSplitData, setFormattedSplitData] = React.useState<Array<Object>>([])
   const [type, setType] = React.useState<"TRANSACTIONS" | "SPLITS">("TRANSACTIONS")
+  const [transferModalVisible, setTransferModalVisible] = React.useState(false)
 
   React.useEffect(() => {
 
@@ -51,7 +55,17 @@ export default function TabOneScreen() {
           </View>
           <View style={styles.balanceContainer}>
             <Text style={styles.balanceText}>{"$" + userData.balance}</Text>
+            <TouchableOpacity
+              style={{ alignItems: 'center', justifyContent: 'center', flexDirection: 'row', marginTop: 10, padding: 10 }}
+              onPress={() => {
+                setTransferModalVisible(true)
+              }}
+            ><Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium', color: '#7045F8' }}>Transfer</Text></TouchableOpacity>
           </View>
+
+          <TransferModal visible={transferModalVisible} setVisible={setTransferModalVisible} />
+
+
           <CustomCard>
             <View style={{ display: 'flex', width: '100%', backgroundColor: 'transparent' }}>
               <Text style={{ fontSize: 18, fontFamily: "Montserrat_600SemiBold" }}>Recent Activity</Text>
@@ -254,6 +268,75 @@ export default function TabOneScreen() {
       </ScrollView>
     </View>
   );
+}
+
+type TransferModalProps = {
+  visible: boolean
+  setVisible: Dispatch<SetStateAction<boolean>>
+}
+function TransferModal(props: TransferModalProps) {
+
+  const [loading, setLoading] = React.useState(false)
+  const token = useUserStore((state: any) => state.token)
+
+  async function handlePress() {
+    setLoading(true)
+    try {
+      await transfer(token)
+    } catch (error: any) {
+      alert(error.response.data)
+    }
+    setLoading(false)
+    props.setVisible(false)
+  }
+
+  return (
+    <Modal animationType='slide' visible={props.visible} transparent={true}>
+      <View
+        style={{
+          height: '45%',
+          marginTop: 'auto',
+          shadowColor: 'darkgrey',
+          shadowOffset: { width: 0, height: 1 },
+          shadowOpacity: 0.8,
+          shadowRadius: 2,
+          backgroundColor: 'transparent',
+          width: '100%',
+        }}>
+        <View style={{ flex: 1, backgroundColor: 'white', borderRadius: 10 }}>
+          <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 15 }}>
+            <Feather name='x' size={20} color="white" />
+            <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16 }}>Transfer</Text>
+            <TouchableOpacity onPress={() => props.setVisible(false)}>
+              <Feather name='x' size={20} color="black" />
+            </TouchableOpacity>
+
+          </View>
+          <View style={{ height: 1, backgroundColor: 'lightgrey' }} />
+          <View style={{ flex: 1, alignItems: 'center', marginBottom: 30, padding: 15 }}>
+            {loading ? (
+              <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+                <ActivityIndicator size="large" color="#7045F8" />
+              </View>
+            ) : (
+              <>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontFamily: 'Montserrat_500Medium', fontSize: 18, marginBottom: 5 }}>Are you sure you want to transfer?</Text>
+                  <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 14, marginBottom: 30 }}>Your CoSwipe balance can be used to pay for future splits you take part in</Text>
+                  <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 14 }}>Transferring funds will credit your connected bank account with your CoSwipe balance typically in 5-7 business days</Text>
+                </View>
+                <ActionButton label='Transfer' onPress={() => handlePress()} />
+              </>
+            )}
+
+
+          </View>
+        </View>
+
+      </View>
+
+    </Modal>
+  )
 }
 
 const styles = StyleSheet.create({

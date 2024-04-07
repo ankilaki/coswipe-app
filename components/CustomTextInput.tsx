@@ -8,6 +8,7 @@ type customProps = {
     secureTextEntry?: boolean
     keyboardType?: any
     onEndEditing?: any
+    value?: string | undefined
 }
 
 export default function CustomTextInput(props: customProps) {
@@ -25,6 +26,7 @@ export default function CustomTextInput(props: customProps) {
                 secureTextEntry={props.secureTextEntry}
                 keyboardType={props.keyboardType ? props.keyboardType : 'default'}
                 onEndEditing={props.onEndEditing}
+                value={props.value}
             />
         </View>
             

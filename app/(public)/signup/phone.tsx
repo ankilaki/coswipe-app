@@ -10,6 +10,34 @@ export default function Phone() {
 
     const setPhone = useSignUpStore((state: any) => state.setPhone)
     const phone = useSignUpStore((state: any) => state.phone)
+    const [error, setError] = React.useState<string | null>(null)
+    const isFirstRenderPhone = React.useRef(true)
+
+
+    React.useEffect(() => {
+        if (isFirstRenderPhone.current) {
+            isFirstRenderPhone.current = false;
+            return;
+        }
+
+        let formattedPhoneNumber = phone.replace(/\D/g, '');
+
+        // Check if the phone number starts with a '+' and remove it to avoid duplication
+        if (phone.startsWith('+')) {
+          formattedPhoneNumber = formattedPhoneNumber.slice(1);
+        }
+        
+
+        setError(formattedPhoneNumber.length != 10  ? "Phone number must be 10 digits long" : null);
+    }, [phone]);
+
+    async function handlePress() {
+        if (!error) {
+            router.navigate({
+                pathname: '/signup/address',
+            })
+        }
+    }
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
@@ -26,14 +54,11 @@ export default function Phone() {
                     secureTextEntry={false}
                     textContentType={'telephoneNumber'}
                     keyboardType={'numeric'}
+                    value={phone}
                 />
-
+                {error && (<View style={{width: 280}}><Text style={styles.errorText}>{error}</Text></View>)}
             </View>
-            <TouchableOpacity style={styles.nextButton} onPress={() => {
-                router.navigate({
-                    pathname: '/signup/address'
-                })
-            }} >
+            <TouchableOpacity style={styles.nextButton} onPress={() => handlePress()} >
                 <Text style={styles.nextText}  >Next</Text>
                 <Feather name='chevron-right' color='#7045F8' size={24} />
             </TouchableOpacity>
@@ -84,4 +109,10 @@ const styles = StyleSheet.create({
         color: '#7045F8',
         fontSize: 20
     },
+    errorText: {
+        fontFamily: 'Montserrat_400Regular',
+        fontSize: 14,
+        color: '#7045F8'
+    }
 })
+
