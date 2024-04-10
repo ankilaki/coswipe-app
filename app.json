@@ -1,10 +1,10 @@
 {
   "expo": {
     "name": "CoSwipe",
-    "slug": "demo-app",
+    "slug": "CoSwipe",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/Icon.png",
     "scheme": "myapp",
     "userInterfaceStyle": "light",
     "splash": {
