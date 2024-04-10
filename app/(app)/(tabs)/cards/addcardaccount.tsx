@@ -22,6 +22,13 @@ export default function AddBankAccount() {
     const [linkToken, setLinkToken] = React.useState('')
 
     const token = useUserStore((state: any) => state.token)
+
+    async function handleSuccess(success: LinkSuccess) {
+        setLoading(true)
+        await exchangeToken(success.publicToken, "card", token)
+        setLoading(false)
+        router.navigate("/cards")
+    }
     
     React.useEffect(() => {
         async function onLoad() {
@@ -52,10 +59,6 @@ export default function AddBankAccount() {
                     {loading && (
                         <ActivityIndicator size="large" color="#7045F8" />
                     )}
-
-
-
-
                 </View>
                 <View style={styles.buttonContainer}>
                     {linkToken && (
@@ -65,7 +68,7 @@ export default function AddBankAccount() {
                                 noLoadingState: false,
                                 logLevel: LinkLogLevel.ERROR
                             }}
-                            onSuccess={(success:LinkSuccess) => exchangeToken(success.publicToken, "card", token)}
+                            onSuccess={(success:LinkSuccess) => handleSuccess(success)}
 
                             onExit={(exit:LinkExit) => console.log(exit.error)}
                             

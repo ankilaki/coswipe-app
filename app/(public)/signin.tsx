@@ -4,17 +4,21 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomTextInput from '@/components/CustomTextInput';
 import { signInWithEmailAndPassword, getAuth } from 'firebase/auth';
 import { router } from 'expo-router'
+import LoadingModal from '@/components/LoadingModal';
 
 export default function SignIn() {
 
     const [email, setEmail] = React.useState<string>('')
     const [password, setPassword] = React.useState<string>('')
+    const [loading, setLoading] = React.useState(false)
 
     async function handleLogin() {
+        setLoading(true)
         await signInWithEmailAndPassword(getAuth(), email, password)
             .catch(error => {
                 alert(error.message)
             })
+        setLoading(false)
         
     }
 
@@ -38,6 +42,7 @@ export default function SignIn() {
                         <Text style={styles.loginText}>Login</Text>
                     </TouchableOpacity>
                 </View>
+                <LoadingModal loading={loading}/>
 
 
 

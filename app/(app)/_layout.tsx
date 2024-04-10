@@ -2,7 +2,7 @@ import { useSession } from '@/components/providers/authcontext'
 import { useDataStore, useUserStore } from '@/store/store'
 import { getItemData } from '@/util/apiFunctions'
 import { Redirect, Slot, SplashScreen, Stack } from 'expo-router'
-import { QuerySnapshot, collection, doc, getFirestore, onSnapshot, or, query, where } from 'firebase/firestore'
+import { QuerySnapshot, and, collection, doc, getFirestore, onSnapshot, or, query, where } from 'firebase/firestore'
 import React from 'react'
 import { View, Image } from 'react-native'
 
@@ -39,10 +39,31 @@ export default function AuthenticatedAppLayout() {
         }
         doEffect()
         if (userId) {
+            console.log("Subscribing to Data")
             // Subscribe to Transaction data
-            let unsubItem: any = () => null
-            if (userData.card) {
-                unsubItem = onSnapshot(doc(db, 'Items', userData.card), {}, async (doc) => {
+            // let unsubItem: any = () => null
+            // if (userData.card) {
+            //     unsubItem = onSnapshot(doc(db, 'Items', userData.card), {}, async (doc) => {
+            //         const data = doc.data();
+            //         const updatedCardTransactions = []
+            //         let transactions: any = {}
+            //         if (data) {
+            //             for (const transaction of data.transactions) {
+            //                 if (!transaction.splitId) {
+            //                     updatedCardTransactions.push(transaction)
+            //                     transactions[transaction.transaction_id] = transaction
+            //                 }
+
+            //             }
+            //         }
+            //         setTransactionData(transactions)
+            //     })
+
+            // }
+
+            const cardQuery = query(collection(db, "Items"), and(where('userId', '==', userId), where('type', '==', 'card')))
+            const unsubCard = onSnapshot(cardQuery, (snap: QuerySnapshot) => {
+                snap.forEach((doc) => {
                     const data = doc.data();
                     const updatedCardTransactions = []
                     let transactions: any = {}
@@ -57,8 +78,7 @@ export default function AuthenticatedAppLayout() {
                     }
                     setTransactionData(transactions)
                 })
-
-            }
+            })
 
 
             // Subscribe to Group Data
@@ -83,7 +103,8 @@ export default function AuthenticatedAppLayout() {
 
             // Unsubscribe on unmount
             return () => {
-                unsubItem()
+                console.log("Unsubscribing to Data")
+                unsubCard()
                 unsubGroups()
                 unsubSplits()
             }

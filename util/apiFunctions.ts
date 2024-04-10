@@ -259,3 +259,18 @@ export async function transfer(token: string) {
         throw error
     }
 }
+
+export async function refreshCard(cardId: string, token: string) {
+    try {
+        await axios.post(API_URL + `/items/${cardId}/refresh`, {
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
