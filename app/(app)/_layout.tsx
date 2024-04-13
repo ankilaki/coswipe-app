@@ -2,14 +2,15 @@ import { useSession } from '@/components/providers/authcontext'
 import { useDataStore, useUserStore } from '@/store/store'
 import { getItemData } from '@/util/apiFunctions'
 import { Redirect, Slot, SplashScreen, Stack } from 'expo-router'
+import { getAuth } from 'firebase/auth'
 import { QuerySnapshot, and, collection, doc, getFirestore, onSnapshot, or, query, where } from 'firebase/firestore'
 import React from 'react'
-import { View, Image } from 'react-native'
+import { View, Image, AppState } from 'react-native'
 
 const db = getFirestore()
 export default function AuthenticatedAppLayout() {
     const userData = useUserStore((state: any) => state.userData)
-    const token = useUserStore((state: any) => state.token)
+    const [token, setToken] = useUserStore((state: any) => [state.token, state.setToken])
     const emailVerified = useUserStore((state: any) => state.emailVerified)
     const setTransactionData = useDataStore((state: any) => state.setTransactionData)
     const setGroupData = useDataStore((state: any) => state.setGroupData)
@@ -23,43 +24,35 @@ export default function AuthenticatedAppLayout() {
             if (userData && userData.bank) {
                 setAsyncLoading(true)
                 try {
-                    
+
                     const data = await getItemData(userData.bank, token)
                     console.log(data)
                     setBankData(data)
-                    
 
                 } catch (error) {
                     console.error(error)
                 }
                 setAsyncLoading(false)
-                
+
             }
 
         }
         doEffect()
+
         if (userId) {
             console.log("Subscribing to Data")
-            // Subscribe to Transaction data
-            // let unsubItem: any = () => null
-            // if (userData.card) {
-            //     unsubItem = onSnapshot(doc(db, 'Items', userData.card), {}, async (doc) => {
-            //         const data = doc.data();
-            //         const updatedCardTransactions = []
-            //         let transactions: any = {}
-            //         if (data) {
-            //             for (const transaction of data.transactions) {
-            //                 if (!transaction.splitId) {
-            //                     updatedCardTransactions.push(transaction)
-            //                     transactions[transaction.transaction_id] = transaction
-            //                 }
 
-            //             }
-            //         }
-            //         setTransactionData(transactions)
-            //     })
+            const unsubAppState = AppState.addEventListener('change', nextAppState => {
+                if (nextAppState == 'active') {
+                    const currentUser = getAuth().currentUser
+                    if (currentUser) {
+                        currentUser.getIdToken(true).then((newToken) => {
+                            setToken(newToken)
+                        })
+                    }
 
-            // }
+                }
+            })
 
             const cardQuery = query(collection(db, "Items"), and(where('userId', '==', userId), where('type', '==', 'card')))
             const unsubCard = onSnapshot(cardQuery, (snap: QuerySnapshot) => {
@@ -107,6 +100,7 @@ export default function AuthenticatedAppLayout() {
                 unsubCard()
                 unsubGroups()
                 unsubSplits()
+                unsubAppState.remove()
             }
 
         }

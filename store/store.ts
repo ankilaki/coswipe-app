@@ -36,6 +36,9 @@ export const useUserStore = create((set) => ({
         token, 
         userId
     })), 
+    setToken: (token: string) => set(() => ({
+        token: token
+    })),
     profilePic: null, 
     setProfilePic: (uri: string) => set(() => ({
         profilePic: uri
