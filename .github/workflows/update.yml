@@ -1,4 +1,4 @@
-name: update
+name: EAS Update
 on: workflow_dispatch
 
 jobs:
