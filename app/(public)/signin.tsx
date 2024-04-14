@@ -41,6 +41,9 @@ export default function SignIn() {
                     <TouchableOpacity style={styles.loginButton} onPress={() => handleLogin()}>
                         <Text style={styles.loginText}>Login</Text>
                     </TouchableOpacity>
+                    <TouchableOpacity style={styles.resetButton} onPress={() => router.navigate('/resetpassword')}>
+                        <Text style={styles.resetText}>Forgot Password?</Text>
+                    </TouchableOpacity>
                 </View>
                 <LoadingModal loading={loading}/>
 
@@ -80,6 +83,16 @@ const styles = StyleSheet.create({
         color: 'white',
         fontFamily: 'Montserrat_500Medium',
         fontSize: 16
+    }, 
+    resetButton: {
+        alignItems: 'center', 
+        justifyContent: 'center', 
+        marginTop: 10
+    }, 
+    resetText: {
+        fontSize: 14, 
+        fontFamily: 'Montserrat_400Regular', 
+        color: '#7045F8'
     }
 
 })

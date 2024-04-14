@@ -8,6 +8,7 @@ export default function PublicLayout() {
             <Stack.Screen name='entry' options={{headerShown: false}}/>
             <Stack.Screen name='signup' options={{headerShown: false}}/>
             <Stack.Screen name='signin' options={{headerShown: false}}/>
+            <Stack.Screen name='resetpassword' options={{headerShown: false}}/>
         </Stack>
     )
 }

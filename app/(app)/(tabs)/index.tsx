@@ -54,7 +54,7 @@ export default function TabOneScreen() {
           <View style={{ display: 'flex', width: '100%', marginTop: 20 }}>
           </View>
           <View style={styles.balanceContainer}>
-            <Text style={styles.balanceText}>{"$" + userData.balance}</Text>
+            <Text style={styles.balanceText}>{"$" + userData.balance.toFixed(2)}</Text>
             <TouchableOpacity
               style={{ alignItems: 'center', justifyContent: 'center', flexDirection: 'row', marginTop: 10, padding: 10 }}
               onPress={() => {

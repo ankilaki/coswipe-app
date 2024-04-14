@@ -16,7 +16,9 @@ export default function TransactionsScreen() {
     async function onRefresh() {
         setRefreshing(true)
         await refreshCard(userData.card, token)
-        setRefreshing(false)
+        setTimeout(function() {
+            setRefreshing(false)
+        }, 3000);
     }
 
     React.useEffect(() => {
