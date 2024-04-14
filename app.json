@@ -12,7 +12,9 @@
       "resizeMode": "cover",
       "backgroundColor": "#7045F8"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
@@ -26,7 +28,9 @@
         "backgroundColor": "#ffffff"
       },
       "package": "com.expo.plaid",
-      "permissions": ["android.permission.RECORD_AUDIO"]
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -54,6 +58,11 @@
       "eas": {
         "projectId": "bafe0ad5-6d85-476f-a479-194350951cf2"
       }
+    },
+    "owner": "coswipe",
+    "runtimeVersion": "1.0.0",
+    "updates": {
+      "url": "https://u.expo.dev/bafe0ad5-6d85-476f-a479-194350951cf2"
     }
   }
 }
