@@ -374,7 +374,7 @@ const styles = StyleSheet.create({
   },
   balanceText: {
     fontSize: 40,
-    fontFamily: 'Montserrat_700Bold'
+    fontFamily: 'Montserrat_500Medium'
   },
   title: {
     fontSize: 20,
