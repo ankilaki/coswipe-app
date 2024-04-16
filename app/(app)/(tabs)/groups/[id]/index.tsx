@@ -77,37 +77,37 @@ export default function GroupIdScreen() {
                                     </Text>
                                 </CustomCard>
                             </View>
-                            <View style={{ flex: 1, marginLeft: 10,}}>
+                            <View style={{ flex: 1, marginLeft: 10, }}>
                                 <CustomCard borderless>
-                                <TouchableOpacity
-                                    style={{
-                                        flexDirection: 'column',
-                                        borderRadius: 10,
-                                        width: '100%', flex: 1, 
-                                        padding: 10
-                                    }}
-                                    onPress={() => router.push(`/groups/${id}/members`)}
-                                >
-                                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', flex: 1, justifyContent: 'space-around' }}>
-                                        {Object.keys(membersData).slice(0, 4).map((member: string) => {
-                                            const data = membersData[member]
-                                            return (
-                                                <View style={{ justifyContent: 'center', alignItems: 'center', margin: 5 }} key={member}>
-                                                    <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={member} />
-                                                </View>
-                                            )
-                                        })}
-                                        
-                                    </View>
+                                    <TouchableOpacity
+                                        style={{
+                                            flexDirection: 'column',
+                                            borderRadius: 10,
+                                            width: '100%', flex: 1,
+                                            padding: 10
+                                        }}
+                                        onPress={() => router.push(`/groups/${id}/members`)}
+                                    >
+                                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', flex: 1, justifyContent: 'space-around' }}>
+                                            {Object.keys(membersData).slice(0, 4).map((member: string) => {
+                                                const data = membersData[member]
+                                                return (
+                                                    <View style={{ justifyContent: 'center', alignItems: 'center', margin: 5 }} key={member}>
+                                                        <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={member} />
+                                                    </View>
+                                                )
+                                            })}
 
-                                </TouchableOpacity>
+                                        </View>
+
+                                    </TouchableOpacity>
 
                                 </CustomCard>
                             </View>
                         </View>
                         <View style={{ flexDirection: 'row', width: '100%' }}>
-                        <CustomCard>
-                                <View style={{ width: '100%', justifyContent: 'center', alignItems: 'center',}}>
+                            <CustomCard>
+                                <View style={{ width: '100%', justifyContent: 'center', alignItems: 'center', }}>
                                     <View style={{ flexDirection: 'row', width: '100%' }}>
                                         <View style={{ flexDirection: 'row-reverse', width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 10)}%` }}>
                                             <Text style={styles.descriptionText}>{'$' + groupData.totalCharge}</Text>
@@ -149,11 +149,19 @@ export default function GroupIdScreen() {
                                         onPress={() => router.push(`/splits/${split.splitId}`)}
                                     >
                                         <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', flex: 1, marginRight: 5 }}>
-                                            <Image
-                                                style={{ height: 40, width: 40, margin: 10, borderRadius: 10 }}
-                                                source={{
-                                                    uri: split.transactionData.logo_url ? split.transactionData.logo_url : split.transactionData.personal_finance_category_icon_url
-                                                }} />
+                                            {split.transactionData.logo_url || split.transactionData.personal_finance_category_icon_url ? (
+                                                <Image
+                                                    style={{ height: 40, width: 40, margin: 10, borderRadius: 10 }}
+                                                    source={{
+                                                        uri: split.transactionData.logo_url ? split.transactionData.logo_url : split.transactionData.personal_finance_category_icon_url
+                                                    }}
+                                                />
+                                            ) : (
+                                                <View style={{ height: 40, width: 40, justifyContent: 'center', alignItems: 'center', marginHorizontal: 10 }}>
+                                                    <Feather name='dollar-sign' size={30} color='black' />
+                                                </View>
+
+                                            )}
                                             <Text style={{ ...styles.splitText, flexWrap: 'wrap', maxWidth: 150 }}>{split.transactionData.merchant_name}</Text>
 
                                         </View>

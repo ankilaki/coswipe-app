@@ -8,6 +8,7 @@ import { getGroupData, getUserData } from '@/util/apiFunctions';
 import { Float } from 'react-native/Libraries/Types/CodegenTypes';
 import CustomCard from '@/components/CustomCard';
 import UserIcon from '@/components/UserIcon';
+import { Feather } from '@expo/vector-icons';
 
 
 export default function SplitIdScreen() {
@@ -56,11 +57,19 @@ export default function SplitIdScreen() {
     return (
         <View style={styles.container}>
             <SafeAreaView style={styles.header}>
-                <Image
-                    style={{ height: 50, width: 50, margin: 10, borderRadius: 10 }}
-                    source={{
-                        uri: data.transactionData.logo_url ? data.transactionData.logo_url : data.transactionData.personal_finance_category_icon_url
-                    }} />
+            {data.transactionData.logo_url || data.transactionData.personal_finance_category_icon_url ? (
+                        <Image
+                        style={{ height: 50, width: 50, margin: 10, borderRadius: 10 }}
+                        source={{
+                          uri: data.transactionData.logo_url ? data.transactionData.logo_url : data.transactionData.personal_finance_category_icon_url
+                        }}
+                      />
+                      ): (
+                        <View style={{height: 50, width: 50, justifyContent: 'center', alignItems: 'center', margin: 10}}>
+                          <Feather name='dollar-sign' size={40} color='black'/>
+                        </View>
+                        
+                      )}
                 <View style={styles.titleContainer}>
                     <Text style={styles.subtitleText}>{data.transactionData.category[data.transactionData.category.length - 1].toUpperCase()}</Text>
                     <Text style={styles.titleText}>{data.transactionData.merchant_name}</Text>
@@ -81,11 +90,11 @@ export default function SplitIdScreen() {
                             </View>
                             <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'flex-end' }}>
                                 <Text style={styles.dateText}>{data.transactionData.date}</Text>
-                                <Text style={styles.amountText}>{'$' + data.transactionData.amount}</Text>
+                                <Text style={styles.amountText}>{'$' + parseFloat(data.amount).toFixed(2)}</Text>
                             </View>
 
                         </View>
-                        {data.transactionData.location.lat !== null && (
+                        {data.transactionData.location && data.transactionData.location.lat !== null && (
                             <View style={styles.mapContainer}>
                                 <MapView
                                     style={styles.map}

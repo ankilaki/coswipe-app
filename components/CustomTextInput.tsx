@@ -9,6 +9,7 @@ type customProps = {
     keyboardType?: any
     onEndEditing?: any
     value?: string | undefined
+    autoCapitalize?:  "none" | "sentences" | "words" | "characters" | undefined
 }
 
 export default function CustomTextInput(props: customProps) {
@@ -27,6 +28,7 @@ export default function CustomTextInput(props: customProps) {
                 keyboardType={props.keyboardType ? props.keyboardType : 'default'}
                 onEndEditing={props.onEndEditing}
                 value={props.value}
+                autoCapitalize={props.autoCapitalize}
             />
         </View>
             

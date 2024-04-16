@@ -121,8 +121,28 @@ export async function createSplit(groupId: string, transactionId: string, token:
     try {
         const response = await axios.post(API_URL + "/splits", {
             groupId,
-            transactionId
+            transactionId, 
+            type: 'card'
 
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
+export async function createCashSplit(groupId: string, amount: number, title: string, token: string) {
+    try {
+        const response = await axios.post(API_URL + "/splits", {
+            groupId,
+            amount, 
+            title,
+            type: 'cash'
         }, {
             headers: {
                 Authorization: 'Bearer ' + token

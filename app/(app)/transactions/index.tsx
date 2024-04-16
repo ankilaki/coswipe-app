@@ -4,6 +4,7 @@ import React from 'react'
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image, RefreshControl } from 'react-native'
 import { router } from 'expo-router'
 import { refreshCard } from '@/util/apiFunctions'
+import ActionButton from '@/components/ActionButton'
 
 export default function TransactionsScreen() {
 
@@ -39,6 +40,7 @@ export default function TransactionsScreen() {
                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                 }
             >
+                <ActionButton label="New Cash Transaction" onPress={() => router.navigate("/cash")} soft/>
                 {formattedTransactionData.map((item: any) => {
                     return (
                         <TouchableOpacity
