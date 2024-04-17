@@ -20,7 +20,10 @@
       "infoPlist": {
         "UIUserInterfaceStyle": "Light"
       },
-      "bundleIdentifier": "com.expo.plaid"
+      "bundleIdentifier": "com.expo.plaid",
+      "config": {
+        "minimumTarget": "15.4"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -45,6 +48,19 @@
         {
           "photosPermission": "CoSwipe accesses your photos to set a profile picture for your account.",
           "cameraPermission": "CoSwipe accesses your camera to set a profile picture for your account."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 31,
+            "targetSdkVersion": 31,
+            "buildToolsVersion": "31.0.0"
+          },
+          "ios": {
+            "deploymentTarget": "15.4"
+          }
         }
       ]
     ],
