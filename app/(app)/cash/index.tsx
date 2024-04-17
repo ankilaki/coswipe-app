@@ -3,6 +3,7 @@ import CustomCard from '@/components/CustomCard';
 import CustomTextInput from '@/components/CustomTextInput';
 import GroupCard from '@/components/GroupCard';
 import GroupSelectModal from '@/components/GroupSelectModal';
+import LoadingModal from '@/components/LoadingModal';
 import UserIcon from '@/components/UserIcon';
 import { useUserStore } from '@/store/store';
 import { createCashSplit } from '@/util/apiFunctions';
@@ -78,6 +79,7 @@ export default function CashSplit() {
 
             </ScrollView>
             <GroupSelectModal visible={groupModalVisible} setVisible={setGroupModalVisible} setGroup={setGroup} />
+            <LoadingModal loading={loading}/>
             <View style={styles.footerContainer}>
                 <ActionButton 
                 label='Split' 
