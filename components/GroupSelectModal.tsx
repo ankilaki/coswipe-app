@@ -40,6 +40,9 @@ export default function GroupSelectModal({ visible, setVisible, setGroup }: Grou
                         <Feather name='x' color='black' size={20} />
                     </TouchableOpacity>
                 </SafeAreaView>
+                {formattedGroupData.filter((group: any) => group.active).length < 1 && (
+                    <Text style={{fontFamily: 'Montserrat_400Regular'}}>You will need to create a group first before splitting transactions</Text>
+                )}
                 <FlatList
                     data={formattedGroupData.filter((group: any) => group.active)}
                     style={{ flex: 1, width: '100%' }}

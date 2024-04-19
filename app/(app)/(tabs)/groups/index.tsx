@@ -31,6 +31,17 @@ export default function GroupsScreen() {
     return (
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.groupContainer}>
+            {Object.keys(groupData).filter((groupId) => groupData[groupId].active).length < 1 && (
+                    <View style={styles.sectionContainer}>
+                        <Text style={styles.descriptionText}>Create a Group to start splitting transactions</Text>
+                        <TouchableOpacity onPress={() => router.navigate('/groups/create')} style={styles.button}>
+                            <Text style={styles.buttonText}>Add Group</Text>
+                        </TouchableOpacity>
+
+
+                    </View>
+
+                )}
                 {Object.keys(invitedData).map((groupId) => {
 
                     const data = invitedData[groupId]
@@ -184,4 +195,32 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
     },
+    sectionContainer: {
+        width: '100%',
+        alignItems: 'center'
+    },
+
+    buttonText: {
+        fontFamily: 'Montserrat_400Regular',
+        fontSize: 16,
+        color: 'black'
+    },
+    button: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 10,
+        margin: 10,
+        borderRadius: 10,
+        backgroundColor: '#E0D7FD'
+    },
+    descriptionText: {
+        fontFamily: 'Montserrat_400Regular',
+        fontSize: 16,
+        color: 'black',
+        width: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+        textAlign: 'center',
+        marginVertical: 20
+    }
 });

@@ -236,7 +236,7 @@ export default function TabOneScreen() {
               <>
                 {!userData.card ? (
                   <>
-                    <Text style={styles.infoText}>Add a card to start splitting your transactions.</Text>
+                    <Text style={styles.infoText}>Add a card to start splitting your card transactions.</Text>
                     <TouchableOpacity
                       style={{ width: '100%', alignItems: 'center', justifyContent: 'center', flexDirection: 'row', marginVertical: 10 }}
                       onPress={() => {

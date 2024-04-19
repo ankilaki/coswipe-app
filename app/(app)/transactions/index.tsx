@@ -41,6 +41,9 @@ export default function TransactionsScreen() {
                 }
             >
                 <ActionButton label="New Cash Transaction" onPress={() => router.navigate("/cash")} soft/>
+                {!userData.card && (
+                    <Text style={{fontFamily: 'Montserrat_400Regular', marginTop: 20}}>Connect a Card to split card transactions</Text>
+                )}
                 {formattedTransactionData.map((item: any) => {
                     return (
                         <TouchableOpacity
