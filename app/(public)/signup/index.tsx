@@ -58,6 +58,7 @@ export default function Signup() {
                     placeholder='First Name'
                     secureTextEntry={false}
                     textContentType={'givenName'}
+                    value={firstName}
                 />
                 {error.firstName && (<View style={{width: 280}}><Text style={styles.errorText}>{error.firstName}</Text></View>)}
                 <CustomTextInput
@@ -65,6 +66,7 @@ export default function Signup() {
                     placeholder='Last Name'
                     secureTextEntry={false}
                     textContentType={'familyName'}
+                    value={lastName}
                 />
                 {error.lastName && (<View style={{width: 280}}><Text style={styles.errorText}>{error.lastName}</Text></View>)}
 

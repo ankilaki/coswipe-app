@@ -62,7 +62,7 @@ export default function Address() {
     }, [address.zip]);
 
     async function handlePress() {
-        if (Object.values(error).reduce((prev, curr) => prev && !curr, true)) {
+        if (Object.values(error).reduce((prev, curr) => prev && !curr, true) && address.zip) {
             router.navigate({
                 pathname: '/signup/emailpassword',
             })
@@ -84,6 +84,7 @@ export default function Address() {
                     secureTextEntry={false}
                     textContentType={'streetAddressLine1'}
                     keyboardType={'default'}
+                    value={address.address1}
                 />
                 {error.address1 && (<View style={{width: 280}}><Text style={styles.errorText}>{error.address1}</Text></View>)}
                 <CustomTextInput
@@ -92,6 +93,7 @@ export default function Address() {
                     secureTextEntry={false}
                     textContentType={'streetAddressLine2'}
                     keyboardType={'default'}
+                    value={address.address2}
                 />
                 <CustomTextInput
                     onChangeText={(s: string) => setAddress({ ...address, city: s })}
@@ -99,6 +101,7 @@ export default function Address() {
                     secureTextEntry={false}
                     textContentType={'addressCity'}
                     keyboardType={'default'}
+                    value={address.city}
                 />
                 {error.city && (<View style={{width: 280}}><Text style={styles.errorText}>{error.city}</Text></View>)}
                 <CustomTextInput
@@ -107,6 +110,7 @@ export default function Address() {
                     secureTextEntry={false}
                     textContentType={'addressState'}
                     keyboardType={'default'}
+                    value={address.state}
                 />
                 {error.state && (<View style={{width: 280}}><Text style={styles.errorText}>{error.state}</Text></View>)}
                 <CustomTextInput
@@ -115,6 +119,7 @@ export default function Address() {
                     secureTextEntry={false}
                     textContentType={'postalCode'}
                     keyboardType={'numeric'}
+                    value={address.zip}
                 />
                 {error.zip && (<View style={{width: 280}}><Text style={styles.errorText}>{error.zip}</Text></View>)}
 
