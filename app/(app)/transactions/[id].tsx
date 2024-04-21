@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, Image, Modal, FlatList, TouchableOpacity, ActivityIndicator, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, Image, Modal, FlatList, TouchableOpacity, ActivityIndicator, ScrollView } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useDataStore, useUserStore } from '@/store/store';
 import MapView, { Marker } from 'react-native-maps';
@@ -7,6 +7,7 @@ import { createSplit } from '@/util/apiFunctions';
 import { router } from 'expo-router';
 import CustomCard from '@/components/CustomCard';
 import ActionButton from '@/components/ActionButton';
+import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 
 
 export default function transactionsId() {
@@ -47,7 +48,7 @@ export default function transactionsId() {
 
     return (
         <View style={styles.container}>
-            <SafeAreaView style={styles.header}>
+            <CustomSafeAreaView style={styles.header}>
                 <Image
                     style={{ height: 50, width: 50, margin: 10, borderRadius: 10 }}
                     source={{
@@ -57,7 +58,7 @@ export default function transactionsId() {
                     <Text style={styles.subtitleText}>{data.category[data.category.length - 1].toUpperCase()}</Text>
                     <Text style={styles.titleText}>{data.merchant_name}</Text>
                 </View>
-            </SafeAreaView>
+            </CustomSafeAreaView>
             <ScrollView style={styles.scrollContainer}>
                 <CustomCard borderless>
                     <View style={styles.detailsHeaderContainer}>
@@ -126,9 +127,9 @@ export default function transactionsId() {
                 visible={modalVisible}
             >
                 <View style={{ ...styles.container, ...styles.modalStyle }}>
-                    <SafeAreaView style={{ display: 'flex', flexDirection: 'row', padding: 20 }}>
+                    <CustomSafeAreaView style={{ display: 'flex', flexDirection: 'row', padding: 20 }}>
                         <Text style={styles.headerText}>Select a Group</Text>
-                    </SafeAreaView>
+                    </CustomSafeAreaView>
                     <FlatList
                         data={formattedGroupData.filter((group: any) => group.active)}
                         style={{ flex: 1, width: '100%' }}
@@ -206,7 +207,7 @@ const styles = StyleSheet.create({
     header: {
         backgroundColor: '#FBFBFB',
         width: '100%',
-        padding: 20,
+        paddingHorizontal: 20,
         display: 'flex',
         flexDirection: 'row',
         justifyContent: 'space-between'

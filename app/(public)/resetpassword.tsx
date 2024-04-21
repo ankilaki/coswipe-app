@@ -1,10 +1,10 @@
 import React from 'react';
 import { Text, View, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomTextInput from '@/components/CustomTextInput';
 import {getAuth, sendPasswordResetEmail } from 'firebase/auth';
 import { router } from 'expo-router'
 import LoadingModal from '@/components/LoadingModal';
+import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 
 export default function SignIn() {
 
@@ -22,7 +22,7 @@ export default function SignIn() {
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <SafeAreaView style={styles.container} />
+            <CustomSafeAreaView style={styles.container} />
             <Text style={styles.header}>Forgot Password</Text>
             <View style={styles.contentContainer}>
                 <CustomTextInput

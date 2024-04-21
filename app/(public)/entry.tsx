@@ -1,15 +1,15 @@
 import React from 'react'
 import { View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { router } from 'expo-router'
 import { useUserStore } from '@/store/store'
+import CustomSafeAreaView from '@/components/CustomSafeAreaView'
 
 export default function Entry() {
     const user = useUserStore((state: any) => state.userId)
 
     return (
         <View style={styles.container}>
-            <SafeAreaView />
+            <CustomSafeAreaView />
             <Image
                 style={styles.logo}
                 source={require('@/assets/images/Logo.png')}

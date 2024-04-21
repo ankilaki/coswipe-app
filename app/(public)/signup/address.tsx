@@ -1,9 +1,10 @@
 import CustomTextInput from '@/components/CustomTextInput';
 import React from 'react';
-import { KeyboardAvoidingView, SafeAreaView, View, Text, StyleSheet, Platform, TouchableOpacity, ScrollView } from 'react-native';
+import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacity, ScrollView } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useSignUpStore } from '@/store/store';
+import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 
 
 export default function Address() {
@@ -70,11 +71,11 @@ export default function Address() {
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <SafeAreaView style={styles.container}>
+            <CustomSafeAreaView style={styles.container}>
                 <Feather name='chevron-left' size={24} onPress={() => router.navigate({
                     pathname: '/signup/phone'
                 })} />
-            </SafeAreaView>
+            </CustomSafeAreaView>
             <Text style={styles.header}>Address</Text>
             <ScrollView contentContainerStyle={styles.contentContainer}>
                 <CustomTextInput

@@ -1,6 +1,6 @@
 import React from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { SafeAreaView, View, Text, ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import {View, Text, ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { useDataStore, useUserStore } from '@/store/store';
 import { cancelInvite, getUserData } from '@/util/apiFunctions';
 import UserIcon from '@/components/UserIcon';

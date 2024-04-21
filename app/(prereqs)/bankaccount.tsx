@@ -1,10 +1,11 @@
 import React from 'react';
-import { KeyboardAvoidingView, SafeAreaView, View, Text, StyleSheet, Platform, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { PlaidLink, LinkLogLevel, LinkSuccess, LinkIOSPresentationStyle, openLink, LinkExit } from 'react-native-plaid-link-sdk';
 import { Ionicons } from '@expo/vector-icons';
 import { Redirect, router } from 'expo-router';
 import { exchangeToken, getLinkToken } from '@/util/apiFunctions';
 import { useUserStore } from '@/store/store';
+import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 
 const CustomPlaidLink = (props:any) => {
     function onPress() {
@@ -46,7 +47,7 @@ export default function AddBankAccount() {
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <SafeAreaView/>
+            <CustomSafeAreaView/>
             <View style={styles.container}>
                 <View style={styles.headerContainer}>
                     <Text style={styles.header}>Connect your Bank Account</Text>

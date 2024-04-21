@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Platform } from 'react-native';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useDataStore, useUserStore } from '@/store/store';
 import { Feather } from '@expo/vector-icons';
@@ -17,11 +17,11 @@ export default function GroupsLayout() {
                     <TouchableOpacity onPress={() => router.navigate('/')}>
                     </TouchableOpacity>
                 ), 
-                headerLeft: () => (
+                headerLeft: Platform.OS == 'ios'? () => (
                     <TouchableOpacity onPress={() => router.back()}>
                         <Feather name="chevron-left" size={24} color="black"></Feather>
                     </TouchableOpacity>
-                ),
+                ) : undefined,
             }} />
             <Stack.Screen name="addmembers" options={{
                 headerShown: true, 
@@ -50,11 +50,11 @@ export default function GroupsLayout() {
                         </TouchableOpacity>
                     )
                 }, 
-                headerLeft: () => (
+                headerLeft: Platform.OS == 'ios'? () => (
                     <TouchableOpacity onPress={() => router.back()}>
                         <Feather name="chevron-left" size={24} color="black"></Feather>
                     </TouchableOpacity>
-                ),
+                ) : undefined,
             }} />
         </Stack>
     )

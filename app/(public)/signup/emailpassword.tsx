@@ -1,12 +1,13 @@
 import CustomTextInput from '@/components/CustomTextInput';
 import { useGlobalSearchParams, useLocalSearchParams } from 'expo-router';
 import React from 'react';
-import { KeyboardAvoidingView, SafeAreaView, View, Text, StyleSheet, Platform, TouchableOpacity } from 'react-native';
+import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacity } from 'react-native';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { signInUser } from '@/util/authFunctions';
 import axios from 'axios'
 import { useSignUpStore } from '@/store/store';
+import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 
 export default function EmailPassword() {
 
@@ -74,9 +75,9 @@ export default function EmailPassword() {
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <SafeAreaView style={styles.container}>
+            <CustomSafeAreaView style={styles.container}>
                 <Feather name='chevron-left' size={24} onPress={() => router.navigate('/signup/address')} />
-            </SafeAreaView>
+            </CustomSafeAreaView>
             <Text style={styles.header}>Provide Email and Set Password</Text>
             <View style={styles.contentContainer}>
                 <CustomTextInput

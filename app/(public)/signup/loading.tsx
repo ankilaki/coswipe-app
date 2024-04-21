@@ -1,12 +1,13 @@
 import CustomTextInput from '@/components/CustomTextInput';
 import React from 'react';
-import { KeyboardAvoidingView, SafeAreaView, View, Text, StyleSheet, Platform, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useSignUpStore } from '@/store/store';
 import { Circles } from 'react-loader-spinner';
 import axios from 'axios'
 import { signInUser } from '@/util/authFunctions';
+import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 
 export default function Phone() {
 
@@ -46,7 +47,7 @@ export default function Phone() {
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <SafeAreaView style={styles.container} />
+            <CustomSafeAreaView style={styles.container} />
             {/* <View style={styles.backContainer}>
                     <Ionicons name='chevron-back' size={32} onPress={() => router.navigate({
                         pathname: '/signup/'

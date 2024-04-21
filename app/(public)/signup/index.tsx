@@ -1,9 +1,10 @@
 import CustomTextInput from '@/components/CustomTextInput';
 import React from 'react';
-import { KeyboardAvoidingView, SafeAreaView, View, Text, StyleSheet, Platform, TouchableOpacity } from 'react-native';
+import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacity } from 'react-native';
 import { router, useGlobalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useSignUpStore } from '@/store/store';
+import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 
 export default function Signup() {
     const [firstName, setFirstName] = useSignUpStore((state: any) => [state.firstName, state.setFirstName])
@@ -47,9 +48,9 @@ export default function Signup() {
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <SafeAreaView style={styles.container}>
+            <CustomSafeAreaView style={styles.container}>
                 <Feather name='chevron-left' size={24} onPress={() => router.navigate("/")} />
-            </SafeAreaView>
+            </CustomSafeAreaView>
             <Text style={styles.header}>What's your Legal Name?</Text>
             <View style={styles.contentContainer}>
                 <CustomTextInput

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Platform } from 'react-native';
 import { Stack, router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 
@@ -17,8 +17,8 @@ export default function GroupCreateLayout() {
                 </TouchableOpacity>
             ),
             headerLeft: () => (
-                <TouchableOpacity onPress={() => router.back()}>
-                    <Feather name="chevron-left" size={24} color="black"></Feather>
+                <TouchableOpacity onPress={() => router.back()} style={{marginRight: 10}}>
+                    <Feather name={Platform.OS == 'ios' ? 'chevron-left' : 'arrow-left'} size={24} color="black"></Feather>
                 </TouchableOpacity>
             ),
         }}>

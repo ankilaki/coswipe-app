@@ -1,5 +1,5 @@
 import React from 'react';
-import { KeyboardAvoidingView, SafeAreaView, View, Text, StyleSheet, Platform, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { PlaidLink, LinkLogLevel, LinkSuccess, LinkIOSPresentationStyle, openLink, LinkExit } from 'react-native-plaid-link-sdk';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -8,6 +8,7 @@ import { useUserStore } from '@/store/store';
 import ActionButton from '@/components/ActionButton';
 import { applyActionCode, getAuth, sendEmailVerification } from 'firebase/auth';
 import CustomTextInput from '@/components/CustomTextInput';
+import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 
 
 export default function EmailVerification() {
@@ -38,7 +39,7 @@ export default function EmailVerification() {
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <SafeAreaView />
+            <CustomSafeAreaView />
             <View style={styles.container}>
                 <View style={styles.headerContainer}>
                     <Text style={styles.header}>Verify your Email</Text>

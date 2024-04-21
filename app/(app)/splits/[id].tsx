@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, Image, ScrollView, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, Image, ScrollView, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useDataStore, useUserStore } from '@/store/store';
 import MapView, { Marker } from 'react-native-maps';
@@ -9,6 +9,7 @@ import { Float } from 'react-native/Libraries/Types/CodegenTypes';
 import CustomCard from '@/components/CustomCard';
 import UserIcon from '@/components/UserIcon';
 import { Feather } from '@expo/vector-icons';
+import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 
 
 export default function SplitIdScreen() {
@@ -56,7 +57,7 @@ export default function SplitIdScreen() {
 
     return (
         <View style={styles.container}>
-            <SafeAreaView style={styles.header}>
+            <CustomSafeAreaView style={styles.header}>
             {data.transactionData.logo_url || data.transactionData.personal_finance_category_icon_url ? (
                         <Image
                         style={{ height: 50, width: 50, margin: 10, borderRadius: 10 }}
@@ -74,7 +75,7 @@ export default function SplitIdScreen() {
                     <Text style={styles.subtitleText}>{data.transactionData.category[data.transactionData.category.length - 1].toUpperCase()}</Text>
                     <Text style={styles.titleText}>{data.transactionData.merchant_name}</Text>
                 </View>
-            </SafeAreaView>
+            </CustomSafeAreaView>
             {loading ? (
                 <View style={{ ...styles.infoContainer, alignItems: 'center', flex: 1 }}>
                     <ActivityIndicator size="large" color="#7045F8" />
@@ -194,7 +195,7 @@ const styles = StyleSheet.create({
     header: {
         backgroundColor: '#FBFBFB',
         width: '100%',
-        padding: 20,
+        paddingHorizontal: 20,
         display: 'flex',
         flexDirection: 'row',
         justifyContent: 'space-between'

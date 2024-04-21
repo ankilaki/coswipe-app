@@ -1,6 +1,5 @@
 import React from 'react';
 import { Text, View, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform, TextInput, ScrollView, Modal, ActivityIndicator } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomTextInput from '@/components/CustomTextInput';
 import { signInWithEmailAndPassword, getAuth } from 'firebase/auth';
 import { router, useLocalSearchParams } from 'expo-router'

@@ -13,6 +13,7 @@ import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { ThemeProvider } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 export {
     // Catch any errors thrown by the Layout component.
@@ -38,7 +39,7 @@ const MainTheme = {
 
 export default function AppLayout() {
 
-    
+
 
     const [fontsLoaded, error] = useFonts({
         SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
@@ -56,11 +57,13 @@ export default function AppLayout() {
     if (fontsLoaded) {
         SplashScreen.hideAsync();
     }
-    
+
     return (
         <SessionProvider>
             <ThemeProvider value={MainTheme}>
-                <Slot />
+                <SafeAreaProvider>
+                    <Slot />
+                </SafeAreaProvider>
             </ThemeProvider>
         </SessionProvider>
 

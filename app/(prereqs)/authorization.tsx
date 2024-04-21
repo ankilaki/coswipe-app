@@ -1,9 +1,10 @@
 import React from 'react';
-import { SafeAreaView, View, Text, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
+import {View, Text, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { Redirect } from 'expo-router';
 import { acceptAuthorization, acceptTerms, getItemData } from '@/util/apiFunctions';
 import { useUserStore } from '@/store/store';
 import ActionButton from '@/components/ActionButton';
+import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 
 
 export default function Authorization() {
@@ -39,7 +40,7 @@ export default function Authorization() {
 
     return (
         <View style={styles.keyboardContainer}>
-            <SafeAreaView />
+            <CustomSafeAreaView/>
             <View style={styles.container}>
                 <View style={styles.headerContainer}>
                     <Text style={styles.header}>Authorization Agreement</Text>
