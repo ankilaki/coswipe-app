@@ -2,14 +2,14 @@ import React, { Dispatch, SetStateAction } from 'react'
 import { FlatList, SectionList, SectionListData, StyleSheet, Touchable, TouchableHighlight, TouchableOpacity, Image, ScrollView, Text, View, Modal, ActivityIndicator } from 'react-native';
 import { signOut } from 'firebase/auth';
 import EditScreenInfo from '@/components/EditScreenInfo';
-import { router } from 'expo-router';
-import { useDataStore, useUserStore } from '@/store/store';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Redirect, router } from 'expo-router';
+import { useDataStore, usePersistStore, useUserStore } from '@/store/store';
 import { AntDesign, Feather } from '@expo/vector-icons';
 import CustomCard from '@/components/CustomCard';
 import ActionButton from '@/components/ActionButton';
 import { transfer } from '@/util/apiFunctions';
 import { AxiosError } from 'axios';
+import OnboardingModal from '@/components/modals/OnboardingModal';
 
 export default function TabOneScreen() {
 
@@ -18,6 +18,7 @@ export default function TabOneScreen() {
   const transactionData = useDataStore((state: any) => state.transactionData)
   const splitData = useDataStore((state: any) => state.splitData)
   const groupData = useDataStore((state: any) => state.groupData)
+  const onboarded = usePersistStore((state: any) => state.onboarded)
 
   const [formattedTransactionData, setFormattedTransactionData] = React.useState<Array<Object>>([])
   const [formattedSplitData, setFormattedSplitData] = React.useState<Array<Object>>([])
@@ -45,7 +46,6 @@ export default function TabOneScreen() {
     }
   }, [splitData])
 
-
   return (
     <View style={styles.container}>
 
@@ -58,19 +58,19 @@ export default function TabOneScreen() {
             <View style={{ flexDirection: 'row', width: '100%', marginTop: 10, justifyContent: 'center' }}>
               <TouchableOpacity style={{}} onPress={() => router.navigate("/transactions")}>
                 <CustomCard borderless>
-                  <View style={{flexDirection: 'row', alignItems: 'center', flex: 1, padding: 15, backgroundColor: '#E0D7FD', borderRadius: 10}}>
-                    <Feather name='plus' color='black' size={16}/>
-                  <Text style={{ fontFamily: 'Montserrat_400Regular', marginLeft: 5 }}>New Split</Text>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, padding: 15, backgroundColor: '#E0D7FD', borderRadius: 10 }}>
+                    <Feather name='plus' color='black' size={16} />
+                    <Text style={{ fontFamily: 'Montserrat_400Regular', marginLeft: 5 }}>New Split</Text>
 
                   </View>
-                  
+
                 </CustomCard>
               </TouchableOpacity>
               <TouchableOpacity style={{ marginLeft: 10 }} onPress={() => setTransferModalVisible(true)}>
                 <CustomCard>
-                <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                    <Feather name='repeat' color='black' size={16}/>
-                  <Text style={{ fontFamily: 'Montserrat_400Regular', marginLeft: 5 }}>Transfer</Text>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <Feather name='repeat' color='black' size={16} />
+                    <Text style={{ fontFamily: 'Montserrat_400Regular', marginLeft: 5 }}>Transfer</Text>
 
                   </View>
                 </CustomCard>
@@ -97,7 +97,7 @@ export default function TabOneScreen() {
                   marginHorizontal: 10,
                   flex: 1,
                   borderRadius: 10,
-                  borderColor: type == "TRANSACTIONS" ? '#E0D7FD' : '#FFFFFF', 
+                  borderColor: type == "TRANSACTIONS" ? '#E0D7FD' : '#FFFFFF',
                   borderWidth: 2
                 }}
               >
@@ -117,7 +117,7 @@ export default function TabOneScreen() {
                   marginHorizontal: 10,
                   flex: 1,
                   borderRadius: 10,
-                  borderColor: type == "SPLITS" ? '#E0D7FD' : '#FFFFFF', 
+                  borderColor: type == "SPLITS" ? '#E0D7FD' : '#FFFFFF',
                   borderWidth: 2
                 }}
               >
@@ -204,18 +204,18 @@ export default function TabOneScreen() {
                     >
                       {item.transactionData.logo_url || item.transactionData.personal_finance_category_icon_url ? (
                         <Image
-                        style={{ height: 40, width: 40, marginHorizontal: 10, borderRadius: 10 }}
-                        source={{
-                          uri: item.transactionData.logo_url ? item.transactionData.logo_url : item.transactionData.personal_finance_category_icon_url
-                        }}
-                      />
-                      ): (
-                        <View style={{height: 40, width: 40, justifyContent: 'center', alignItems: 'center', marginHorizontal: 10}}>
-                          <Feather name='dollar-sign' size={40} color='black'/>
+                          style={{ height: 40, width: 40, marginHorizontal: 10, borderRadius: 10 }}
+                          source={{
+                            uri: item.transactionData.logo_url ? item.transactionData.logo_url : item.transactionData.personal_finance_category_icon_url
+                          }}
+                        />
+                      ) : (
+                        <View style={{ height: 40, width: 40, justifyContent: 'center', alignItems: 'center', marginHorizontal: 10 }}>
+                          <Feather name='dollar-sign' size={40} color='black' />
                         </View>
-                        
+
                       )}
-                      
+
                       <View style={{ display: 'flex', height: '100%', paddingVertical: 10, backgroundColor: '#FFFFFF', flexDirection: 'row', flexGrow: 1 }}>
                         <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', flexWrap: 'wrap' }}>
                           <Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium', flexWrap: 'wrap', flexGrow: 1 }}>{item.transactionData.merchant_name.substring(0, 15)}</Text>
@@ -292,6 +292,7 @@ export default function TabOneScreen() {
         </View>
 
       </ScrollView>
+      <OnboardingModal />
     </View>
   );
 }

@@ -1,4 +1,19 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {create} from 'zustand'; 
+import {createJSONStorage, persist} from 'zustand/middleware'
+
+export const usePersistStore = create(
+    persist(
+        (set) => ({
+            onboarded: false, 
+            setOnboarded: (b: boolean) => set({onboarded: b})
+        }), 
+        {
+            name: "persist-storage", 
+            storage: createJSONStorage(() => AsyncStorage)
+        }
+    )
+)
 
 export const useSignUpStore = create((set) => ({
     firstName: '', 

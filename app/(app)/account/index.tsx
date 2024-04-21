@@ -4,7 +4,7 @@ import { SafeAreaView, View, Text, TouchableOpacity, ScrollView, StyleSheet } fr
 import { router } from 'expo-router';
 import { Montserrat_400Regular } from '@expo-google-fonts/montserrat';
 import { Feather } from '@expo/vector-icons';
-import { useUserStore } from '@/store/store';
+import { usePersistStore, useUserStore } from '@/store/store';
 import UserIcon from '@/components/UserIcon';
 const { auth } = require('@/firebaseConfig.native');
 
@@ -13,6 +13,7 @@ export default function AccountsScreen() {
 
     const userData = useUserStore((state: any) => state.userData)
     const userId = useUserStore((state: any) => state.userId)
+    const setOnboarded = usePersistStore((state: any) => state.setOnboarded)
 
     function handlePress() {
         signOut(auth).catch((error) => {
@@ -35,6 +36,15 @@ export default function AccountsScreen() {
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.itemContainer} onPress={() => router.navigate('/account/changepassword')}>
                     <Text style={styles.itemText}>Change Password</Text>
+                    <View style={styles.itemIconContainer}>
+                        <Feather name='chevron-right' size={20} color={'black'} />
+                    </View>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.itemContainer} onPress={() => {
+                    setOnboarded(false)
+                    router.navigate("/")
+                }}>
+                    <Text style={styles.itemText}>How to Use CoSwipe</Text>
                     <View style={styles.itemIconContainer}>
                         <Feather name='chevron-right' size={20} color={'black'} />
                     </View>

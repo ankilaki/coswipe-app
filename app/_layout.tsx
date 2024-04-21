@@ -12,6 +12,7 @@ import {
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { ThemeProvider } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export {
     // Catch any errors thrown by the Layout component.
@@ -55,7 +56,7 @@ export default function AppLayout() {
     if (fontsLoaded) {
         SplashScreen.hideAsync();
     }
-
+    
     return (
         <SessionProvider>
             <ThemeProvider value={MainTheme}>
