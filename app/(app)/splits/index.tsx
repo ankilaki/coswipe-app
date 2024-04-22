@@ -15,7 +15,7 @@ export default function SplitsScreen() {
 
     React.useEffect(() => {
         if (splitData) {
-            setFormattedSplitData(Object.keys(splitData).slice(0, 4).map((splitId) => {
+            setFormattedSplitData(Object.keys(splitData).map((splitId) => {
                 return {
                     splitId,
                     ...splitData[splitId]
