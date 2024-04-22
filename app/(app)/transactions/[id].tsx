@@ -56,7 +56,7 @@ export default function transactionsId() {
                     }} />
                 <View style={styles.titleContainer}>
                     <Text style={styles.subtitleText}>{data.category[data.category.length - 1].toUpperCase()}</Text>
-                    <Text style={styles.titleText}>{data.merchant_name}</Text>
+                    <Text style={styles.titleText}>{data.name}</Text>
                 </View>
             </CustomSafeAreaView>
             <ScrollView style={styles.scrollContainer}>
@@ -82,7 +82,7 @@ export default function transactionsId() {
                             >
                                 <Marker
                                     coordinate={{ latitude: data.location.lat, longitude: data.location.lon }}
-                                    title={data.merchant_name}
+                                    title={data.name}
                                 />
                             </MapView>
 

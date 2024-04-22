@@ -73,7 +73,7 @@ export default function SplitIdScreen() {
                       )}
                 <View style={styles.titleContainer}>
                     <Text style={styles.subtitleText}>{data.transactionData.category[data.transactionData.category.length - 1].toUpperCase()}</Text>
-                    <Text style={styles.titleText}>{data.transactionData.merchant_name}</Text>
+                    <Text style={styles.titleText}>{data.transactionData.name}</Text>
                 </View>
             </CustomSafeAreaView>
             {loading ? (
@@ -112,7 +112,7 @@ export default function SplitIdScreen() {
                                 >
                                     <Marker
                                         coordinate={{ latitude: data.transactionData.location.lat, longitude: data.transactionData.location.lon }}
-                                        title={data.transactionData.merchant_name}
+                                        title={data.transactionData.name}
                                     />
                                 </MapView>
 

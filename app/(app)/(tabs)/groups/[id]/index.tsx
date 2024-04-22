@@ -162,7 +162,7 @@ export default function GroupIdScreen() {
                                                 </View>
 
                                             )}
-                                            <Text style={{ ...styles.splitText, flexWrap: 'wrap', maxWidth: 150 }}>{split.transactionData.merchant_name}</Text>
+                                            <Text style={{ ...styles.splitText, flexWrap: 'wrap', maxWidth: 150 }}>{split.transactionData.name}</Text>
 
                                         </View>
                                         <View>

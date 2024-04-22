@@ -123,7 +123,6 @@ export async function createSplit(groupId: string, transactionId: string, token:
             groupId,
             transactionId, 
             type: 'card'
-
         }, {
             headers: {
                 Authorization: 'Bearer ' + token
