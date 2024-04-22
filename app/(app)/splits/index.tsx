@@ -15,13 +15,15 @@ export default function SplitsScreen() {
 
     React.useEffect(() => {
         if (splitData) {
-            setFormattedSplitData(Object.keys(splitData).map((splitId) => {
-                return {
-                    splitId,
-                    ...splitData[splitId]
-                }
-            }))
-        }
+            const formatted = Object.keys(splitData).map((splitId) => {
+              return {
+                splitId,
+                ...splitData[splitId]
+              }
+            })
+            formatted.sort((a: any, b: any) => b.timestamp - a.timestamp)
+            setFormattedSplitData(formatted)
+          }
     }, [splitData])
 
     return (

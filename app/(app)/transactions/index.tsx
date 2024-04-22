@@ -17,7 +17,7 @@ export default function TransactionsScreen() {
     async function onRefresh() {
         setRefreshing(true)
         await refreshCard(userData.card, token)
-        setTimeout(function() {
+        setTimeout(function () {
             setRefreshing(false)
         }, 3000);
     }
@@ -26,7 +26,13 @@ export default function TransactionsScreen() {
 
         if (transactionData) {
             const values: Array<Object> = Object.values(transactionData)
-            values.reverse()
+            values.sort((a: any, b: any) => {
+                const d1 = new Date(a.authorized_datetime)
+                const d2 = new Date(b.authorized_datetime)
+                if (d1 > d2) return -1
+                else if (d1 < d2) return 1
+                else return 0
+            })
             setFormattedTransactionData(values)
         }
 
@@ -40,9 +46,9 @@ export default function TransactionsScreen() {
                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                 }
             >
-                <ActionButton label="New Cash Transaction" onPress={() => router.navigate("/cash")} soft/>
+                <ActionButton label="New Cash Transaction" onPress={() => router.navigate("/cash")} soft />
                 {!userData.card && (
-                    <Text style={{fontFamily: 'Montserrat_400Regular', marginTop: 20}}>Connect a Card to split card transactions</Text>
+                    <Text style={{ fontFamily: 'Montserrat_400Regular', marginTop: 20 }}>Connect a Card to split card transactions</Text>
                 )}
                 {formattedTransactionData.map((item: any) => {
                     return (

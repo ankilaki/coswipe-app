@@ -29,7 +29,13 @@ export default function TabOneScreen() {
 
     if (transactionData) {
       const values: Array<Object> = Object.values(transactionData)
-      values.reverse()
+      values.sort((a: any, b: any) => {
+        const d1 = new Date(a.authorized_datetime)
+        const d2 = new Date(b.authorized_datetime)
+        if (d1 > d2) return -1
+        else if (d1 < d2) return 1
+        else return 0
+      })
       setFormattedTransactionData(values.slice(0, 4))
     }
 
@@ -37,12 +43,14 @@ export default function TabOneScreen() {
 
   React.useEffect(() => {
     if (splitData) {
-      setFormattedSplitData(Object.keys(splitData).slice(0, 4).map((splitId) => {
+      const formatted = Object.keys(splitData).map((splitId) => {
         return {
           splitId,
           ...splitData[splitId]
         }
-      }))
+      })
+      formatted.sort((a: any, b: any) => b.timestamp - a.timestamp)
+      setFormattedSplitData(formatted.slice(0, 4))
     }
   }, [splitData])
 
