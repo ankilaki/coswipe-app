@@ -55,7 +55,7 @@ export default function transactionsId() {
                         uri: data.logo_url ? data.logo_url : data.personal_finance_category_icon_url
                     }} />
                 <View style={styles.titleContainer}>
-                    <Text style={styles.subtitleText}>{data.category[data.category.length - 1].toUpperCase()}</Text>
+                    {data.category && (<Text style={styles.subtitleText}>{data.category[data.category.length - 1].toUpperCase()}</Text>)}
                     <Text style={styles.titleText}>{data.name}</Text>
                 </View>
             </CustomSafeAreaView>
