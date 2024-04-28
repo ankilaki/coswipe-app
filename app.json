@@ -16,14 +16,15 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "infoPlist": {
         "UIUserInterfaceStyle": "Light"
       },
       "bundleIdentifier": "com.expo.plaid",
       "config": {
         "minimumTarget": "15.4"
-      }
+      },
+      "buildNumber": "7"
     },
     "android": {
       "adaptiveIcon": {
