@@ -40,7 +40,7 @@ export default function GroupsLayout() {
                 headerShown: true, 
                 headerTitle: () => (<Text style={{ fontSize: 20, fontFamily: "Montserrat_600SemiBold" }}>{"Members"}</Text>),
                 headerRight: () => {
-                    if (userId !== groupData.owner) {
+                    if (!groupData.owner.includes(userId)) {
                         return null
                     }
 

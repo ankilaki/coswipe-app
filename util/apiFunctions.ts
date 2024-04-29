@@ -203,6 +203,22 @@ export async function cancelInvite(groupId: string, invited: string, token: stri
     }
 }
 
+export async function addAdmin(groupId: string, newAdminId: string, token: string) {
+    try {
+        const response = await axios.post(API_URL + `/groups/${groupId}/add-admin`, {
+            userId: newAdminId
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
 
 export async function deactivateGroup(groupId: string, token: string) {
     try {

@@ -184,7 +184,7 @@ export default function GroupIdScreen() {
                         {groupData.active && (
                             <>
 
-                                {userId == groupData.owner ? (
+                                {groupData.owner.includes(userId) ? (
                                     <ActionButton label='Deactivate' soft={true} onPress={async () => {
                                         setLoading(true)
                                         await deactivateGroup(id, token)
