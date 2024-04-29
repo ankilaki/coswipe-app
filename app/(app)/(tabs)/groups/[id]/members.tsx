@@ -1,11 +1,12 @@
 import React from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import {View, Text, ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { useDataStore, useUserStore } from '@/store/store';
-import { cancelInvite, getUserData } from '@/util/apiFunctions';
+import { addAdmin, cancelInvite, getUserData } from '@/util/apiFunctions';
 import UserIcon from '@/components/UserIcon';
 import { Feather } from '@expo/vector-icons';
 import LoadingModal from '@/components/LoadingModal';
+import ConfirmDialog from '@/components/modals/ConfirmDialog';
 
 export default function GroupsMembersScreen() {
     const { id } = useLocalSearchParams<any>()
@@ -13,8 +14,10 @@ export default function GroupsMembersScreen() {
     const [loading, setLoading] = React.useState(true)
     const groupData = useDataStore((state: any) => state.groupData[id])
     const token = useUserStore((state: any) => state.token)
+    const userId = useUserStore((state: any) => state.userId)
     const [membersData, setMembersData] = React.useState<any>({})
     const [invitedData, setInvitedData] = React.useState<any>({})
+    const [adminCandidate, setAdminCandidate] = React.useState<string | null>(null)
 
     React.useEffect(() => {
         async function doEffect() {
@@ -62,10 +65,23 @@ export default function GroupsMembersScreen() {
                                 </View>
 
                             </View>
-                            {memberId == groupData.owner && (
+                            {groupData.owner.includes(memberId) ? (
                                 <View>
-                                <Text style={{ ...styles.subtitleText, marginHorizontal: 10, color: '#7045F8' }}>{"Admin"}</Text>
-                            </View>
+                                    <Text style={{ ...styles.subtitleText, marginLeft: 10, color: '#7045F8' }}>{"Admin"}</Text>
+                                </View>
+                            ) : (
+                                <>
+                                    {groupData.owner.includes(userId) ? (
+                                        <TouchableOpacity onPress={() => setAdminCandidate(memberId) }>
+                                            <Feather name='arrow-up-circle' size={24} color={'#7045F8'} />
+                                        </TouchableOpacity>
+                                    ) : (
+                                        <></>
+
+                                    )
+
+                                    }
+                                </>
                             )}
                         </View>
 
@@ -110,6 +126,17 @@ export default function GroupsMembersScreen() {
 
             </ScrollView>
             <LoadingModal loading={loading} />
+            <ConfirmDialog
+                title={`Are you sure you want to promote ${adminCandidate && membersData[adminCandidate].firstName} ${adminCandidate && membersData[adminCandidate].lastName} to Admin?`}
+                visible={adminCandidate !== null}
+                onConfirm={async () => {
+                    if (adminCandidate) {
+                        addAdmin(id, adminCandidate, token)
+                    }
+                    setAdminCandidate(null)
+                }}
+                onCancel={() => setAdminCandidate(null)}
+            />
 
         </View>
     )
