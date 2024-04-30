@@ -77,10 +77,15 @@ export const useDataStore = create((set) => ({
     setSplitData: (data:Object|null) => set(() => ({
         splitData: data
     })),
+    cardData: null, 
+    setCardData: (data:Object|null) => set(() => ({
+        cardData: data
+    })),
     clear: () => set(() => ({
         groupData: null, 
         splitData: null, 
-        transactionData: null
+        transactionData: null, 
+        cardData: null
     }))
 
 }))

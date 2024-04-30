@@ -13,6 +13,7 @@ export default function AuthenticatedAppLayout() {
     const [token, setToken] = useUserStore((state: any) => [state.token, state.setToken])
     const emailVerified = useUserStore((state: any) => state.emailVerified)
     const setTransactionData = useDataStore((state: any) => state.setTransactionData)
+    const setCardData = useDataStore((state: any) => state.setCardData)
     const setGroupData = useDataStore((state: any) => state.setGroupData)
     const setSplitData = useDataStore((state: any) => state.setSplitData)
     const { userId, loading } = useSession();
@@ -56,21 +57,27 @@ export default function AuthenticatedAppLayout() {
 
             const cardQuery = query(collection(db, "Items"), and(where('userId', '==', userId), where('type', '==', 'card')))
             const unsubCard = onSnapshot(cardQuery, (snap: QuerySnapshot) => {
+                let transactions: any = {}
+                let cards: any = {}
                 snap.forEach((doc) => {
                     const data = doc.data();
-                    const updatedCardTransactions = []
-                    let transactions: any = {}
+                    cards[doc.id] = {
+                        mask: data.mask,
+                        name: data.name,
+                        officialName: data.officialName,
+                        subtype: data.subtype,
+                    }
                     if (data) {
                         for (const transaction of data.transactions) {
                             if (!transaction.splitId) {
-                                updatedCardTransactions.push(transaction)
-                                transactions[transaction.transaction_id] = transaction
+                                transactions[transaction.transaction_id] = { ...transaction, cardId: doc.id }
                             }
-
                         }
                     }
-                    setTransactionData(transactions)
+
                 })
+                setTransactionData(transactions)
+                setCardData(cards)
             })
 
 

@@ -72,7 +72,7 @@ export default function GroupsMembersScreen() {
                             ) : (
                                 <>
                                     {groupData.owner.includes(userId) ? (
-                                        <TouchableOpacity onPress={() => setAdminCandidate(memberId) }>
+                                        <TouchableOpacity onPress={() => setAdminCandidate(memberId)}>
                                             <Feather name='arrow-up-circle' size={24} color={'#7045F8'} />
                                         </TouchableOpacity>
                                     ) : (
@@ -88,11 +88,15 @@ export default function GroupsMembersScreen() {
 
                     )
                 })}
+                {Object.keys(invitedData).length > 1 && (
+                    <>
+                        <View style={{ display: 'flex', width: '100%', marginTop: 20 }}>
+                            <Text style={{ fontSize: 20, fontFamily: "Montserrat_700Bold" }}>Invited</Text>
+                        </View>
+                        <View style={styles.separator} />
+                    </>
+                )}
 
-                <View style={{ display: 'flex', width: '100%', marginTop: 20 }}>
-                    <Text style={{ fontSize: 20, fontFamily: "Montserrat_700Bold" }}>Invited</Text>
-                </View>
-                <View style={styles.separator} />
 
                 {Object.keys(invitedData).map((invitedId) => {
 

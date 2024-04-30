@@ -117,11 +117,12 @@ export async function exchangeToken(publicToken: string, type: linkTokenTypes, t
     }
 }
 
-export async function createSplit(groupId: string, transactionId: string, token: string) {
+export async function createSplit(groupId: string, transactionId: string, cardId: string, token: string) {
     try {
         const response = await axios.post(API_URL + "/splits", {
             groupId,
-            transactionId, 
+            transactionId,
+            cardId, 
             type: 'card'
         }, {
             headers: {

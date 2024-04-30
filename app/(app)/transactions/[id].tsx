@@ -25,7 +25,7 @@ export default function transactionsId() {
     async function handlePress() {
         if (selectedGroup) {
             setLoading(true)
-            await createSplit(selectedGroup, id, token).then((res) => console.log(res)).catch((err) => {
+            await createSplit(selectedGroup, id, data.cardId, token).then((res) => console.log(res)).catch((err) => {
              alert(err.response.data)   
             })
             setLoading(false)

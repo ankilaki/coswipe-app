@@ -242,7 +242,7 @@ export default function TabOneScreen() {
             )}
             {type == 'TRANSACTIONS' && formattedTransactionData.length == 0 ? (
               <>
-                {!userData.card ? (
+                {userData.card.length == 0 ? (
                   <>
                     <Text style={styles.infoText}>Add a card to start splitting your card transactions.</Text>
                     <TouchableOpacity

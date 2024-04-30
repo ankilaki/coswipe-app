@@ -33,10 +33,12 @@ export default function CardsScreen() {
         async function doEffect() {
             setLoading(true)
             const tempItemData: any = {}
-            if (userData.card) {
-                await getItemData(userData.card, token).then((data) => {
-                    tempItemData[userData.card] = { ...data, accountType: 'card' }
-                })
+            if (userData.card.length > 0) {
+                for (const card of userData.card) {
+                    await getItemData(card, token).then((data) => {
+                        tempItemData[card] = { ...data, accountType: 'card' }
+                    })
+                }         
             }
             if (userData.bank) {
                 await getItemData(userData.bank, token).then((data) => {
@@ -61,7 +63,7 @@ export default function CardsScreen() {
     return (
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
-                {!userData.card && (
+                {userData.card.length == 0 && (
                     <View style={styles.sectionContainer}>
                         <Text style={styles.descriptionText}>Add a Card to Start Splitting Your Transactions</Text>
                         <TouchableOpacity onPress={() => router.navigate('/cards/addcardaccount')} style={styles.button}>

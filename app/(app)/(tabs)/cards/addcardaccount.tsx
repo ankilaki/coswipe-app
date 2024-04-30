@@ -53,9 +53,6 @@ export default function AddBankAccount() {
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
             <CustomSafeAreaView/>
             <View style={styles.container}>
-                <View style={styles.headerContainer}>
-                    <Text style={styles.header}>Connect your Credit or Debit Card</Text>
-                </View>
                 <View style={styles.contentContainer}>
                     {loading && (
                         <ActivityIndicator size="large" color="#7045F8" />

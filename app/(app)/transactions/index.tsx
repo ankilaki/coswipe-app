@@ -1,7 +1,7 @@
 import CustomCard from '@/components/CustomCard'
 import { useDataStore, useUserStore } from '@/store/store'
 import React from 'react'
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image, RefreshControl } from 'react-native'
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image, RefreshControl, TouchableHighlight } from 'react-native'
 import { router } from 'expo-router'
 import { refreshCard } from '@/util/apiFunctions'
 import ActionButton from '@/components/ActionButton'
@@ -10,13 +10,15 @@ export default function TransactionsScreen() {
 
 
     const transactionData = useDataStore((state: any) => state.transactionData)
+    const cardData = useDataStore((state: any) => state.cardData)
     const [formattedTransactionData, setFormattedTransactionData] = React.useState<Array<Object>>([])
     const [refreshing, setRefreshing] = React.useState(false);
     const [userData, token] = useUserStore((state: any) => [state.userData, state.token])
+    const [selectedCard, setSelectedCard] = React.useState(userData.card[0] ? userData.card[0] : null)
 
     async function onRefresh() {
         setRefreshing(true)
-        await refreshCard(userData.card, token)
+        await refreshCard(selectedCard, token)
         setTimeout(function () {
             setRefreshing(false)
         }, 3000);
@@ -33,10 +35,10 @@ export default function TransactionsScreen() {
                 else if (d1 < d2) return 1
                 else return 0
             })
-            setFormattedTransactionData(values)
+            setFormattedTransactionData(values.filter((transaction: any) => transaction.cardId == selectedCard))
         }
 
-    }, [transactionData])
+    }, [transactionData, selectedCard])
 
     return (
         <View style={styles.container}>
@@ -47,13 +49,37 @@ export default function TransactionsScreen() {
                 }
             >
                 <ActionButton label="New Cash Transaction" onPress={() => router.navigate("/cash")} soft />
-                {!userData.card && (
+                {userData.card.length == 0 && (
                     <Text style={{ fontFamily: 'Montserrat_400Regular', marginTop: 20 }}>Connect a Card to split card transactions</Text>
                 )}
+                <View style={{ width: '100%', backgroundColor: '#F4F4F6' }}>
+                    <ScrollView horizontal contentContainerStyle={{ width: '100%', backgroundColor: '#F4F4F6', paddingHorizontal: 20, paddingVertical: 5 }}>
+                        {Object.keys(cardData).map((cardId) => {
+
+                            const data = cardData[cardId]
+
+                            return (
+                                <TouchableOpacity
+                                    style={{
+                                        backgroundColor: selectedCard == cardId ? '#E0D7FD' : 'white',
+                                        borderRadius: 10,
+                                        padding: 10,
+                                        marginRight: 5,
+                                        justifyContent: 'center',
+                                        alignItems: 'center'
+                                    }}
+                                    onPress={() => setSelectedCard(cardId)}
+                                >
+                                    <Text style={{ fontFamily: 'Montserrat_400Regular' }}>{`${data.name} \u2022\u2022${data.mask}`}</Text>
+                                </TouchableOpacity>
+                            )
+                        })}
+                    </ScrollView>
+                </View>
                 {formattedTransactionData.map((item: any) => {
                     return (
                         <TouchableOpacity
-                            style={{ display: 'flex', height: 60, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden', marginVertical: 10 }}
+                            style={{ display: 'flex', height: 60, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden', marginVertical: 10, paddingHorizontal: 20 }}
                             onPress={() => router.push(`/transactions/${item.transaction_id}`)}
                             key={item.transaction_id}
                         >
@@ -95,7 +121,7 @@ const styles = StyleSheet.create({
     },
     scrollContainer: {
         flexDirection: 'column',
-        padding: 20,
+        paddingVertical: 20,
         alignItems: 'center',
         flexGrow: 1,
         backgroundColor: '#FFFFFF',
