@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Image, Modal, FlatList, TouchableOpacity, ActivityIndicator, ScrollView } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
-import { useDataStore, useUserStore } from '@/store/store';
+import { Redirect, useLocalSearchParams } from 'expo-router';
+import { useCreateGroupStore, useCreateStore, useDataStore, useUserStore } from '@/store/store';
 import MapView, { Marker } from 'react-native-maps';
 import { createSplit } from '@/util/apiFunctions';
 import { router } from 'expo-router';
@@ -16,23 +16,10 @@ export default function transactionsId() {
     const token = useUserStore((state: any) => state.token)
     const data = useDataStore((state: any) => state.transactionData[id])
     const groupData = useDataStore((state: any) => state.groupData)
+    const {clear, setType, setCardId, setTransactionId} = useCreateStore((state: any) => state)
 
     const [modalVisible, setModalVisible] = React.useState(false);
     const [formattedGroupData, setFormattedGroupData] = React.useState<Array<Object>>([])
-    const [selectedGroup, setSelectedGroup] = React.useState<string | null>(null)
-    const [loading, setLoading] = React.useState(false)
-
-    async function handlePress() {
-        if (selectedGroup) {
-            setLoading(true)
-            await createSplit(selectedGroup, id, data.cardId, token).then((res) => console.log(res)).catch((err) => {
-             alert(err.response.data)   
-            })
-            setLoading(false)
-            router.navigate("/")
-        }
-
-    }
 
     React.useEffect(() => {
         if (groupData) {
@@ -45,6 +32,10 @@ export default function transactionsId() {
             }))
         }
     }, [groupData])
+
+    if (data == null) {
+        return <Redirect href={"/"}/>
+    }
 
     return (
         <View style={styles.container}>
@@ -90,79 +81,19 @@ export default function transactionsId() {
 
                     )}
                 </CustomCard>
-                <View>
-                    <Text style={styles.headerText}>
-                        Select a Group
-
-                    </Text>
-                    <CustomCard borderless>
-
-                    
-                    {selectedGroup ? (
-                        <GroupCard
-                            id={selectedGroup}
-                            onPress={() => setModalVisible(true)}
-                        />
-                    ) : (
-                        <TouchableOpacity
-                            style={styles.groupButton}
-                            onPress={() => setModalVisible(true)}
-                        >
-                            <Text style={styles.groupButtonText}> Tap </Text>
-                        </TouchableOpacity>
-                    )}
-                    </CustomCard>
-
-                </View>
             </ScrollView>
 
 
 
             <View style={styles.splitContainer}>
-                <ActionButton label='Split' onPress={() => handlePress()} disabled={selectedGroup == null}/>
+                <ActionButton label='Create Split' onPress={() => {
+                    clear()
+                    setType('card')
+                    setTransactionId(id)
+                    setCardId(data.cardId)
+                    router.navigate('/create/group')
+                }}/>
             </View>
-            <Modal
-                animationType="slide"
-                transparent={true}
-                visible={modalVisible}
-            >
-                <View style={{ ...styles.container, ...styles.modalStyle }}>
-                    <CustomSafeAreaView style={{ display: 'flex', flexDirection: 'row', padding: 20 }}>
-                        <Text style={styles.headerText}>Select a Group</Text>
-                    </CustomSafeAreaView>
-                    <FlatList
-                        data={formattedGroupData.filter((group: any) => group.active)}
-                        style={{ flex: 1, width: '100%' }}
-                        showsVerticalScrollIndicator={false}
-                        renderItem={({ item }: any) => {
-
-                            return (
-                                <GroupCard
-                                    id={item.groupId}
-                                    onPress={() => {
-                                        setSelectedGroup(item.groupId)
-                                        setModalVisible(false)
-                                    }}
-                                />
-                            )
-                        }}
-                    />
-
-                </View>
-
-            </Modal>
-            <Modal
-                animationType='fade'
-                transparent={true}
-                visible={loading}
-            >
-                <View
-                    style={{ ...styles.container, justifyContent: 'center', backgroundColor: 'rgba(244, 244, 244, 0.5)', paddingHorizontal: 20 }}
-                >
-                    <ActivityIndicator size="large" color="#7045F8" />
-                </View>
-
-            </Modal>
         </View>
     )
 }

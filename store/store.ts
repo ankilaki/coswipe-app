@@ -89,3 +89,44 @@ export const useDataStore = create((set) => ({
     }))
 
 }))
+
+export const useCreateStore = create((set) => ({
+    type: null, 
+    setType: (s: "card" | "cash") => set(() => ({
+        type: s
+    })),
+    groupId: null, 
+    setGroupId: (s: string) => set(() => ({
+        groupId: s
+    })),
+    config: null, 
+    setConfig: (s: Array<any>) => set(() => ({
+        config: s
+    })),
+    amount: null, 
+    setAmount: (s: number) => set(() => ({
+        amount: s
+    })),
+    title: null, 
+    setTitle: (s: string) => set(() => ({
+        title: s
+    })),
+    transactionId: null, 
+    setTransactionId: (s: string) => set(() => ({
+        transactionId: s
+    })),
+    cardId: null, 
+    setCardId: (s: string) => set(() => ({
+        cardId: s
+    })),
+    clear: () => set(() => ({
+        type: null, 
+        groupId: null, 
+        config: null, 
+        amount: null, 
+        title: null, 
+        transactionId: null,
+        cardId: null
+    }))
+
+}))

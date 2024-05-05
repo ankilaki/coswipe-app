@@ -21,7 +21,7 @@ export default function SplitsLayout() {
             <Stack.Screen name="[id]" options={{
                 title: "Id",
                 headerShown: false,
-            }} />
+            }} />  
         </Stack>
     )
 }

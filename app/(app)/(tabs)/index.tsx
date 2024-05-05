@@ -64,7 +64,7 @@ export default function TabOneScreen() {
           <View style={styles.balanceContainer}>
             <Text style={styles.balanceText}>{"$" + userData.balance.toFixed(2)}</Text>
             <View style={{ flexDirection: 'row', width: '100%', marginTop: 10, justifyContent: 'center' }}>
-              <TouchableOpacity style={{}} onPress={() => router.navigate("/transactions")}>
+              <TouchableOpacity style={{}} onPress={() => router.navigate("/create")}>
                 <CustomCard borderless>
                   <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, padding: 15, backgroundColor: '#E0D7FD', borderRadius: 10 }}>
                     <Feather name='plus' color='black' size={16} />

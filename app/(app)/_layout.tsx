@@ -147,7 +147,7 @@ export default function AuthenticatedAppLayout() {
                 <Stack.Screen name='account' options={{ headerShown: false, presentation: 'modal' }} />
                 <Stack.Screen name='splits' options={{ headerShown: false }} />
                 <Stack.Screen name='transactions' options={{ headerShown: false }} />
-                <Stack.Screen name='cash' options={{ headerShown: false, presentation: 'modal' }} />
+                <Stack.Screen name='create' options={{ headerShown: false, presentation: 'modal' }} />
             </Stack>
         )
     }

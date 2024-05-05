@@ -5,7 +5,7 @@ import GroupCard from '@/components/GroupCard';
 import GroupSelectModal from '@/components/GroupSelectModal';
 import LoadingModal from '@/components/LoadingModal';
 import UserIcon from '@/components/UserIcon';
-import { useUserStore } from '@/store/store';
+import { useCreateGroupStore, useCreateStore, useUserStore } from '@/store/store';
 import { createCashSplit } from '@/util/apiFunctions';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -13,27 +13,19 @@ import React from 'react';
 import { ScrollView, TouchableOpacity, View, StyleSheet, Text, TextInput, } from 'react-native';
 
 
-export default function CashSplit() {
+export default function Cash() {
 
-    const token = useUserStore((state: any) => state.token)
 
+    const [setTitleStore, setAmountStore] = useCreateStore((state: any) => [state.setTitle, state.setAmount])
     const [amount, setAmount] = React.useState<string | null>(null)
     const [title, setTitle] = React.useState<string | null>(null)
-    const [group, setGroup] = React.useState<string | null>(null)
-    const [groupModalVisible, setGroupModalVisible] = React.useState(false)
-    const [loading, setLoading] = React.useState(false)
 
     async function handlePress() {
-        setLoading(true)
-        try {
-            if (amount && title && group) {
-                await createCashSplit(group, parseFloat(amount), title, token)
-            }
-            router.navigate("/")
-        } catch (error: any) {
-            alert(error.message)
+        if (amount && title && parseFloat(amount) > 0 && title.length > 2) {
+            setTitleStore(title)
+            setAmountStore(amount)
+            router.navigate('/create/group')
         }
-        setLoading(false)
     }
 
     return (
@@ -58,34 +50,15 @@ export default function CashSplit() {
                     textContentType={'none'}
                     autoCapitalize='words'
                     onChangeText={(s: string) => setTitle(s)}
+                    value={title ? title : undefined}
                 />
-                <View style={{width: 300, marginTop: 20}}>
-                    <CustomCard borderless>
-                        {group ? (
-                            <GroupCard
-                                id={group}
-                                onPress={() => setGroupModalVisible(true)}
-                            />
-                        ) : (
-                            <TouchableOpacity
-                                style={styles.groupButton}
-                                onPress={() => setGroupModalVisible(true)}
-                            >
-                                <Text style={styles.groupButtonText}> Select a Group </Text>
-                            </TouchableOpacity>
-                        )}
-                    </CustomCard>
-                </View>
 
             </ScrollView>
-            <GroupSelectModal visible={groupModalVisible} setVisible={setGroupModalVisible} setGroup={setGroup} />
-            <LoadingModal loading={loading}/>
             <View style={styles.footerContainer}>
-                <ActionButton 
-                label='Split' 
-                onPress={() => handlePress()} 
-                disabled={!amount || !group || !title || parseFloat(amount) < 1 || title.length < 2}
-                />
+                <TouchableOpacity style={{flexDirection: 'row'}} onPress={handlePress}>
+                    <Text style={{ fontSize: 18, fontFamily: 'Montserrat_500Medium', color: '#7045F8' }}>Next</Text>
+                    <Feather name='chevron-right' size={24} color={'#7045F8'} />
+                </TouchableOpacity>
             </View>
 
 
@@ -112,7 +85,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFFFF'
     },
     footerContainer: {
-        flexDirection: 'column',
+        flexDirection: 'row',
         padding: 20,
         alignItems: 'center',
         backgroundColor: '#FFFFFF'

@@ -117,13 +117,14 @@ export async function exchangeToken(publicToken: string, type: linkTokenTypes, t
     }
 }
 
-export async function createSplit(groupId: string, transactionId: string, cardId: string, token: string) {
+export async function createSplit(groupId: string, transactionId: string, cardId: string, config: Array<any>, token: string) {
     try {
         const response = await axios.post(API_URL + "/splits", {
             groupId,
             transactionId,
             cardId, 
-            type: 'card'
+            type: 'card',
+            config
         }, {
             headers: {
                 Authorization: 'Bearer ' + token
@@ -136,12 +137,13 @@ export async function createSplit(groupId: string, transactionId: string, cardId
     }
 }
 
-export async function createCashSplit(groupId: string, amount: number, title: string, token: string) {
+export async function createCashSplit(groupId: string, amount: number, title: string, config: Array<any>, token: string) {
     try {
         const response = await axios.post(API_URL + "/splits", {
             groupId,
             amount, 
             title,
+            config,
             type: 'cash'
         }, {
             headers: {

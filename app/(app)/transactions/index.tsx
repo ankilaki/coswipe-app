@@ -1,5 +1,5 @@
 import CustomCard from '@/components/CustomCard'
-import { useDataStore, useUserStore } from '@/store/store'
+import { useCreateStore, useDataStore, useUserStore } from '@/store/store'
 import React from 'react'
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image, RefreshControl, TouchableHighlight } from 'react-native'
 import { router } from 'expo-router'
@@ -15,6 +15,7 @@ export default function TransactionsScreen() {
     const [refreshing, setRefreshing] = React.useState(false);
     const [userData, token] = useUserStore((state: any) => [state.userData, state.token])
     const [selectedCard, setSelectedCard] = React.useState(userData.card[0] ? userData.card[0] : null)
+    const {clear, setType} = useCreateStore((state: any) => state)
 
     async function onRefresh() {
         setRefreshing(true)
@@ -48,7 +49,12 @@ export default function TransactionsScreen() {
                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                 }
             >
-                <ActionButton label="New Cash Transaction" onPress={() => router.navigate("/cash")} soft />
+                <ActionButton label="New Cash Transaction" onPress={() => {
+                    clear()
+                    setType('cash')
+                    router.navigate('/create/cash')
+
+                }} soft />
                 {userData.card.length == 0 && (
                     <Text style={{ fontFamily: 'Montserrat_400Regular', marginTop: 20 }}>Connect a Card to split card transactions</Text>
                 )}
