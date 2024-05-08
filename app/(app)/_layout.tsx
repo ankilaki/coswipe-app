@@ -1,5 +1,5 @@
 import { useSession } from '@/components/providers/authcontext'
-import { useDataStore, useUserStore } from '@/store/store'
+import { useAppUtilStore, useDataStore, useUserStore } from '@/store/store'
 import { getItemData } from '@/util/apiFunctions'
 import { Redirect, Slot, SplashScreen, Stack } from 'expo-router'
 import { getAuth } from 'firebase/auth'
@@ -19,8 +19,12 @@ export default function AuthenticatedAppLayout() {
     const { userId, loading } = useSession();
     const [bankData, setBankData] = React.useState<any>()
     const [asyncLoading, setAsyncLoading] = React.useState(false);
+    const [unsubscribeToData, setUnsubscribeToData] = useAppUtilStore((state: any) => [state.unsubscribeToData, state.setUnsubscribeToData])
+    const [renewConnections, setRenewConnections] = React.useState(false)
+
 
     React.useEffect(() => {
+
         async function doEffect() {
             if (userData && userData.bank) {
                 setAsyncLoading(true)
@@ -41,8 +45,6 @@ export default function AuthenticatedAppLayout() {
         doEffect()
 
         if (userId) {
-            console.log("Subscribing to Data")
-
             const unsubAppState = AppState.addEventListener('change', nextAppState => {
                 if (nextAppState == 'active') {
                     const currentUser = getAuth().currentUser
@@ -50,69 +52,87 @@ export default function AuthenticatedAppLayout() {
                         currentUser.getIdToken(true).then((newToken) => {
                             setToken(newToken)
                         })
+                        setRenewConnections(true)
+
                     }
 
+                } else {
+                    const state: any = useAppUtilStore.getState()
+                    state.unsubscribeToData()
                 }
             })
-
-            const cardQuery = query(collection(db, "Items"), and(where('userId', '==', userId), where('type', '==', 'card')))
-            const unsubCard = onSnapshot(cardQuery, (snap: QuerySnapshot) => {
-                let transactions: any = {}
-                let cards: any = {}
-                snap.forEach((doc) => {
-                    const data = doc.data();
-                    cards[doc.id] = {
-                        mask: data.mask,
-                        name: data.name,
-                        officialName: data.officialName,
-                        subtype: data.subtype,
-                    }
-                    if (data) {
-                        for (const transaction of data.transactions) {
-                            if (!transaction.splitId) {
-                                transactions[transaction.transaction_id] = { ...transaction, cardId: doc.id }
-                            }
-                        }
-                    }
-
-                })
-                setTransactionData(transactions)
-                setCardData(cards)
-            })
-
-
-            // Subscribe to Group Data
-            const groupQuery = query(collection(db, "Groups"), where('members', 'array-contains', userId))
-            const unsubGroups = onSnapshot(groupQuery, (snap: QuerySnapshot) => {
-                let groups: any = {}
-                snap.forEach((doc) => {
-                    groups[doc.id] = doc.data()
-                })
-                setGroupData(groups)
-            })
-
-            // Subscribe to Split data
-            const splitQuery = query(collection(db, 'Splits'), or(where("chargees", 'array-contains', userId), where("charger", "==", userId)))
-            const unsubSplits = onSnapshot(splitQuery, (snap: QuerySnapshot) => {
-                let splits: any = {}
-                snap.forEach((doc) => {
-                    splits[doc.id] = doc.data()
-                })
-                setSplitData(splits)
-            })
-
+            setRenewConnections(true)
             // Unsubscribe on unmount
             return () => {
-                console.log("Unsubscribing to Data")
-                unsubCard()
-                unsubGroups()
-                unsubSplits()
+                console.log("Unsubscribing to App State listener")
                 unsubAppState.remove()
             }
 
         }
 
     }, [])
+
+    React.useEffect(() => {
+
+        if (!renewConnections) {
+            return
+        }
+        const cardQuery = query(collection(db, "Items"), and(where('userId', '==', userId), where('type', '==', 'card')))
+        const unsubCard = onSnapshot(cardQuery, (snap: QuerySnapshot) => {
+            let transactions: any = {}
+            let cards: any = {}
+            snap.forEach((doc) => {
+                const data = doc.data();
+                cards[doc.id] = {
+                    mask: data.mask,
+                    name: data.name,
+                    officialName: data.officialName,
+                    subtype: data.subtype,
+                }
+                if (data) {
+                    for (const transaction of data.transactions) {
+                        if (!transaction.splitId) {
+                            transactions[transaction.transaction_id] = { ...transaction, cardId: doc.id }
+                        }
+                    }
+                }
+
+            })
+            setTransactionData(transactions)
+            setCardData(cards)
+        })
+
+
+        // Subscribe to Group Data
+        const groupQuery = query(collection(db, "Groups"), where('members', 'array-contains', userId))
+        const unsubGroups = onSnapshot(groupQuery, (snap: QuerySnapshot) => {
+            let groups: any = {}
+            snap.forEach((doc) => {
+                groups[doc.id] = doc.data()
+            })
+            setGroupData(groups)
+        })
+
+        // Subscribe to Split data
+        const splitQuery = query(collection(db, 'Splits'), or(where("chargees", 'array-contains', userId), where("charger", "==", userId)))
+        const unsubSplits = onSnapshot(splitQuery, (snap: QuerySnapshot) => {
+            let splits: any = {}
+            snap.forEach((doc) => {
+                splits[doc.id] = doc.data()
+            })
+            setSplitData(splits)
+        })
+        console.log("Subscribed to data")
+        function ret() {
+            unsubCard()
+            unsubGroups()
+            unsubSplits()
+            console.log("Unsubscribed to Data")
+        }
+        setUnsubscribeToData(() => ret())
+        setRenewConnections(false)
+
+    }, [renewConnections])
 
     if (loading || asyncLoading) {
         return (

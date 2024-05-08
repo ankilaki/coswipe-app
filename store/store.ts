@@ -15,6 +15,12 @@ export const usePersistStore = create(
     )
 )
 
+export const useAppUtilStore = create((set) => ({
+    unsubscribeToData: () => {console.log("Tried to unsubscribe to data before subscribing to data")}, 
+    setUnsubscribeToData: (f: Function) => set(() => ({unsubscribeToData: f})), 
+
+}))
+
 export const useSignUpStore = create((set) => ({
     firstName: '', 
     lastName: '', 
