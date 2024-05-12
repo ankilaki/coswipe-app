@@ -1,5 +1,5 @@
 import React from 'react';
-import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacity, ActivityIndicator, AppState } from 'react-native';
 import { PlaidLink, LinkLogLevel, LinkSuccess, LinkIOSPresentationStyle, openLink, LinkExit } from 'react-native-plaid-link-sdk';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -9,6 +9,7 @@ import ActionButton from '@/components/ActionButton';
 import { applyActionCode, getAuth, sendEmailVerification } from 'firebase/auth';
 import CustomTextInput from '@/components/CustomTextInput';
 import CustomSafeAreaView from '@/components/CustomSafeAreaView';
+import LoadingModal from '@/components/LoadingModal';
 
 
 export default function EmailVerification() {
@@ -30,12 +31,25 @@ export default function EmailVerification() {
     }
 
     async function checkVerification() {
-
+        setLoading(true)
         const auth = getAuth()
         await auth.currentUser?.reload()
         setEmailVerified(auth.currentUser?.emailVerified)
+        setLoading(false)
         router.navigate("/")
     }
+
+    React.useEffect(() => {
+        const unsubAppState = AppState.addEventListener('change', nextAppState => {
+            if (nextAppState == 'active') {
+                checkVerification()
+            }
+        })
+        // Unsubscribe on unmount
+        return () => {
+            unsubAppState.remove()
+        }
+    }, [])
 
     return (
         <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
@@ -51,13 +65,13 @@ export default function EmailVerification() {
 
                     {sent ? (
                         <>
-                            <Text style={styles.infoText}>Verification Email Sent!</Text>
-                            <View>
+                            <Text style={{...styles.infoText, fontSize: 20, fontFamily: "Montserrat_500Medium"}}>Verification Email Sent!</Text>
+                            {/* <View>
                                 <Text style={styles.infoText}>1. Check your email for a verification link from CoSwipe. </Text>
                                 <Text style={styles.infoText}>2. Click the link.</Text>
                                 <Text style={styles.infoText}>3. Tap the Check Verification button below.</Text>
 
-                            </View>
+                            </View> */}
 
                         </>
 
@@ -73,7 +87,8 @@ export default function EmailVerification() {
                 </View>
                 <View style={styles.buttonContainer}>
                     {sent ? (
-                        <ActionButton label='Check Verification' onPress={() => checkVerification()} />
+                        // <ActionButton label='Check Verification' onPress={() => checkVerification()} />
+                        <></>
                     ) : (
                         <ActionButton label='Send Verification Email' onPress={() => sendEmail()} />
                     )}
@@ -144,7 +159,7 @@ const styles = StyleSheet.create({
     infoText: {
         fontSize: 16,
         fontFamily: "Montserrat_400Regular",
-        color: 'black', 
+        color: 'black',
         marginVertical: 5
     }
 })
