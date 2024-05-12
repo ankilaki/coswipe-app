@@ -13,14 +13,29 @@ import ActionButton from '@/components/ActionButton';
 export default function GroupIdScreen() {
     const { id } = useLocalSearchParams<any>()
 
-    const splitData = useDataStore((state: any) => {
+    const [splitData, dataWithHeaders] = useDataStore((state: any) => {
         const filteredData: any = {}
         for (const splitId of Object.keys(state.splitData)) {
             if (state.splitData[splitId].groupId == id) {
                 filteredData[splitId] = { ...state.splitData[splitId], splitId }
             }
         }
-        return filteredData
+
+        const sortedData = Object.values(filteredData).sort((a: any, b: any) => b.timestamp - a.timestamp)
+        const dataAndHeaders: Array<Object> = []
+        let currentMonth: null | string = null
+        sortedData.forEach((item: any) => {
+            const date = new Date(item.timestamp)
+            const month = date.toLocaleString('default', { month: 'long' });
+            const year = date.getFullYear()
+            if (month !== currentMonth) {
+                dataAndHeaders.push({ type: 'header', month: `${month} ${year}`, first: currentMonth == null });
+                currentMonth = month;
+            }
+            dataAndHeaders.push({ type: 'item', ...item });
+        })
+
+        return [filteredData, dataAndHeaders]
     })
     const groupData = useDataStore((state: any) => state.groupData[id])
     const token = useUserStore((state: any) => state.token)
@@ -109,8 +124,8 @@ export default function GroupIdScreen() {
                             <CustomCard>
                                 <View style={{ width: '100%', justifyContent: 'center', alignItems: 'center', }}>
                                     <View style={{ flexDirection: 'row', width: '100%' }}>
-                                        <View style={{ flexDirection: 'row-reverse', width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 10)}%` }}>
-                                            <Text style={styles.descriptionText}>{'$' + groupData.totalCharge}</Text>
+                                        <View style={{ flexDirection: 'row-reverse', minWidth: `${Math.max(groupData.totalCharge / groupData.limit * 100, 10)}%` }}>
+                                            <Text style={styles.descriptionText} numberOfLines={1}>{'$' + groupData.totalCharge}</Text>
                                         </View>
 
                                     </View>
@@ -129,9 +144,19 @@ export default function GroupIdScreen() {
                             <Text style={{ fontSize: 18, fontFamily: "Montserrat_700Bold" }}>Activity</Text>
                         </View>
 
-                        {Object.values(splitData).map((split: any) => {
+                        {dataWithHeaders.map((split: any) => {
+                            if (split.type == 'header') {
+                                return (
+                                    <>
+                                        <View style={{ width: '100%', flexDirection: 'row-reverse', alignItems: 'center', marginTop: split.first ? 5 : 20 }}>
+                                            <Text style={{ fontSize: 18, fontFamily: 'Montserrat_500Medium', color: '#C0C0C0' }}>{split.month}</Text>
 
+                                        </View>
+                                        <View style={styles.separator} />
+                                    </>
 
+                                )
+                            }
 
                             return (
                                 <>
@@ -143,9 +168,10 @@ export default function GroupIdScreen() {
                                             justifyContent: 'space-between',
                                             overflow: 'hidden',
                                             marginVertical: 2,
-                                            borderRadius: 10
+                                            borderRadius: 10,
+                                            height: 60
                                         }}
-                                        key={split.timestamp}
+                                        key={split.splitId}
                                         onPress={() => router.push(`/splits/${split.splitId}`)}
                                     >
                                         <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', flex: 1, marginRight: 5 }}>
@@ -162,17 +188,17 @@ export default function GroupIdScreen() {
                                                 </View>
 
                                             )}
-                                            <Text style={{ ...styles.splitText, flexWrap: 'wrap', maxWidth: 150 }}>{split.transactionData.name}</Text>
+                                            <Text style={{ ...styles.splitText, flexWrap: 'wrap', maxWidth: 140 }}>{split.transactionData.name}</Text>
 
                                         </View>
                                         <View>
-                                            <UserIcon size={40} userId={split.charger} />
+                                            <UserIcon size={30} userId={split.charger} />
 
                                         </View>
 
                                         <View style={{ flexDirection: 'row', justifyContent: "flex-end", alignItems: 'center', width: 100 }}>
                                             <Text style={{ ...styles.splitText, marginRight: 5 }}>{"$" + split.amount}</Text>
-                                            <Feather name="chevron-right" size={20} color="black" />
+                                            
                                         </View>
 
                                     </TouchableOpacity>
@@ -265,7 +291,7 @@ const styles = StyleSheet.create({
         color: 'black',
     },
     splitText: {
-        fontFamily: 'Montserrat_500Medium',
+        fontFamily: 'Montserrat_400Regular',
         fontSize: 16,
         color: 'black'
     },
