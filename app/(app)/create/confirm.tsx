@@ -47,7 +47,7 @@ export default function ConfirmScreen() {
         } else {
             await createCashSplit(
                 createState.groupId, 
-                createState.amount, 
+                parseFloat(createState.amount), 
                 createState.title, 
                 createState.config,
                 token
