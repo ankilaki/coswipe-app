@@ -77,7 +77,7 @@ export default function AuthenticatedAppLayout() {
         if (!renewConnections) {
             return
         }
-        const cardQuery = query(collection(db, "Items"), and(where('userId', '==', userId), where('type', '==', 'card')))
+        const cardQuery = query(collection(db, "Items"), where('userId', '==', userId))
         const unsubCard = onSnapshot(cardQuery, (snap: QuerySnapshot) => {
             let transactions: any = {}
             let cards: any = {}

@@ -80,7 +80,7 @@ export async function joinGroup(groupId: string, token: string) {
 }
 
 type linkTokenTypes = "bank" | "card";
-export async function getLinkToken(token: string, type: linkTokenTypes) {
+export async function getLinkToken(token: string, type: linkTokenTypes, accessToken?: string) {
 
     try {
         const response = await axios.get(API_URL + '/plaid/link-token', {
@@ -88,7 +88,8 @@ export async function getLinkToken(token: string, type: linkTokenTypes) {
                 Authorization: 'Bearer ' + token
             },
             params: {
-                type: type
+                type: type,
+                accessToken: accessToken
             }
         })
         return response.data
@@ -99,16 +100,33 @@ export async function getLinkToken(token: string, type: linkTokenTypes) {
 
 }
 
-export async function exchangeToken(publicToken: string, type: linkTokenTypes, token: string) {
+export async function exchangeToken(publicToken: string, type: linkTokenTypes, token: string, metadata?: any) {
     try {
         const response = await axios.post(API_URL + "/plaid/exchange-token", {
             publicToken: publicToken,
-            type: type
+            type: type,
+            metadata: metadata
         }, {
             headers: {
                 Authorization: 'Bearer ' + token
             },
 
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
+export async function updateMetadata(itemId: string, metadata: object, token: string) {
+    try {
+        const response = await axios.post(API_URL + `/items/${itemId}/update-metadata`, {
+            metadata: metadata,
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
         })
         return response.data
     } catch (error) {

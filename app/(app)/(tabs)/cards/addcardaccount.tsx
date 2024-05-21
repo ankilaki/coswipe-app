@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacit
 import { PlaidLink, LinkLogLevel, LinkSuccess, LinkIOSPresentationStyle, openLink, LinkExit } from 'react-native-plaid-link-sdk';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { exchangeToken, getLinkToken } from '@/util/apiFunctions';
+import { exchangeToken, getItemData, getLinkToken, updateMetadata } from '@/util/apiFunctions';
 import { useUserStore } from '@/store/store';
 import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 
@@ -22,11 +22,12 @@ export default function AddBankAccount() {
 
     const [linkToken, setLinkToken] = React.useState('')
 
-    const token = useUserStore((state: any) => state.token)
+    const [userData, token] = useUserStore((state: any) => [state.userData, state.token])
 
     async function handleSuccess(success: LinkSuccess) {
         setLoading(true)
-        await exchangeToken(success.publicToken, "card", token)
+        //await exchangeToken(success.publicToken, "card", token)
+        await updateMetadata(userData.bank, success.metadata, token)
         setLoading(false)
         router.navigate("/cards")
     }
@@ -35,7 +36,8 @@ export default function AddBankAccount() {
         async function onLoad() {
             try {
                 setLoading(true)
-                const response = await getLinkToken(token, "card");
+                const data = await getItemData(userData.bank, token)
+                const response = await getLinkToken(token, "card", data.accessToken);
                 console.log(response)
                 setLinkToken(response.link_token)
                 setLoading(false)
