@@ -119,10 +119,9 @@ export async function exchangeToken(publicToken: string, type: linkTokenTypes, t
     }
 }
 
-export async function updateMetadata(itemId: string, metadata: object, token: string) {
+export async function initializeCard(itemId: string, token: string) {
     try {
-        const response = await axios.post(API_URL + `/items/${itemId}/update-metadata`, {
-            metadata: metadata,
+        const response = await axios.post(API_URL + `/items/${itemId}/initialize-card`, {
         }, {
             headers: {
                 Authorization: 'Bearer ' + token

@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacit
 import { PlaidLink, LinkLogLevel, LinkSuccess, LinkIOSPresentationStyle, openLink, LinkExit } from 'react-native-plaid-link-sdk';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { exchangeToken, getItemData, getLinkToken, updateMetadata } from '@/util/apiFunctions';
+import { exchangeToken, getItemData, getLinkToken, initializeCard } from '@/util/apiFunctions';
 import { useUserStore } from '@/store/store';
 import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 
@@ -27,7 +27,7 @@ export default function AddBankAccount() {
     async function handleSuccess(success: LinkSuccess) {
         setLoading(true)
         //await exchangeToken(success.publicToken, "card", token)
-        await updateMetadata(userData.bank, success.metadata, token)
+        await initializeCard(userData.bank, token)
         setLoading(false)
         router.navigate("/cards")
     }
