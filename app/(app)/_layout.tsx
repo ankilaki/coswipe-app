@@ -13,7 +13,7 @@ export default function AuthenticatedAppLayout() {
     const [token, setToken] = useUserStore((state: any) => [state.token, state.setToken])
     const emailVerified = useUserStore((state: any) => state.emailVerified)
     const setTransactionData = useDataStore((state: any) => state.setTransactionData)
-    const setCardData = useDataStore((state: any) => state.setCardData)
+    const setitemData = useDataStore((state: any) => state.setitemData)
     const setGroupData = useDataStore((state: any) => state.setGroupData)
     const setSplitData = useDataStore((state: any) => state.setSplitData)
     const { userId, loading } = useSession();
@@ -77,29 +77,28 @@ export default function AuthenticatedAppLayout() {
         if (!renewConnections) {
             return
         }
-        const cardQuery = query(collection(db, "Items"), where('userId', '==', userId))
-        const unsubCard = onSnapshot(cardQuery, (snap: QuerySnapshot) => {
+        const itemQuery = query(collection(db, "Items"), where('userId', '==', userId))
+        const unsubCard = onSnapshot(itemQuery, (snap: QuerySnapshot) => {
             let transactions: any = {}
-            let cards: any = {}
+            let items: any = {}
             snap.forEach((doc) => {
                 const data = doc.data();
-                cards[doc.id] = {
-                    mask: data.mask,
-                    name: data.name,
-                    officialName: data.officialName,
-                    subtype: data.subtype,
+                items[doc.id] = {
+                    type: data.type, 
+                    accounts: data.accounts, 
+                    institution: data.institution
                 }
                 if (data) {
                     for (const transaction of data.transactions) {
                         if (!transaction.splitId) {
-                            transactions[transaction.transaction_id] = { ...transaction, cardId: doc.id }
+                            transactions[transaction.transaction_id] = { ...transaction, itemId: doc.id }
                         }
                     }
                 }
 
             })
             setTransactionData(transactions)
-            setCardData(cards)
+            setitemData(items)
         })
 
 

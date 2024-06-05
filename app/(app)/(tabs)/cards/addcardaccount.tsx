@@ -1,142 +1,158 @@
 import React from 'react';
-import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacity, ActivityIndicator, ScrollView } from 'react-native';
 import { PlaidLink, LinkLogLevel, LinkSuccess, LinkIOSPresentationStyle, openLink, LinkExit } from 'react-native-plaid-link-sdk';
-import { Ionicons } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { exchangeToken, getItemData, getLinkToken, initializeCard } from '@/util/apiFunctions';
-import { useUserStore } from '@/store/store';
+import { useDataStore, useUserStore } from '@/store/store';
 import CustomSafeAreaView from '@/components/CustomSafeAreaView';
+import CustomCard from '@/components/CustomCard';
+import LoadingModal from '@/components/LoadingModal';
 
-const CustomPlaidLink = (props:any) => {
-    function onPress() {
-        var _a;
-        (_a = props.onPress) === null || _a === void 0 ? void 0 : _a.call(props);
-        openLink(props);
-    }
-    return <TouchableOpacity style={styles.nextButton} onPress={onPress}>{props.children}</TouchableOpacity>;
-};
 
 export default function AddBankAccount() {
 
     const [loading, setLoading] = React.useState(false)
 
-    const [linkToken, setLinkToken] = React.useState('')
-
+    const [openedItem, setOpenedItem] = React.useState<string | undefined>(undefined)
+    const itemData = useDataStore((state: any) => state.itemData)
     const [userData, token] = useUserStore((state: any) => [state.userData, state.token])
+
+    async function handlePress(itemId?: string) {
+        setLoading(true)
+        let linkToken = null
+        if (itemId) {
+            setOpenedItem(itemId)
+            const data = await getItemData(itemId, token)
+            const response = await getLinkToken(token, "card", data.accessToken);
+            linkToken = response.link_token
+        } else {
+            const response = await getLinkToken(token, "card")
+            linkToken = response.link_token
+        }
+
+        setLoading(false)
+        openLink({
+            tokenConfig: {
+                token: linkToken,
+                noLoadingState: false,
+                logLevel: LinkLogLevel.ERROR
+            },
+            onSuccess: (success: LinkSuccess) => handleSuccess(success),
+            onExit: (exit: LinkExit) => console.log(exit.error),
+            iOSPresentationStyle: LinkIOSPresentationStyle.MODAL
+        })
+    }
 
     async function handleSuccess(success: LinkSuccess) {
         setLoading(true)
-        //await exchangeToken(success.publicToken, "card", token)
-        await initializeCard(userData.bank, token)
+        if (openedItem) {
+            await initializeCard(openedItem, token)
+        } else {
+            await exchangeToken(success.publicToken, "card", token, success.metadata)
+        }
         setLoading(false)
         router.navigate("/cards")
     }
-    
+
     React.useEffect(() => {
-        async function onLoad() {
-            try {
-                setLoading(true)
-                const data = await getItemData(userData.bank, token)
-                const response = await getLinkToken(token, "card", data.accessToken);
-                console.log(response)
-                setLinkToken(response.link_token)
-                setLoading(false)
-                console.log(linkToken)
-
-            } catch (error) {
-                console.error(error)
-            }
-        }
-
-        onLoad()
     }, [])
 
     return (
-        <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <CustomSafeAreaView/>
-            <View style={styles.container}>
-                <View style={styles.contentContainer}>
-                    {loading && (
-                        <ActivityIndicator size="large" color="#7045F8" />
-                    )}
+        <View style={styles.container}>
+            <ScrollView contentContainerStyle={styles.scrollContainer}>
+                <View style={styles.itemContainer}>
+                    <Text style={styles.itemHeaderText}>Choose Bank</Text>
                 </View>
-                <View style={styles.buttonContainer}>
-                    {linkToken && (
-                        <CustomPlaidLink
-                            tokenConfig={{
-                                token: linkToken,
-                                noLoadingState: false,
-                                logLevel: LinkLogLevel.ERROR
-                            }}
-                            onSuccess={(success:LinkSuccess) => handleSuccess(success)}
+                <View style={{ ...styles.itemContainer, flexDirection: 'column' }}>
+                    {Object.keys(itemData).map((itemId: string) => {
 
-                            onExit={(exit:LinkExit) => console.log(exit.error)}
-                            
-                            iOSPresentationStyle={LinkIOSPresentationStyle.MODAL}
-                        >
-                            <Text style={styles.nextText}>Connect Account</Text>
-                        </CustomPlaidLink>
+                        const data = itemData[itemId]
 
-                    )}
+                        return (
+                            <CustomCard borderless key={itemId}>
+                                <View style={{ width: '100%', backgroundColor: '#F4F4F6', borderRadius: 10 }}>
+                                    <TouchableOpacity
+                                        style={{ justifyContent: 'flex-start', alignItems: 'center', padding: 15, width: '100%', borderRadius: 10, backgroundColor: 'white', flexDirection: 'row' }}
+                                        onPress={() => {
+                                            handlePress(itemId)
+                                        }}
+                                    >
+                                        <Feather name='briefcase' size={30} color={'black'} />
+                                        <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{data.institution.name}</Text>
+                                        <View style={{ flex: 1 }} />
+                                    </TouchableOpacity>
+                                </View>
+                            </CustomCard>
+                        )
+                    })}
 
+                    <CustomCard borderless>
+                        <View style={{ width: '100%', backgroundColor: '#F4F4F6', borderRadius: 10 }}>
+                            <TouchableOpacity
+                                style={{ justifyContent: 'flex-start', alignItems: 'center', padding: 15, width: '100%', borderRadius: 10, backgroundColor: 'white', flexDirection: 'row' }}
+                                onPress={() => {
+
+                                }}
+                            >
+                                <Feather name='plus' size={30} color={'black'} />
+                                <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>Other</Text>
+                                <View style={{ flex: 1 }} />
+                            </TouchableOpacity>
+                        </View>
+                    </CustomCard>
                 </View>
+
+
+            </ScrollView>
+            <View style={styles.footerContainer}>
             </View>
-        </KeyboardAvoidingView>
+            <LoadingModal loading={loading} />
+        </View>
     )
-
 }
 
 const styles = StyleSheet.create({
-    keyboardContainer: {
-        flex: 1, 
-        marginBottom: 25
-    },
     container: {
-        display: 'flex',
+        flex: 1,
         flexDirection: 'column',
+        backgroundColor: '#FFFFFF',
+        paddingBottom: 40
+    },
+    scrollContainer: {
+        flexDirection: 'column',
+        padding: 20,
         alignItems: 'center',
         flex: 1,
-        padding: 0
+        flexGrow: 1,
+        width: '100%',
+        backgroundColor: '#FFFFFF'
     },
-    contentContainer: {
-        display: 'flex',
+    footerContainer: {
         flexDirection: 'column',
+        padding: 20,
         alignItems: 'center',
-        justifyContent: 'center',
-        flex: 1
+        backgroundColor: '#FFFFFF'
     },
-    headerContainer: {
-        paddingTop: 10,
-        paddingBottom: 10,
-        textAlign: 'left',
-        width: '80%',
+    itemContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'flex-start',
+        paddingVertical: 10,
+        borderRadius: 10,
+        width: '100%'
     },
-    header: {
+    itemHeaderText: {
+        fontSize: 18,
         fontFamily: 'Montserrat_500Medium',
-        fontSize: 32,
         color: 'black'
     },
-    buttonContainer: {
-        paddingTop: 10,
-        paddingBottom: 10
+    separator: {
+        marginVertical: 2,
+        height: 1,
+        width: '100%',
+        backgroundColor: '#E3E3E3'
     },
-    nextButton: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 10,
-        backgroundColor: '#7045F8',
-        width: 300,
-        borderRadius: 10,
-        margin: 10
-    },
-    nextText: {
-        color: 'white',
-        fontFamily: 'Montserrat_500Medium',
-        fontSize: 18
-    },
-    backContainer: {
-        display: 'flex',
-        flexDirection: 'row',
-        width: '95%'
-    }
+
+
 })

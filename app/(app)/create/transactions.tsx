@@ -8,21 +8,26 @@ import ActionButton from '@/components/ActionButton'
 
 export default function TransactionsScreen() {
 
-
+    const [setTransactionId, setCardId] = useCreateStore((state: any) => [state.setTransactionId, state.setCardId])
     const transactionData = useDataStore((state: any) => state.transactionData)
-    const cardData = useDataStore((state: any) => state.cardData)
+    const itemData = useDataStore((state: any) => state.itemData)
     const [formattedTransactionData, setFormattedTransactionData] = React.useState<Array<Object>>([])
     const [refreshing, setRefreshing] = React.useState(false);
     const [userData, token] = useUserStore((state: any) => [state.userData, state.token])
-    const [selectedCard, setSelectedCard] = React.useState(userData.card[0] ? userData.card[0] : null)
-    const [setTransactionId, setCardId] = useCreateStore((state: any) => [state.setTransactionId, state.setCardId])
+    const [selectedAccount, setSelectedAccount] = React.useState<{ itemId: string, accountId: string } | null>(
+        userData.bank ? { itemId: userData.bank, accountId: itemData[userData.bank].accounts[0].account_id } : null
+    )
+    const { clear, setType } = useCreateStore((state: any) => state)
 
     async function onRefresh() {
-        setRefreshing(true)
-        await refreshCard(selectedCard, token)
-        setTimeout(function () {
-            setRefreshing(false)
-        }, 3000);
+        if (selectedAccount?.itemId) {
+            setRefreshing(true)
+            await refreshCard(selectedAccount.itemId, token)
+            setTimeout(function () {
+                setRefreshing(false)
+            }, 3000);
+        }
+
     }
 
     React.useEffect(() => {
@@ -36,10 +41,14 @@ export default function TransactionsScreen() {
                 else if (d1 < d2) return 1
                 else return 0
             })
-            setFormattedTransactionData(values.filter((transaction: any) => transaction.cardId == selectedCard))
+            setFormattedTransactionData(values.filter((transaction: any) => {
+                const itemCheck = transaction.itemId == selectedAccount?.itemId
+                const accountCheck = transaction.account_id == selectedAccount?.accountId
+                return itemCheck && accountCheck
+            }))
         }
 
-    }, [transactionData, selectedCard])
+    }, [transactionData, selectedAccount])
 
     return (
         <View style={styles.container}>
@@ -49,30 +58,40 @@ export default function TransactionsScreen() {
                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                 }
             >
-                {userData.card.length == 0 && (
-                    <Text style={{ fontFamily: 'Montserrat_400Regular', marginTop: 20 }}>Connect a Card to split card transactions</Text>
-                )}
+                {/* <ActionButton label="New Cash Transaction" onPress={() => {
+                    clear()
+                    setType('cash')
+                    router.navigate('/create/cash')
+
+                }} soft /> */}
                 <View style={{ width: '100%', backgroundColor: '#F4F4F6' }}>
                     <ScrollView horizontal contentContainerStyle={{ width: '100%', backgroundColor: '#F4F4F6', paddingHorizontal: 20, paddingVertical: 5 }}>
-                        {Object.keys(cardData).map((cardId) => {
+                        {Object.keys(itemData).map((itemId) => {
 
-                            const data = cardData[cardId]
+                            const data = itemData[itemId]
 
                             return (
-                                <TouchableOpacity
-                                    style={{
-                                        backgroundColor: selectedCard == cardId ? '#E0D7FD' : 'white',
-                                        borderRadius: 10,
-                                        padding: 10,
-                                        marginRight: 5,
-                                        justifyContent: 'center',
-                                        alignItems: 'center'
-                                    }}
-                                    onPress={() => setSelectedCard(cardId)}
-                                    key={cardId}
-                                >
-                                    <Text style={{ fontFamily: 'Montserrat_400Regular' }}>{`${data.name} \u2022\u2022${data.mask}`}</Text>
-                                </TouchableOpacity>
+                                <>
+                                    {Object.values(data.accounts).map((accountData: any) => (
+                                        <TouchableOpacity
+                                            style={{
+                                                backgroundColor: selectedAccount?.accountId == accountData.account_id && selectedAccount?.itemId == itemId ? '#E0D7FD' : 'white',
+                                                borderRadius: 10,
+                                                padding: 10,
+                                                marginRight: 5,
+                                                justifyContent: 'center',
+                                                alignItems: 'center'
+                                            }}
+                                            onPress={() => setSelectedAccount({
+                                                accountId: accountData.account_id, 
+                                                itemId: itemId
+                                            })}
+                                        >
+                                            <Text style={{ fontFamily: 'Montserrat_400Regular' }}>{`${accountData.name} \u2022\u2022${accountData.mask}`}</Text>
+                                        </TouchableOpacity>
+                                    ))}
+                                </>
+
                             )
                         })}
                     </ScrollView>
@@ -83,7 +102,7 @@ export default function TransactionsScreen() {
                             style={{ display: 'flex', height: 60, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden', marginVertical: 10, paddingHorizontal: 20 }}
                             onPress={() => {
                                 setTransactionId(item.transaction_id)
-                                setCardId(selectedCard)
+                                setCardId(selectedAccount?.itemId)
                                 router.navigate('/create/group')
                             }}
                             key={item.transaction_id}
