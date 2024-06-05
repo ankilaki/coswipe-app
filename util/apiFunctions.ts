@@ -88,8 +88,8 @@ export async function getLinkToken(token: string, type: linkTokenTypes, accessTo
                 Authorization: 'Bearer ' + token
             },
             params: {
-                type: type,
-                accessToken: accessToken
+                type,
+                accessToken
             }
         })
         return response.data

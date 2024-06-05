@@ -22,7 +22,6 @@
       },
       "bundleIdentifier": "com.expo.plaid",
       "config": {
-        "minimumTarget": "15.4"
       },
       "buildNumber": "7"
     },

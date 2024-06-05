@@ -38,7 +38,7 @@ export default function CardsScreen() {
                     await getItemData(card, token).then((data) => {
                         tempItemData[card] = { ...data, accountType: 'card' }
                     })
-                }         
+                }
             }
             if (userData.bank) {
                 await getItemData(userData.bank, token).then((data) => {
@@ -63,7 +63,7 @@ export default function CardsScreen() {
     return (
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
-                {userData.card.length == 0 && (
+                {userData.card.length == 0 && itemData[userData.bank].accounts.length < 2 && (
                     <View style={styles.sectionContainer}>
                         <Text style={styles.descriptionText}>Add a Card to Start Splitting Your Transactions</Text>
                         <TouchableOpacity onPress={() => router.navigate('/cards/addcardaccount')} style={styles.button}>
@@ -79,19 +79,24 @@ export default function CardsScreen() {
                     const data = itemData[itemId]
 
                     return (
-                        <CustomCard key={itemId}>
-                            <View style={{ width: '100%', flexDirection: 'row', alignItems: 'center' }}>
-                                <Feather name={data.accountType == 'bank' ? 'briefcase' : 'credit-card'} size={30} color='black' style={{ marginRight: 20 }} />
-                                <View>
-                                    <Text style={{ fontSize: 16, fontFamily: 'Montserrat_600SemiBold', marginBottom: 5 }}>
-                                        {data.name}
-                                    </Text>
-                                    <Text style={{ fontSize: 14, fontFamily: 'Montserrat_400Regular' }}>
-                                        {`\u2022\u2022 ${data.mask}   ${capitalizeFirstLetterOfEveryWord(data.subtype)}`}
-                                    </Text>
-                                </View>
-                            </View>
-                        </CustomCard>
+                        <>
+                            {data.accounts.map((account: any) => (
+                                <CustomCard key={account.account_id}>
+                                    <View style={{ width: '100%', flexDirection: 'row', alignItems: 'center' }}>
+                                        <Feather name={account.type == 'depository' ? 'briefcase' : 'credit-card'} size={30} color='black' style={{ marginRight: 20 }} />
+                                        <View>
+                                            <Text style={{ fontSize: 16, fontFamily: 'Montserrat_600SemiBold', marginBottom: 5 }}>
+                                                {`${account.name}`}
+                                            </Text>
+                                            <Text style={{ fontSize: 14, fontFamily: 'Montserrat_400Regular' }}>
+                                                {`${data.institution.name}  \u2022\u2022 ${account.mask}`}
+                                            </Text>
+                                        </View>
+                                    </View>
+                                </CustomCard>
+                            ))}
+                        </>
+
                     )
                 })}
             </ScrollView>
