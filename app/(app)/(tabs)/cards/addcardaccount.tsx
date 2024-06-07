@@ -32,7 +32,7 @@ export default function AddBankAccount() {
         }
 
         setLoading(false)
-        openLink({
+        await openLink({
             tokenConfig: {
                 token: linkToken,
                 noLoadingState: false,
