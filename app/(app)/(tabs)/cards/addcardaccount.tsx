@@ -40,7 +40,7 @@ export default function AddBankAccount() {
             },
             onSuccess: (success: LinkSuccess) => handleSuccess(success),
             onExit: (exit: LinkExit) => console.log(exit.error),
-            iOSPresentationStyle: LinkIOSPresentationStyle.FULL_SCREEN
+            iOSPresentationStyle: LinkIOSPresentationStyle.MODAL
         })
     }
 

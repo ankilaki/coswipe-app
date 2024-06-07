@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Platform } from 'react-native';
 import { Stack, router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 
@@ -26,10 +26,14 @@ export default function CardsLayout() {
                         <Feather name="x"size={20} color="black"></Feather>
                     </TouchableOpacity>
                 ), 
+                headerLeft: Platform.OS == 'ios'? () => (
+                    <TouchableOpacity onPress={() => router.back()}>
+                        <Feather name="chevron-left" size={24} color="black"></Feather>
+                    </TouchableOpacity>
+                ) : undefined,
                 headerTitleStyle: {
                     fontFamily: 'Montserrat_400Regular'
                 },
-                presentation: 'modal'
             }}/>
         </Stack>
     )
