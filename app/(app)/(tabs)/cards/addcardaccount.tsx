@@ -9,6 +9,14 @@ import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 import CustomCard from '@/components/CustomCard';
 import LoadingModal from '@/components/LoadingModal';
 
+const CustomPlaidLink = (props: any) => {
+    function onPress() {
+        var _a;
+        (_a = props.onPress) === null || _a === void 0 ? void 0 : _a.call(props);
+        openLink(props);
+    }
+    return <TouchableOpacity style={styles.itemButton} onPress={onPress}>{props.children}</TouchableOpacity>;
+};
 
 export default function AddBankAccount() {
 
@@ -17,6 +25,7 @@ export default function AddBankAccount() {
     const [openedItem, setOpenedItem] = React.useState<string | undefined>(undefined)
     const itemData = useDataStore((state: any) => state.itemData)
     const [userData, token] = useUserStore((state: any) => [state.userData, state.token])
+    const [linkToken, setLinkToken] = React.useState<any>({})
 
     async function handlePress(itemId?: string) {
         setLoading(true)
@@ -56,6 +65,19 @@ export default function AddBankAccount() {
     }
 
     React.useEffect(() => {
+        async function doEffect() { 
+            const temp: any = {}
+            for (const itemId of Object.keys(itemData)) {
+                const data = await getItemData(itemId, token)
+                const response = await getLinkToken(token, "card", data.accessToken);
+                temp[itemId] = response.link_token
+            }
+            setLinkToken(temp)
+            setLoading(false)
+        }
+        setLoading(true)
+        doEffect()
+        
     }, [])
 
     return (
@@ -72,7 +94,7 @@ export default function AddBankAccount() {
                         return (
                             <CustomCard borderless key={itemId}>
                                 <View style={{ width: '100%', backgroundColor: '#F4F4F6', borderRadius: 10 }}>
-                                    <TouchableOpacity
+                                    {/* <TouchableOpacity
                                         style={{ justifyContent: 'flex-start', alignItems: 'center', padding: 15, width: '100%', borderRadius: 10, backgroundColor: 'white', flexDirection: 'row' }}
                                         onPress={() => {
                                             handlePress(itemId)
@@ -81,7 +103,27 @@ export default function AddBankAccount() {
                                         <Feather name='briefcase' size={30} color={'black'} />
                                         <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{data.institution.name}</Text>
                                         <View style={{ flex: 1 }} />
-                                    </TouchableOpacity>
+                                    </TouchableOpacity> */}
+                                    <CustomPlaidLink
+                                        tokenConfig={{
+                                            token: linkToken[itemId],
+                                            noLoadingState: false,
+                                            logLevel: LinkLogLevel.ERROR
+                                        }}
+                                        onSuccess={(success: LinkSuccess) => handleSuccess(success)}
+
+                                        onExit={(exit: LinkExit) => console.log(exit.error)}
+
+                                        iOSPresentationStyle={LinkIOSPresentationStyle.MODAL}
+
+                                        onPress={() => {
+                                            setOpenedItem(itemId)
+                                        }}
+                                    >
+                                        <Feather name='briefcase' size={30} color={'black'} />
+                                        <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{data.institution.name}</Text>
+                                        <View style={{ flex: 1 }} />
+                                    </CustomPlaidLink>
                                 </View>
                             </CustomCard>
                         )
@@ -153,6 +195,15 @@ const styles = StyleSheet.create({
         width: '100%',
         backgroundColor: '#E3E3E3'
     },
+    itemButton: {
+        justifyContent: 'flex-start',
+        alignItems: 'center',
+        padding: 15,
+        width: '100%',
+        borderRadius: 10,
+        backgroundColor: 'white',
+        flexDirection: 'row'
+    }
 
 
 })
