@@ -55,7 +55,7 @@ export default function AddBankAccount() {
 
     async function handleSuccess(success: LinkSuccess) {
         setLoading(true)
-        if (openedItem) {
+        if (openedItem !== undefined) {
             await initializeCard(openedItem, token)
         } else {
             await exchangeToken(success.publicToken, "card", token, success.metadata)
