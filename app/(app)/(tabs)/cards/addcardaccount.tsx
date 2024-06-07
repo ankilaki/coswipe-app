@@ -65,19 +65,21 @@ export default function AddBankAccount() {
     }
 
     React.useEffect(() => {
-        async function doEffect() { 
+        async function doEffect() {
             const temp: any = {}
             for (const itemId of Object.keys(itemData)) {
                 const data = await getItemData(itemId, token)
                 const response = await getLinkToken(token, "card", data.accessToken);
                 temp[itemId] = response.link_token
             }
+            const response = await getLinkToken(token, "card")
+            temp['new_card'] = response.link_token
             setLinkToken(temp)
             setLoading(false)
         }
         setLoading(true)
         doEffect()
-        
+
     }, [])
 
     return (
@@ -131,16 +133,22 @@ export default function AddBankAccount() {
 
                     <CustomCard borderless>
                         <View style={{ width: '100%', backgroundColor: '#F4F4F6', borderRadius: 10 }}>
-                            <TouchableOpacity
-                                style={{ justifyContent: 'flex-start', alignItems: 'center', padding: 15, width: '100%', borderRadius: 10, backgroundColor: 'white', flexDirection: 'row' }}
-                                onPress={() => {
-
+                            <CustomPlaidLink
+                                tokenConfig={{
+                                    token: linkToken['new-card'],
+                                    noLoadingState: false,
+                                    logLevel: LinkLogLevel.ERROR
                                 }}
+                                onSuccess={(success: LinkSuccess) => handleSuccess(success)}
+
+                                onExit={(exit: LinkExit) => console.log(exit.error)}
+
+                                iOSPresentationStyle={LinkIOSPresentationStyle.MODAL}
                             >
                                 <Feather name='plus' size={30} color={'black'} />
-                                <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>Other</Text>
+                                <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{"Other"}</Text>
                                 <View style={{ flex: 1 }} />
-                            </TouchableOpacity>
+                            </CustomPlaidLink>
                         </View>
                     </CustomCard>
                 </View>
