@@ -73,7 +73,7 @@ export default function AddBankAccount() {
                 temp[itemId] = response.link_token
             }
             const response = await getLinkToken(token, "card")
-            temp['new_card'] = response.link_token
+            temp['new-card'] = response.link_token
             setLinkToken(temp)
             setLoading(false)
         }

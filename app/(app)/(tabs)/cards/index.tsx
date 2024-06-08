@@ -1,5 +1,5 @@
 import CustomCard from '@/components/CustomCard';
-import { useUserStore } from '@/store/store';
+import { useDataStore, useUserStore } from '@/store/store';
 import { getItemData } from '@/util/apiFunctions';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -27,6 +27,7 @@ export default function CardsScreen() {
     const token = useUserStore((state: any) => state.token);
     const [itemData, setItemData] = React.useState<any>({});
     const [loading, setLoading] = React.useState(true);
+    const itemDataStore = useDataStore((state: any) => state.itemData)
 
     React.useEffect(() => {
 
@@ -50,7 +51,7 @@ export default function CardsScreen() {
         }
 
         doEffect()
-    }, [])
+    }, [itemDataStore])
 
     if (loading) {
         return (
