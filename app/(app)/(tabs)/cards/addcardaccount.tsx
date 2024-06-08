@@ -20,7 +20,7 @@ const CustomPlaidLink = (props: any) => {
 
 export default function AddBankAccount() {
 
-    const [loading, setLoading] = React.useState(false)
+    const [loading, setLoading] = React.useState(true)
 
     const [openedItem, setOpenedItem] = React.useState<string | undefined>(undefined)
     const itemData = useDataStore((state: any) => state.itemData)
