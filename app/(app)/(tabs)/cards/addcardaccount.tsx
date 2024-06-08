@@ -53,10 +53,10 @@ export default function AddBankAccount() {
         })
     }
 
-    async function handleSuccess(success: LinkSuccess) {
+    async function handleSuccess(success: LinkSuccess, itemId?: string) {
         setLoading(true)
-        if (openedItem !== undefined) {
-            await initializeCard(openedItem, token)
+        if (itemId) {
+            await initializeCard(itemId, token)
         } else {
             await exchangeToken(success.publicToken, "card", token, success.metadata)
         }
@@ -112,7 +112,7 @@ export default function AddBankAccount() {
                                             noLoadingState: false,
                                             logLevel: LinkLogLevel.ERROR
                                         }}
-                                        onSuccess={(success: LinkSuccess) => handleSuccess(success)}
+                                        onSuccess={(success: LinkSuccess) => handleSuccess(success, itemId)}
 
                                         onExit={(exit: LinkExit) => console.log(exit.error)}
 
