@@ -90,7 +90,7 @@ export default function transactionsId() {
                     clear()
                     setType('card')
                     setTransactionId(id)
-                    setCardId(data.cardId)
+                    setCardId(data.itemId)
                     router.navigate('/create/group')
                 }}/>
             </View>

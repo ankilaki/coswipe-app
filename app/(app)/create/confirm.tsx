@@ -15,11 +15,9 @@ import { ScrollView, TouchableOpacity, View, StyleSheet, Text, TextInput, Image,
 
 export default function ConfirmScreen() {
     const [createState] = useCreateStore((state: any) => [state])
-    console.log(createState)
     const transactionData = useDataStore((state: any) => {
         return state.transactionData[createState.transactionId]
     })
-    console.log(transactionData)
     const [amount, setAmount] = React.useState(() => {
         const splitTotal = createState.type == 'card' ? transactionData.amount : createState.amount
         return ((splitTotal / (createState.config.length + 1)) * createState.config.length).toFixed(2)
@@ -43,7 +41,10 @@ export default function ConfirmScreen() {
                 createState.config,
                 token
             ).then(() => setSuccess(true))
-            .catch((error) => alert(error.response.data))
+            .catch((error) => {
+                alert(error.response.data)
+                console.error(error)
+            })
         } else {
             await createCashSplit(
                 createState.groupId, 
@@ -83,7 +84,7 @@ export default function ConfirmScreen() {
 
         }
         doEffect()
-
+        console.log(createState)
     }, [])
 
     if (loading) {
