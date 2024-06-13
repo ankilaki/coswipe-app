@@ -2,12 +2,11 @@ import { useSession } from '@/components/providers/authcontext'
 import { useAppUtilStore, useDataStore, useUserStore } from '@/store/store'
 import { getItemData } from '@/util/apiFunctions'
 import { Redirect, Slot, SplashScreen, Stack } from 'expo-router'
-import { getAuth } from 'firebase/auth'
-import { QuerySnapshot, and, collection, doc, getFirestore, onSnapshot, or, query, where } from 'firebase/firestore'
+import auth from '@react-native-firebase/auth'
+import firestore from '@react-native-firebase/firestore'
 import React from 'react'
 import { View, Image, AppState } from 'react-native'
 
-const db = getFirestore()
 export default function AuthenticatedAppLayout() {
     const userData = useUserStore((state: any) => state.userData)
     const [token, setToken] = useUserStore((state: any) => [state.token, state.setToken])
@@ -47,7 +46,7 @@ export default function AuthenticatedAppLayout() {
         if (userId) {
             const unsubAppState = AppState.addEventListener('change', nextAppState => {
                 if (nextAppState == 'active') {
-                    const currentUser = getAuth().currentUser
+                    const currentUser = auth().currentUser
                     if (currentUser) {
                         currentUser.getIdToken(true).then((newToken) => {
                             setToken(newToken)
@@ -77,8 +76,7 @@ export default function AuthenticatedAppLayout() {
         if (!renewConnections) {
             return
         }
-        const itemQuery = query(collection(db, "Items"), where('userId', '==', userId))
-        const unsubCard = onSnapshot(itemQuery, (snap: QuerySnapshot) => {
+        const unsubCard = firestore().collection("Items").where('userId', '==', userId).onSnapshot(snap => {
             let transactions: any = {}
             let items: any = {}
             snap.forEach((doc) => {
@@ -103,8 +101,7 @@ export default function AuthenticatedAppLayout() {
 
 
         // Subscribe to Group Data
-        const groupQuery = query(collection(db, "Groups"), where('members', 'array-contains', userId))
-        const unsubGroups = onSnapshot(groupQuery, (snap: QuerySnapshot) => {
+        const unsubGroups = firestore().collection("Groups").where('members', 'array-contains', userId).onSnapshot((snap) => {
             let groups: any = {}
             snap.forEach((doc) => {
                 groups[doc.id] = doc.data()
@@ -113,8 +110,7 @@ export default function AuthenticatedAppLayout() {
         })
 
         // Subscribe to Split data
-        const splitQuery = query(collection(db, 'Splits'), or(where("chargees", 'array-contains', userId), where("charger", "==", userId)))
-        const unsubSplits = onSnapshot(splitQuery, (snap: QuerySnapshot) => {
+        const unsubSplits = firestore().collection('Splits').where(firestore.Filter.or(firestore.Filter("chargees", 'array-contains', userId), firestore.Filter("charger", "==", userId))).onSnapshot((snap) => {
             let splits: any = {}
             snap.forEach((doc) => {
                 splits[doc.id] = doc.data()

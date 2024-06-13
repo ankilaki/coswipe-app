@@ -11,6 +11,7 @@ import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
 import { ScrollView, TouchableOpacity, View, StyleSheet, Text, TextInput, Image, Animated, Easing } from 'react-native';
+import analytics from '@react-native-firebase/analytics'
 
 
 export default function ConfirmScreen() {
@@ -40,7 +41,7 @@ export default function ConfirmScreen() {
                 createState.cardId, 
                 createState.config,
                 token
-            ).then(() => setSuccess(true))
+            ).then(async () => setSuccess(true))
             .catch((error) => {
                 alert(error.response.data)
                 console.error(error)
@@ -55,6 +56,12 @@ export default function ConfirmScreen() {
             ).then(() => setSuccess(true))
             .catch((error) => alert(error.response.data))
         }
+        await analytics().logEvent('create-split', {
+            amount: amount,
+            users: subAmount,
+            type: createState.type, 
+
+        })
         setSuccess(true)
         setLoading(false)
         

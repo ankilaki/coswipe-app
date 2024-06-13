@@ -3,11 +3,10 @@ import CustomTextInput from '@/components/CustomTextInput';
 import LoadingModal from '@/components/LoadingModal';
 import { useUserStore } from '@/store/store';
 import { isStrongPassword } from '@/util';
-import { EmailAuthProvider, getAuth, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
+import auth from '@react-native-firebase/auth';
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import {router} from 'expo-router';
-const { auth } = require('@/firebaseConfig.native');
 
 export default function ChangePasswordScreen() {
 
@@ -25,8 +24,7 @@ export default function ChangePasswordScreen() {
     async function handlePress() {
         setLoading(true)
         try {
-            const auth = getAuth();
-            const user = auth.currentUser;
+            const user = auth().currentUser;
 
             if (newPassword != newPassword2) {
                 throw new Error("Passwords do not match")
@@ -35,17 +33,18 @@ export default function ChangePasswordScreen() {
             isStrongPassword(newPassword)
 
             if (user && user.email) {
-                const credential = EmailAuthProvider.credential(
+                const credential = auth.EmailAuthProvider.credential(
                     user.email,
                     password
                 )
-                await reauthenticateWithCredential(user, credential).catch(() => {
-                    throw new Error("Password did not match existing password")
-                })
+                
+                // await auth.reauthenticateWithCredential(user, credential).catch(() => {
+                //     throw new Error("Password did not match existing password")
+                // })
 
-                await updatePassword(user, newPassword).catch(() => {
-                    throw new Error("Failed to update password")
-                })
+                // await updatePassword(user, newPassword).catch(() => {
+                //     throw new Error("Failed to update password")
+                // })
 
             }
 

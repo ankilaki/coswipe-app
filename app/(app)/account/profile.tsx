@@ -3,7 +3,6 @@ import { useUserStore } from '@/store/store';
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
-import { getStorage, ref, uploadBytes } from 'firebase/storage';
 import { uploadImageAsync } from '@/util';
 
 export default function ProfileScreen() {

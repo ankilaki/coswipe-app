@@ -1,4 +1,4 @@
-import { signOut } from 'firebase/auth';
+import auth  from '@react-native-firebase/auth';
 import React from 'react';
 import {View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
@@ -6,7 +6,6 @@ import { Montserrat_400Regular } from '@expo-google-fonts/montserrat';
 import { Feather } from '@expo/vector-icons';
 import { usePersistStore, useUserStore } from '@/store/store';
 import UserIcon from '@/components/UserIcon';
-const { auth } = require('@/firebaseConfig.native');
 
 
 export default function AccountsScreen() {
@@ -16,7 +15,7 @@ export default function AccountsScreen() {
     const setOnboarded = usePersistStore((state: any) => state.setOnboarded)
 
     function handlePress() {
-        signOut(auth).catch((error) => {
+        auth().signOut().catch((error) => {
             console.error(error)
         })
 
@@ -34,12 +33,12 @@ export default function AccountsScreen() {
                         <Feather name='chevron-right' size={20} color={'black'} />
                     </View>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.itemContainer} onPress={() => router.navigate('/account/changepassword')}>
+                {/* <TouchableOpacity style={styles.itemContainer} onPress={() => router.navigate('/account/changepassword')}>
                     <Text style={styles.itemText}>Change Password</Text>
                     <View style={styles.itemIconContainer}>
                         <Feather name='chevron-right' size={20} color={'black'} />
                     </View>
-                </TouchableOpacity>
+                </TouchableOpacity> */}
                 <TouchableOpacity style={styles.itemContainer} onPress={() => {
                     setOnboarded(false)
                     router.navigate("/")

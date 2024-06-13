@@ -1,15 +1,10 @@
 import React from 'react';
 import { KeyboardAvoidingView, View, Text, StyleSheet, Platform, TouchableOpacity, ActivityIndicator, AppState } from 'react-native';
-import { PlaidLink, LinkLogLevel, LinkSuccess, LinkIOSPresentationStyle, openLink, LinkExit } from 'react-native-plaid-link-sdk';
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { exchangeToken, getLinkToken } from '@/util/apiFunctions';
 import { useUserStore } from '@/store/store';
 import ActionButton from '@/components/ActionButton';
-import { applyActionCode, getAuth, sendEmailVerification } from 'firebase/auth';
-import CustomTextInput from '@/components/CustomTextInput';
+import auth  from '@react-native-firebase/auth';
 import CustomSafeAreaView from '@/components/CustomSafeAreaView';
-import LoadingModal from '@/components/LoadingModal';
 
 
 export default function EmailVerification() {
@@ -20,10 +15,10 @@ export default function EmailVerification() {
     const setEmailVerified = useUserStore((state: any) => state.setEmailVerified)
 
     async function sendEmail() {
-        const user = getAuth().currentUser
+        const user = auth().currentUser
         if (user) {
             setLoading(true)
-            await sendEmailVerification(user)
+            await user.sendEmailVerification()
             setSent(true)
             setLoading(false)
         }
@@ -31,10 +26,8 @@ export default function EmailVerification() {
     }
 
     async function checkVerification() {
-        setLoading(true)
-        const auth = getAuth()
-        await auth.currentUser?.reload()
-        setEmailVerified(auth.currentUser?.emailVerified)
+        await auth().currentUser?.reload()
+        setEmailVerified(auth().currentUser?.emailVerified)
         setLoading(false)
         router.navigate("/")
     }

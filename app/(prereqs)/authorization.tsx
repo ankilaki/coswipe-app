@@ -5,18 +5,22 @@ import { acceptAuthorization, acceptTerms, getItemData } from '@/util/apiFunctio
 import { useUserStore } from '@/store/store';
 import ActionButton from '@/components/ActionButton';
 import CustomSafeAreaView from '@/components/CustomSafeAreaView';
+import analytics from '@react-native-firebase/analytics'
 
 
 export default function Authorization() {
 
     const [loading, setLoading] = React.useState(false)
     const [bankData, setBankData] = React.useState<any | null>(null)
-    const token = useUserStore((state: any) => state.token)
+    const [userId, token] = useUserStore((state: any) => [state.userId, state.token])
     const bank = useUserStore((state: any) => state.userData.bank)
 
     async function handlePress() {
         setLoading(true)
         await acceptAuthorization(token)
+        await analytics().logEvent("accept-authorization-agreement", {
+            userId: userId
+        })
         const data = await getItemData(bank, token)
         setBankData(data)
         setLoading(false)

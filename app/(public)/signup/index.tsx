@@ -47,7 +47,7 @@ export default function Signup() {
     }
 
     return (
-        <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}>
             <CustomSafeAreaView style={styles.container}>
                 <Feather name='chevron-left' size={24} onPress={() => router.navigate("/")} />
             </CustomSafeAreaView>

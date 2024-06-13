@@ -1,9 +1,9 @@
 import React from 'react';
-import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
+import auth from '@react-native-firebase/auth'
 import {router} from 'expo-router';
 
 export async function signInUser(email:string, password:string) {
-    await signInWithEmailAndPassword(getAuth(), email, password)
+    await auth().signInWithEmailAndPassword(email, password)
         .then(user => {
             if (user) {
                 console.log(user)

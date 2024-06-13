@@ -1,12 +1,9 @@
 import { useDataStore, useUserStore } from '@/store/store';
 import { getUserData } from '@/util/apiFunctions';
-import { User, createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
-import { doc, onSnapshot } from 'firebase/firestore';
+import auth  from '@react-native-firebase/auth';
+import firestore from '@react-native-firebase/firestore';
 import React from 'react';
 import {router} from 'expo-router'
-
-
-const { auth, db } = require('@/firebaseConfig.native')
 
 export const AuthContext = React.createContext<{
     userId?: string | null;
@@ -31,7 +28,7 @@ export const SessionProvider = ({ children }: any) => {
     const [unsubUserDoc, setUnsubUserDoc] = React.useState<Function>(() => () => console.log("Ran Unsub"))
 
     React.useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, async (user: User | null) => {
+        const unsubscribe = auth().onAuthStateChanged(async (user: any | null) => {
             console.log("Auth State Changed")
             try {
 
@@ -44,7 +41,7 @@ export const SessionProvider = ({ children }: any) => {
                     setUserStore(uid, token, data)
                     setUser(uid)
                     console.log("Set initial User Data")
-                    const unsub = onSnapshot(doc(db, "Users", uid), (doc) => {
+                    const unsub = firestore().collection("Users").doc(uid).onSnapshot((doc) => {
                         console.log("received snapshot")
                         setUserStore(uid, token, doc.data())
                     }, (error) => {

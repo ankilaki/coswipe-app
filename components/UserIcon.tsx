@@ -1,7 +1,7 @@
 import React from 'react'
 import { View, Text, Image } from 'react-native'
 import { useUserStore } from '@/store/store'
-import { getDownloadURL, getStorage, ref } from 'firebase/storage'
+import storage from '@react-native-firebase/storage'
 
 type UserIcon = {
     size: number
@@ -16,9 +16,8 @@ export default function UserIcon({ size, firstName, lastName, userId }: UserIcon
     React.useEffect(() => {
         async function doEffect() {
             try {
-                const storage = getStorage()
-                const fileRef = ref(getStorage(), `profile_pics/${userId}`)
-                const imageUri = await getDownloadURL(fileRef)
+                const fileRef = storage().ref(`profile_pics/${userId}`)
+                const imageUri = await fileRef.getDownloadURL()
                 setUri(imageUri)
             } catch (error) {
                 console.log(error)

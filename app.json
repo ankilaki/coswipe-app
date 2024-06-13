@@ -18,6 +18,7 @@
       "infoPlist": {
         "UIUserInterfaceStyle": "Light"
       },
+      "googleServicesFile": "./GoogleService-Info.plist",
       "bundleIdentifier": "net.coswipe.app",
       "config": {},
       "buildNumber": "1"
@@ -27,6 +28,7 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
+      "googleServicesFile": "./google-services.json",
       "package": "net.coswipe.app",
       "permissions": ["android.permission.RECORD_AUDIO"]
     },
@@ -36,6 +38,8 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      "@react-native-firebase/app",
+      "@react-native-firebase/auth",
       "expo-router",
       "expo-font",
       [
@@ -49,12 +53,13 @@
         "expo-build-properties",
         {
           "android": {
-            "compileSdkVersion": 31,
-            "targetSdkVersion": 31,
+            "compileSdkVersion": 34,
+            "targetSdkVersion": 34,
             "buildToolsVersion": "31.0.0"
           },
           "ios": {
-            "deploymentTarget": "15.4"
+            "deploymentTarget": "15.4", 
+            "useFrameworks": "static"
           }
         }
       ]

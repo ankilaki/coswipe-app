@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform } from 'react-native'
 import CustomTextInput from '@/components/CustomTextInput';
-import { signInWithEmailAndPassword, getAuth } from 'firebase/auth';
+import auth  from '@react-native-firebase/auth';
 import { router } from 'expo-router'
 import LoadingModal from '@/components/LoadingModal';
 import CustomSafeAreaView from '@/components/CustomSafeAreaView';
@@ -14,7 +14,7 @@ export default function SignIn() {
 
     async function handleLogin() {
         setLoading(true)
-        await signInWithEmailAndPassword(getAuth(), email, password)
+        await auth().signInWithEmailAndPassword(email, password)
             .catch(error => {
                 alert(error.message)
             })

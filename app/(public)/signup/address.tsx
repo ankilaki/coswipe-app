@@ -46,7 +46,7 @@ export default function Address() {
 
         setError({
             ...error,
-            state: !states.includes(address.state) ? "Must be a valid state" : null,
+            state: !states.includes(address.state) ? "Must be a valid state. Ex: Texas" : null,
         });
     }, [address.state]);
     React.useEffect(() => {
@@ -70,7 +70,7 @@ export default function Address() {
     }
 
     return (
-        <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}>
             <CustomSafeAreaView style={styles.container}>
                 <Feather name='chevron-left' size={24} onPress={() => router.navigate({
                     pathname: '/signup/phone'

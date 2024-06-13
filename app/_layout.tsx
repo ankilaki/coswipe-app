@@ -21,7 +21,7 @@ export {
 } from 'expo-router';
 
 
-const { auth, db } = require('@/firebaseConfig.native')
+//const { auth, db } = require('@/firebaseConfig.native')
 
 SplashScreen.preventAutoHideAsync();
 

@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "327203327076",
+    "project_id": "coswipe-af54f",
+    "storage_bucket": "coswipe-af54f.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:327203327076:android:0aaf2b51f36dc3ac496371",
+        "android_client_info": {
+          "package_name": "net.coswipe.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "327203327076-47rlb0dvn4o9t0a30mh3mhdlualrflb9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCn2FEcoFJnktgrV0ypybYVKj3cv_8rEpo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "327203327076-47rlb0dvn4o9t0a30mh3mhdlualrflb9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "327203327076-4mf7f6iusfkes4gbhlu6h1kf65qi0s10.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "net.coswipe.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -8,6 +8,7 @@ import { Circles } from 'react-loader-spinner';
 import axios from 'axios'
 import { signInUser } from '@/util/authFunctions';
 import CustomSafeAreaView from '@/components/CustomSafeAreaView';
+import analytics, { logEvent } from '@react-native-firebase/analytics'
 
 export default function Phone() {
 
@@ -34,6 +35,9 @@ export default function Phone() {
             }
         }).then(async (response: any) => {
             if (response.data.userId) {
+                await analytics().logSignUp({
+                    method: 'app'
+                })
                 await signInUser(email, password)
             }
             else {
@@ -46,7 +50,7 @@ export default function Phone() {
     }, [])
 
     return (
-        <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}>
             <CustomSafeAreaView style={styles.container} />
             {/* <View style={styles.backContainer}>
                     <Ionicons name='chevron-back' size={32} onPress={() => router.navigate({

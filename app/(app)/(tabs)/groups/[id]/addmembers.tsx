@@ -1,7 +1,6 @@
 import React from 'react';
 import { Text, View, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform, TextInput, ScrollView, Modal, ActivityIndicator } from 'react-native'
 import CustomTextInput from '@/components/CustomTextInput';
-import { signInWithEmailAndPassword, getAuth } from 'firebase/auth';
 import { router, useLocalSearchParams } from 'expo-router'
 import { searchUser, sendInvite } from '@/util/apiFunctions';
 import { useDataStore, useUserStore } from '@/store/store';

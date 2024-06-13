@@ -1,4 +1,4 @@
-import { getDownloadURL, getStorage, ref, uploadBytes } from "firebase/storage";
+import storage from "@react-native-firebase/storage";
 
 export function isStrongPassword(password: string) {
     // Check if password length is at least 8 characters
@@ -33,22 +33,22 @@ export function isStrongPassword(password: string) {
 export async function uploadImageAsync(uri: string, fileName: string) {
     // Why are we using XMLHttpRequest? See:
     // https://github.com/expo/expo/issues/2402#issuecomment-443726662
-    const blobv: Blob = await new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest();
-      xhr.onload = function () {
-        resolve(xhr.response);
-      };
-      xhr.onerror = function (e) {
-        console.log(e);
-        reject(new TypeError("Network request failed"));
-      };
-      xhr.responseType = "blob";
-      xhr.open("GET", uri, true);
-      xhr.send(null);
-    });
+    // const blobv: Blob = await new Promise((resolve, reject) => {
+    //   const xhr = new XMLHttpRequest();
+    //   xhr.onload = function () {
+    //     resolve(xhr.response);
+    //   };
+    //   xhr.onerror = function (e) {
+    //     console.log(e);
+    //     reject(new TypeError("Network request failed"));
+    //   };
+    //   xhr.responseType = "blob";
+    //   xhr.open("GET", uri, true);
+    //   xhr.send(null);
+    // });
   
-    const fileRef = ref(getStorage(), fileName);
-    const result = await uploadBytes(fileRef, blobv);
+    const fileRef = storage().ref(fileName);
+    const result = await fileRef.putFile(uri);
   
-    return await getDownloadURL(fileRef);
+    return await fileRef.getDownloadURL();
   }

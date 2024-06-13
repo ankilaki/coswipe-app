@@ -1,7 +1,5 @@
 import React, { Dispatch, SetStateAction } from 'react'
 import { FlatList, SectionList, SectionListData, StyleSheet, Touchable, TouchableHighlight, TouchableOpacity, Image, ScrollView, Text, View, Modal, ActivityIndicator } from 'react-native';
-import { signOut } from 'firebase/auth';
-import EditScreenInfo from '@/components/EditScreenInfo';
 import { Redirect, router } from 'expo-router';
 import { useDataStore, usePersistStore, useUserStore } from '@/store/store';
 import { AntDesign, Feather } from '@expo/vector-icons';
