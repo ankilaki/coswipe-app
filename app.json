@@ -21,7 +21,7 @@
       "googleServicesFile": "./GoogleService-Info.plist",
       "bundleIdentifier": "net.coswipe.app",
       "config": {},
-      "buildNumber": "3"
+      "buildNumber": "1"
     },
     "android": {
       "adaptiveIcon": {
