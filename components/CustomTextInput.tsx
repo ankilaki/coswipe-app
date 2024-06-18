@@ -10,6 +10,7 @@ type customProps = {
     onEndEditing?: any
     value?: string | undefined
     autoCapitalize?:  "none" | "sentences" | "words" | "characters" | undefined
+    maxLength?: number
 }
 
 export default function CustomTextInput(props: customProps) {
@@ -29,6 +30,7 @@ export default function CustomTextInput(props: customProps) {
                 onEndEditing={props.onEndEditing}
                 value={props.value}
                 autoCapitalize={props.autoCapitalize}
+                maxLength={props.maxLength ?? undefined}
             />
         </View>
             

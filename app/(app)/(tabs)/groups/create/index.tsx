@@ -31,6 +31,7 @@ export default function CreateGroupChooseName() {
                 onChangeText={(s: string) => setName(s)}
                 placeholder="Name"
                 textContentType="none"
+                maxLength={25}
             />
             <Text style={styles.errorText}>{error}</Text>
             <View style={styles.buttonContainer}>

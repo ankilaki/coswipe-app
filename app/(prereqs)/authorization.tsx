@@ -13,10 +13,12 @@ export default function Authorization() {
     const [loading, setLoading] = React.useState(false)
     const [bankData, setBankData] = React.useState<any | null>(null)
     const [userId, token] = useUserStore((state: any) => [state.userId, state.token])
+    const [buttonDisabled, setButtonDisabled] = React.useState(false)
     const bank = useUserStore((state: any) => state.userData.bank)
 
     async function handlePress() {
         setLoading(true)
+        setButtonDisabled(true)
         await acceptAuthorization(token)
         await analytics().logEvent("accept-authorization-agreement", {
             userId: userId
@@ -60,7 +62,7 @@ export default function Authorization() {
                     )}
                 </View>
                 <View style={styles.buttonContainer}>
-                    <ActionButton label='Accept' onPress={() => handlePress()} />
+                    <ActionButton label='Accept' onPress={() => handlePress()} disabled={buttonDisabled}/>
                 </View>
             </View>
         </View>
