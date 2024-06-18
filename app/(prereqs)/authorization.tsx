@@ -20,7 +20,7 @@ export default function Authorization() {
         setLoading(true)
         setButtonDisabled(true)
         await acceptAuthorization(token)
-        await analytics().logEvent("accept-authorization-agreement", {
+        await analytics().logEvent("accept_authorization_agreement", {
             userId: userId
         })
         const data = await getItemData(bank, token)

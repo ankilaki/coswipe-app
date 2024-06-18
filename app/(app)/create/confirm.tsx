@@ -56,7 +56,7 @@ export default function ConfirmScreen() {
             ).then(() => setSuccess(true))
             .catch((error) => alert(error.response.data))
         }
-        await analytics().logEvent('create-split', {
+        await analytics().logEvent('create_split', {
             amount: amount,
             users: subAmount,
             type: createState.type, 

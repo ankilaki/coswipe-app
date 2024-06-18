@@ -8,7 +8,7 @@ import { Circles } from 'react-loader-spinner';
 import axios from 'axios'
 import { signInUser } from '@/util/authFunctions';
 import CustomSafeAreaView from '@/components/CustomSafeAreaView';
-import analytics, { logEvent } from '@react-native-firebase/analytics'
+import analytics from '@react-native-firebase/analytics'
 
 export default function Phone() {
 
