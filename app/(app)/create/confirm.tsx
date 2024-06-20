@@ -58,6 +58,7 @@ export default function ConfirmScreen() {
         }
         await analytics().logEvent('create_split', {
             amount: amount,
+            value: amount,
             users: subAmount,
             type: createState.type, 
 
