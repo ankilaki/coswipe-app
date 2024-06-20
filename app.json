@@ -21,7 +21,7 @@
       "googleServicesFile": "./GoogleService-Info.plist",
       "bundleIdentifier": "net.coswipe.app",
       "config": {},
-      "buildNumber": "1"
+      "associatedDomains": ["applinks:coswipe.net"]
     },
     "android": {
       "adaptiveIcon": {
@@ -58,7 +58,7 @@
             "buildToolsVersion": "31.0.0"
           },
           "ios": {
-            "deploymentTarget": "15.4", 
+            "deploymentTarget": "15.2", 
             "useFrameworks": "static"
           }
         }
