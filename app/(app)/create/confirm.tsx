@@ -57,11 +57,10 @@ export default function ConfirmScreen() {
             .catch((error) => alert(error.response.data))
         }
         await analytics().logEvent('create_split', {
-            amount: amount,
-            value: amount,
+            amount: parseFloat(createState.type == 'card' ? transactionData.amount : createState.amount),
+            VALUE: parseFloat(createState.type == 'card' ? transactionData.amount : createState.amount),
             users: subAmount,
             type: createState.type, 
-
         })
         setSuccess(true)
         setLoading(false)
