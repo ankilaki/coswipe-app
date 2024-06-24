@@ -65,7 +65,7 @@ export default function TransactionsScreen() {
 
                 }} soft /> */}
                 <View style={{ width: '100%', backgroundColor: '#F4F4F6' }}>
-                    <ScrollView horizontal contentContainerStyle={{ backgroundColor: '#F4F4F6', paddingHorizontal: 20, paddingVertical: 5 }}>
+                    <ScrollView horizontal contentContainerStyle={{ backgroundColor: '#F4F4F6', paddingHorizontal: 20, paddingVertical: 5 }} showsHorizontalScrollIndicator={false}>
                         {Object.keys(itemData).map((itemId) => {
 
                             const data = itemData[itemId]
