@@ -14,7 +14,8 @@ export default function GroupsLayout() {
                 headerShown: true,
                 headerTitle: () => (<Text style={{ fontSize: 20, fontFamily: "Montserrat_600SemiBold" }}>{groupData.name}</Text>),
                 headerRight: () => (
-                    <TouchableOpacity onPress={() => router.navigate('/')}>
+                    <TouchableOpacity onPress={() => router.navigate(`/groups/${id}/members`)}>
+                        <Feather name='users' size={20} color='black'/>
                     </TouchableOpacity>
                 ), 
                 headerLeft: Platform.OS == 'ios'? () => (

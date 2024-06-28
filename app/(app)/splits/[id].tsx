@@ -10,6 +10,7 @@ import CustomCard from '@/components/CustomCard';
 import UserIcon from '@/components/UserIcon';
 import { Feather } from '@expo/vector-icons';
 import CustomSafeAreaView from '@/components/CustomSafeAreaView';
+import { getUser } from '@/store/cache';
 
 
 export default function SplitIdScreen() {
@@ -23,28 +24,29 @@ export default function SplitIdScreen() {
     const userData = useUserStore((state: any) => state.userData)
     const [chargerData, setChargerData] = React.useState<any>({})
     const [chargeesData, setChargeesData] = React.useState<Array<Object>>([])
-    const [loading, setLoading] = React.useState(true)
+    const [loading, setLoading] = React.useState(false)
     const [groupData, setGroupData] = React.useState(cacheGroupData)
 
     React.useEffect(() => {
         async function doEffect() {
-            setLoading(true)
+            const onLoading = () => setLoading(true)
             if (data.charger == userId) {
                 setChargerData(userData)
             } else {
-                setChargerData(await getUserData(data.charger, token))
+                setChargerData(await getUser(data.charger, token, onLoading ))
             }
 
             if (data.chargees.length > 0) {
                 setChargeesData(await Promise.all(data.charges.map(async (charge: any) => {
                     return {
                         ...charge,
-                        userData: await getUserData(charge.debitUserId, token)
+                        userData: await getUser(charge.debitUserId, token, onLoading)
                     }
                 })))
             }
 
             if (!(data.groupId in allGroupData)) {
+                setLoading(true)
                 setGroupData(await getGroupData(data.groupId, token))
             }
             setLoading(false)
@@ -84,7 +86,7 @@ export default function SplitIdScreen() {
                 <ScrollView contentContainerStyle={styles.infoContainer}>
                     <CustomCard borderless>
                         <View style={styles.detailsHeaderContainer}>
-                            <UserIcon size={40} firstName={chargerData.firstName} lastName={chargerData.lastName} userId={data.charger} />
+                            <UserIcon size={40} userId={data.charger} />
                             <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'flex-start', flex: 1, paddingHorizontal: 5, height: 40 }}>
                                 <Text style={styles.dateText}>{chargerData.firstName}</Text>
                                 <Text style={styles.dateText}>{chargerData.lastName}</Text>
@@ -123,8 +125,8 @@ export default function SplitIdScreen() {
                     <CustomCard>
                         <View style={{ display: 'flex', height: 60, backgroundColor: '#FFFFF', flexDirection: 'row', flexGrow: 1 }}>
                             <View style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: '#FFFFFF', width: '100%' }}>
-                                <Text style={{ fontSize: 18, fontFamily: 'Montserrat_400Regular', flexWrap: 'wrap', marginBottom: 10 }}>{groupData.name}</Text>
-                                {"totalCharge" in groupData && (
+                                <Text style={{ fontSize: 18, fontFamily: 'Montserrat_400Regular', flexWrap: 'wrap', marginBottom: 10 }}>{groupData ? groupData.name : "Exited"}</Text>
+                                {groupData && "totalCharge" in groupData && (
                                     <View style={{ height: 15, width: '100%', borderRadius: 10, backgroundColor: '#F4F4F6', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start' }}>
                                         <View style={{ backgroundColor: '#E0D7FD', borderRadius: 10, width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 5)}%`, height: 13 }} />
                                     </View>
@@ -137,7 +139,7 @@ export default function SplitIdScreen() {
                                 return (
                                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }} key={charge.debitUserId}>
                                         <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
-                                            <UserIcon size={40} firstName={charge.userData.firstName} lastName={charge.userData.lastName} userId={charge.debitUserId} />
+                                            <UserIcon size={40} userId={charge.debitUserId} />
                                             <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'flex-start', marginLeft: 5 }}>
                                                 <Text style={styles.dateText}>{charge.userData.firstName}</Text>
                                                 <Text style={styles.dateText}>{charge.userData.lastName}</Text>
@@ -159,7 +161,7 @@ export default function SplitIdScreen() {
                         <View style={styles.separator} />
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }}>
                             <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
-                                <UserIcon size={40} firstName={chargerData.firstName} lastName={chargerData.lastName} userId={data.charger} />
+                                <UserIcon size={40} userId={data.charger} />
                                 <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'flex-start', marginLeft: 5 }}>
                                     <Text style={styles.dateText}>{chargerData.firstName}</Text>
                                     <Text style={styles.dateText}>{chargerData.lastName}</Text>

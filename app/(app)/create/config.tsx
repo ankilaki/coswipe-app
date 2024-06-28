@@ -5,6 +5,7 @@ import GroupCard from '@/components/GroupCard';
 import GroupSelectModal from '@/components/GroupSelectModal';
 import LoadingModal from '@/components/LoadingModal';
 import UserIcon from '@/components/UserIcon';
+import { getUser } from '@/store/cache';
 import { useCreateStore, useDataStore, useUserStore } from '@/store/store';
 import { createCashSplit, getUserData } from '@/util/apiFunctions';
 import { Feather } from '@expo/vector-icons';
@@ -16,7 +17,7 @@ import { ScrollView, TouchableOpacity, View, StyleSheet, Text, TextInput, } from
 export default function ConfigScreen() {
     const [groupId, setConfig] = useCreateStore((state: any) => [state.groupId, state.setConfig])
     const [userId, token] = useUserStore((state: any) => [state.userId, state.token])
-    const [loading, setLoading] = React.useState(true)
+    const [loading, setLoading] = React.useState(false)
     const members = useDataStore((state: any) => {
         const temp = state.groupData[groupId].members
         return temp.filter((memberId: any) => memberId != userId)
@@ -36,15 +37,17 @@ export default function ConfigScreen() {
 
     React.useEffect(() => {
         async function doEffect() {
-            setLoading(true)
-            const data = []
-            for (const memberId of members) {
-                data.push({
-                    ...await getUserData(memberId, token),
-                    userId: memberId
+            const onLoading = () => setLoading(true)
+            const data = await Promise.all(
+                members.map(async (memberId: string) => {
+                    const userData = await getUser(memberId, token, onLoading);
+                    return {
+                        ...userData,
+                        userId: memberId
+                    };
                 })
-            }
-            setMembersData(data)
+            );
+            setMembersData(data);
             setLoading(false)
 
         }

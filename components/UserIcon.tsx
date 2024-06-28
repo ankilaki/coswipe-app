@@ -2,23 +2,31 @@ import React from 'react'
 import { View, Text, Image } from 'react-native'
 import { useUserStore } from '@/store/store'
 import storage from '@react-native-firebase/storage'
+import { getUser, getUserIconUrl } from '@/store/cache'
 
 type UserIcon = {
     size: number
-    firstName?: string
-    lastName?: string
-    userId?: string
+    userId: string
 }
-export default function UserIcon({ size, firstName, lastName, userId }: UserIcon) {
+export default function UserIcon({ size, userId }: UserIcon) {
 
     const [uri, setUri] = React.useState<string | null>(null)
+    const [firstName, setFirstName] = React.useState<string | null>(null)
+    const [lastName, setLastName] = React.useState<string | null>(null)
+    const token = useUserStore((state: any) => state.token)
 
     React.useEffect(() => {
         async function doEffect() {
             try {
-                const fileRef = storage().ref(`profile_pics/${userId}`)
-                const imageUri = await fileRef.getDownloadURL()
-                setUri(imageUri)
+                if (userId) {
+                    setUri(await getUserIconUrl(userId))
+                }
+                    
+                if (!uri) {
+                    const data = await getUser(userId, token)
+                    setFirstName(data.firstName)
+                    setLastName(data.lastName)
+                }
             } catch (error) {
                 console.log(error)
             }
@@ -30,9 +38,11 @@ export default function UserIcon({ size, firstName, lastName, userId }: UserIcon
     if (uri) {
         return (
             <Image 
-                source={{uri: uri}} 
+                source={{
+                    uri: uri, 
+                }} 
                 style={{height: size, width: size, borderRadius: size}}
-                resizeMode='contain'
+                resizeMode="contain"
             />
         )
     }

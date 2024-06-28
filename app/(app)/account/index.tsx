@@ -24,7 +24,7 @@ export default function AccountsScreen() {
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
                 <TouchableOpacity style={{...styles.itemContainer, marginBottom: 30}} onPress={() => router.navigate('/account/profile')}>
-                    <UserIcon size={40} firstName={userData.firstName} lastName={userData.lastName} userId={userId}/>
+                    <UserIcon size={40} userId={userId}/>
                     <View style={styles.itemDescriptionContainer}>
                         <Text style={styles.itemText}>{`${userData.firstName} ${userData.lastName}`}</Text>
                         <Text style={{...styles.itemText, fontSize: 14}}>{userData.email}</Text>

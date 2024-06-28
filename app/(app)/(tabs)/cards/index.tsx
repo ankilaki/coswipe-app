@@ -26,32 +26,9 @@ export default function CardsScreen() {
     const userData = useUserStore((state: any) => state.userData);
     const token = useUserStore((state: any) => state.token);
     const [itemData, setItemData] = React.useState<any>({});
-    const [loading, setLoading] = React.useState(true);
+    const [loading, setLoading] = React.useState(false);
     const itemDataStore = useDataStore((state: any) => state.itemData)
 
-    React.useEffect(() => {
-
-        async function doEffect() {
-            setLoading(true)
-            const tempItemData: any = {}
-            if (userData.card.length > 0) {
-                for (const card of userData.card) {
-                    await getItemData(card, token).then((data) => {
-                        tempItemData[card] = { ...data, accountType: 'card' }
-                    })
-                }
-            }
-            if (userData.bank) {
-                await getItemData(userData.bank, token).then((data) => {
-                    tempItemData[userData.bank] = { ...data, accountType: 'bank' }
-                })
-            }
-            setItemData(tempItemData)
-            setLoading(false)
-        }
-
-        doEffect()
-    }, [itemDataStore])
 
     if (loading) {
         return (
@@ -64,7 +41,7 @@ export default function CardsScreen() {
     return (
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
-                {userData.card.length == 0 && itemData[userData.bank].accounts.length < 2 && (
+                {userData.card.length == 0 && itemDataStore[userData.bank].accounts.length < 2 && (
                     <View style={styles.sectionContainer}>
                         <Text style={styles.descriptionText}>Add a Card to Start Splitting Your Transactions</Text>
                         <TouchableOpacity onPress={() => router.navigate('/cards/addcardaccount')} style={styles.button}>
@@ -75,9 +52,9 @@ export default function CardsScreen() {
                     </View>
 
                 )}
-                {Object.keys(itemData).map((itemId: string) => {
+                {Object.keys(itemDataStore).map((itemId: string) => {
 
-                    const data = itemData[itemId]
+                    const data = itemDataStore[itemId]
 
                     return (
                         <>

@@ -6,6 +6,7 @@ import { searchUser, sendInvite } from '@/util/apiFunctions';
 import { useDataStore, useUserStore } from '@/store/store';
 import UserIcon from '@/components/UserIcon';
 import LoadingModal from '@/components/LoadingModal';
+import { Feather } from '@expo/vector-icons';
 
 export default function AddMembersScreen() {
 
@@ -27,9 +28,7 @@ export default function AddMembersScreen() {
 
     React.useEffect(() => {
         const delayDebounceFn = setTimeout(async () => {
-            console.log(searchTerm)
             setSearchData(await searchUser(searchTerm, token))
-            console.log(searchData)
         }, 1000)
 
         return () => clearTimeout(delayDebounceFn)
@@ -49,27 +48,43 @@ export default function AddMembersScreen() {
                     />
 
                 </View>
-                <TouchableOpacity
-                    style={{padding: 10, borderRadius: 10, backgroundColor: '#7045F8', justifyContent: 'center', alignItems: 'center'}}
-                    onPress={() => handlePress()}
-                >
-                    <Text style={{fontSize: 16, fontFamily:'Montserrat_500Medium', color: 'white'}}>Done</Text>
-                </TouchableOpacity>
+                {selectedUsers.length > 0 && (
+                    <TouchableOpacity
+                        style={{ padding: 10, borderRadius: 10, backgroundColor: '#7045F8', justifyContent: 'center', alignItems: 'center' }}
+                        onPress={() => handlePress()}
+                    >
+                        <Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium', color: 'white' }}>{"Add"}</Text>
+                    </TouchableOpacity>
+
+                )}
 
             </View>
             <ScrollView contentContainerStyle={styles.infoContainer}>
-                <View style={{ width: '100%', flexWrap: 'wrap', alignItems: 'center', marginVertical: 2 }}>
+                <View style={{ width: '100%', flexWrap: 'wrap', marginVertical: 2, flexDirection: 'row' }}>
                     {selectedUsers.map((user) => (
-                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderRadius: 10, backgroundColor: '#E0D7FD', padding: 5, margin: 5 }} key={user.userId}>
-                            <Text style={{ ...styles.nameText, marginRight: 5 }}>{user.firstName + " " + user.lastName}</Text>
-                            <TouchableOpacity
-                                onPress={() => {
-                                    setSelectedUsers(selectedUsers.filter((item) => item.userId != user.userId))
-                                }}
-                                style={{ height: 20, width: 20, borderRadius: 40, justifyContent: 'center', alignItems: 'center', backgroundColor: "#E0D7FD" }}
-                            >
-                                <Text style={{ fontSize: 18, fontFamily: 'Montserrat_400Regular' }}>X</Text>
-                            </TouchableOpacity>
+                        <View
+                            style={{
+                                shadowColor: 'darkgrey',
+                                shadowOffset: { width: 0, height: 1 },
+                                shadowOpacity: 0.8,
+                                shadowRadius: 1,
+                                backgroundColor: 'transparent',
+                                marginVertical: 5,
+                                marginHorizontal: 5,
+                            }}
+                        >
+                            <View style={{ flexDirection: 'row', alignItems: 'center', borderRadius: 10, backgroundColor: '#FFFFFF', padding: 5, margin: 5 }} key={user.userId}>
+                                <UserIcon size={20} userId={user.userId} />
+                                <Text style={{ ...styles.nameText, marginHorizontal: 5 }}>{user.firstName + " " + user.lastName.substring(0, 1) + "."}</Text>
+                                <TouchableOpacity
+                                    onPress={() => {
+                                        setSelectedUsers(selectedUsers.filter((item) => item.userId != user.userId))
+                                    }}
+                                    style={{ height: 20, width: 20, borderRadius: 40, justifyContent: 'center', alignItems: 'center', backgroundColor: "#ffffff" }}
+                                >
+                                    <Feather name='x' size={20} color={"black"} />
+                                </TouchableOpacity>
+                            </View>
                         </View>
                     ))}
                 </View>
@@ -88,19 +103,19 @@ export default function AddMembersScreen() {
                                     width: '100%',
                                     justifyContent: 'space-between',
                                     overflow: 'hidden',
-                                    marginVertical: 2,
+                                    marginVertical: 10,
                                     borderRadius: 10
                                 }}
                                 key={userId}
                             >
                                 <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', marginRight: 10 }}>
-                                <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={userId} />
+                                    <UserIcon size={40} userId={userId} />
 
                                 </View>
-                                <View style={{justifyContent: 'flex-start', alignItems: 'flex-start', flex: 1}}>
+                                <View style={{ justifyContent: 'flex-start', alignItems: 'flex-start', flex: 1 }}>
                                     <Text style={styles.nameText}>{data.firstName + " " + data.lastName}</Text>
                                     <Text style={styles.nameText}>{data.email}</Text>
-                                    <Text style={styles.nameText}>{data.phone}</Text>
+                                    {/* <Text style={styles.nameText}>{data.phone}</Text> */}
                                 </View>
 
                                 <View style={{ flexDirection: 'row', justifyContent: "flex-end", alignItems: 'center', marginLeft: 10 }}>
@@ -129,7 +144,7 @@ export default function AddMembersScreen() {
 
 
             </ScrollView>
-           <LoadingModal loading={loading}/>
+            <LoadingModal loading={loading} />
         </KeyboardAvoidingView>
     )
 }
@@ -158,6 +173,7 @@ const styles = StyleSheet.create({
         width: '100%',
         fontSize: 18,
         height: 50,
+        fontFamily: 'Montserrat_400Regular'
     },
     infoContainer: {
         flexDirection: 'column',

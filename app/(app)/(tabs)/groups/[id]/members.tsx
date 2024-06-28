@@ -7,11 +7,12 @@ import UserIcon from '@/components/UserIcon';
 import { Feather } from '@expo/vector-icons';
 import LoadingModal from '@/components/LoadingModal';
 import ConfirmDialog from '@/components/modals/ConfirmDialog';
+import { getUser } from '@/store/cache';
 
 export default function GroupsMembersScreen() {
     const { id } = useLocalSearchParams<any>()
 
-    const [loading, setLoading] = React.useState(true)
+    const [loading, setLoading] = React.useState(false)
     const groupData = useDataStore((state: any) => state.groupData[id])
     const token = useUserStore((state: any) => state.token)
     const userId = useUserStore((state: any) => state.userId)
@@ -21,25 +22,22 @@ export default function GroupsMembersScreen() {
 
     React.useEffect(() => {
         async function doEffect() {
-            setLoading(true)
+            const onLoading = () => setLoading(true)
             const temp: any = {}
             await Promise.all(groupData.members.map((member: any) => {
-                return getUserData(member, token).then((data) => {
-                    console.log(data)
+                return getUser(member, token, onLoading).then((data) => {
                     temp[member] = data
                 })
             }))
             setMembersData(temp)
             const temp2: any = {}
             await Promise.all(groupData.invited.map(async (invitedId: any) => {
-                return await getUserData(invitedId, token).then((data) => {
+                return await getUser(invitedId, token, onLoading).then((data) => {
                     temp2[invitedId] = data
                 })
             }))
             setInvitedData(temp2)
             setLoading(false)
-            console.log(membersData)
-            console.log(invitedData)
         }
 
         doEffect()
@@ -59,7 +57,7 @@ export default function GroupsMembersScreen() {
 
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', width: '100%', paddingVertical: 10 }} key={memberId}>
                             <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center' }}>
-                                <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={memberId} />
+                                <UserIcon size={40} userId={memberId} />
                                 <View>
                                     <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.firstName + " " + data.lastName}</Text>
                                 </View>
@@ -106,7 +104,7 @@ export default function GroupsMembersScreen() {
 
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', width: '100%', paddingVertical: 10 }} key={invitedId}>
                             <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', }} >
-                                <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={invitedId} />
+                                <UserIcon size={40} userId={invitedId} />
                                 <View>
                                     <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.firstName}</Text>
                                     <Text style={{ ...styles.subtitleText, marginHorizontal: 10 }}>{data.lastName}</Text>

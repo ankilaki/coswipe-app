@@ -46,8 +46,6 @@ export default function ProfileScreen() {
                 <View style={{ ...styles.sectionContainer, alignItems: 'center' }}>
                     <UserIcon
                         size={150}
-                        firstName={data.firstName}
-                        lastName={data.lastName}
                         userId={userId}
                     />
                     <TouchableOpacity onPress={() => pickImage()} style={styles.button}>

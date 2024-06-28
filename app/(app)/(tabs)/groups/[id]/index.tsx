@@ -8,6 +8,7 @@ import { router } from 'expo-router';
 import UserIcon from '@/components/UserIcon';
 import CustomCard from '@/components/CustomCard';
 import ActionButton from '@/components/ActionButton';
+import { getUser } from '@/store/cache';
 
 
 export default function GroupIdScreen() {
@@ -39,24 +40,9 @@ export default function GroupIdScreen() {
     })
     const groupData = useDataStore((state: any) => state.groupData[id])
     const token = useUserStore((state: any) => state.token)
-    const [membersData, setMembersData] = React.useState<any>({})
-    const [loading, setLoading] = React.useState(true)
+    const [loading, setLoading] = React.useState(false)
     const userId = useUserStore((state: any) => state.userId)
 
-    React.useEffect(() => {
-        async function doEffect() {
-            setLoading(true)
-            const temp: any = {}
-            for (const member of groupData.members) {
-                temp[member] = await getUserData(member, token)
-            }
-            setMembersData(temp)
-            setLoading(false)
-        }
-
-        doEffect()
-
-    }, [])
 
 
     return (
@@ -104,11 +90,10 @@ export default function GroupIdScreen() {
                                         onPress={() => router.push(`/groups/${id}/members`)}
                                     >
                                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', flex: 1, justifyContent: 'space-around' }}>
-                                            {Object.keys(membersData).slice(0, 4).map((member: string) => {
-                                                const data = membersData[member]
+                                            {groupData.members.slice(0, 4).map((member: string) => {
                                                 return (
                                                     <View style={{ justifyContent: 'center', alignItems: 'center', margin: 5 }} key={member}>
-                                                        <UserIcon size={40} firstName={data.firstName} lastName={data.lastName} userId={member} />
+                                                        <UserIcon size={40} userId={member} />
                                                     </View>
                                                 )
                                             })}

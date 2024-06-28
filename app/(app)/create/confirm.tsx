@@ -11,7 +11,8 @@ import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
 import { ScrollView, TouchableOpacity, View, StyleSheet, Text, TextInput, Image, Animated, Easing } from 'react-native';
-import analytics from '@react-native-firebase/analytics'
+import analytics, { FirebaseAnalyticsTypes } from '@react-native-firebase/analytics'
+import { getUser } from '@/store/cache';
 
 
 export default function ConfirmScreen() {
@@ -28,7 +29,7 @@ export default function ConfirmScreen() {
         return ((splitTotal / (createState.config.length + 1))).toFixed(2)
     })
     const [membersData, setMembersData] = React.useState<Array<any>>([])
-    const [loading, setLoading] = React.useState(true)
+    const [loading, setLoading] = React.useState(false)
     const [userId, token] = useUserStore((state: any) => [state.userId, state.token])
     const [success, setSuccess] = React.useState(false)
 
@@ -62,6 +63,10 @@ export default function ConfirmScreen() {
             users: createState.config.length + 1,
             type: createState.type, 
         })
+        await analytics().logPurchase({
+            value: (createState.type == 'card' ? transactionData.amount : createState.amount).toFixed(2),
+            currency: 'usd'
+        })
         setSuccess(true)
         setLoading(false)
         
@@ -78,15 +83,17 @@ export default function ConfirmScreen() {
 
     React.useEffect(() => {
         async function doEffect() {
-            setLoading(true)
-            const data = []
-            for (const member of createState.config) {
-                data.push({
-                    ...await getUserData(member.userId, token),
-                    userId: member.userId
+            const onLoading = () => setLoading(true)
+            const data = await Promise.all(
+                createState.config.map(async (member: any) => {
+                    const userData = await getUser(member.userId, token, onLoading);
+                    return {
+                        ...userData,
+                        userId: member.userId
+                    };
                 })
-            }
-            setMembersData(data)
+            );
+            setMembersData(data);
             setLoading(false)
 
         }
