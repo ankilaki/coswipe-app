@@ -300,6 +300,24 @@ export async function acceptAuthorization(token: string) {
     }
 }
 
+export async function setPushToken(pushToken: string, token: string) {
+    try {
+        const response = await axios.post(API_URL + `/auth/set-push-token`, {
+            pushToken
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
+
+
 export async function transfer(token: string) {
     try {
         const response = await axios.post(API_URL + `/transfer`, {

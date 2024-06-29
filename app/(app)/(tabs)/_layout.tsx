@@ -44,8 +44,6 @@ export default function TabLayout() {
               >
                 <UserIcon
                 size={30}
-                firstName={userData.firstName}
-                lastName={userData.lastName}
                 userId={userId}
               />
               </TouchableOpacity>
