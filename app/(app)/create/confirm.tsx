@@ -16,52 +16,57 @@ import { getUser } from '@/store/cache';
 
 
 export default function ConfirmScreen() {
-    const [createState] = useCreateStore((state: any) => [state])
+    const [createState, setConfig] = useCreateStore((state: any) => [state, state.setConfig])
     const transactionData = useDataStore((state: any) => {
         return state.transactionData[createState.transactionId]
     })
-    const [amount, setAmount] = React.useState(() => {
-        const splitTotal = createState.type == 'card' ? transactionData.amount : createState.amount
-        return ((splitTotal / (createState.config.length + 1)) * createState.config.length).toFixed(2)
-    })
-    const [subAmount, setSubAmount] = React.useState(() => {
-        const splitTotal = createState.type == 'card' ? transactionData.amount : createState.amount
-        return ((splitTotal / (createState.config.length + 1))).toFixed(2)
-    })
+    const [myAmount, setMyAmount] = React.useState(0)
     const [membersData, setMembersData] = React.useState<Array<any>>([])
     const [loading, setLoading] = React.useState(false)
     const [userId, token] = useUserStore((state: any) => [state.userId, state.token])
     const [success, setSuccess] = React.useState(false)
+    const [shares, setShares] = React.useState(() => {
+        type StringNumberObject = {
+            [key: string]: number;
+        };
+        const tempShares: StringNumberObject = {}
+        for (const configItem of createState.config) {
+            tempShares[configItem.userId] = 1
+
+        }
+        tempShares[userId] = 1
+        return tempShares
+    })
 
     async function handlePress() {
         setLoading(true)
         if (createState.type == 'card') {
             await createSplit(
-                createState.groupId, 
-                createState.transactionId, 
-                createState.cardId, 
+                createState.groupId,
+                createState.transactionId,
+                createState.cardId,
                 createState.config,
                 token
             ).then(async () => setSuccess(true))
-            .catch((error) => {
-                alert(error.response.data)
-                console.error(error)
-            })
+                .catch((error) => {
+                    alert(error.response.data)
+                    console.error(error)
+                })
         } else {
             await createCashSplit(
-                createState.groupId, 
-                parseFloat(createState.amount), 
-                createState.title, 
+                createState.groupId,
+                parseFloat(createState.amount),
+                createState.title,
                 createState.config,
                 token
             ).then(() => setSuccess(true))
-            .catch((error) => alert(error.response.data))
+                .catch((error) => alert(error.response.data))
         }
         await analytics().logEvent('create_split', {
             amount: parseFloat(createState.type == 'card' ? transactionData.amount : createState.amount),
             value: (createState.type == 'card' ? transactionData.amount : createState.amount).toFixed(2),
             users: createState.config.length + 1,
-            type: createState.type, 
+            type: createState.type,
         })
         await analytics().logPurchase({
             value: (createState.type == 'card' ? transactionData.amount : createState.amount).toFixed(2),
@@ -69,7 +74,7 @@ export default function ConfirmScreen() {
         })
         setSuccess(true)
         setLoading(false)
-        
+
     }
 
     React.useEffect(() => {
@@ -98,8 +103,42 @@ export default function ConfirmScreen() {
 
         }
         doEffect()
-        console.log(createState)
     }, [])
+
+    React.useEffect(() => {
+
+        const totalShares = Object.values(shares).reduce((sum, value: number) => {
+            return value + sum
+        })
+        const splitTotal = createState.type == 'card' ? transactionData.amount : createState.amount
+        let amountPerShare = splitTotal / totalShares;
+
+
+        const numberString = amountPerShare.toString();
+        const decimalIndex = numberString.indexOf('.');
+        if (decimalIndex === -1) {
+            amountPerShare = parseFloat(numberString);
+        } else {
+            const integerPart = numberString.slice(0, decimalIndex);
+            const decimalPart = numberString.slice(decimalIndex + 1, decimalIndex + 3);
+            amountPerShare = parseFloat(`${integerPart}.${decimalPart}`);
+        }
+
+        let tempConfig = []
+        for (let configItem of createState.config) {
+            tempConfig.push({
+                ...configItem,
+                amount: shares[configItem.userId] * amountPerShare
+            })
+
+        }
+        setConfig(tempConfig)
+
+    }, [shares])
+
+    React.useEffect(() => {
+        console.log(createState.config)
+    }, [createState.config])
 
     if (loading) {
         return (
@@ -109,7 +148,7 @@ export default function ConfirmScreen() {
 
     if (success) {
         return (
-            <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
                 <Text style={{ fontFamily: 'Montserrat_500Medium', fontSize: 40, color: '#7045F8' }}>Success!</Text>
             </View>
         )
@@ -118,8 +157,9 @@ export default function ConfirmScreen() {
     return (
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
-                <View style={{ ...styles.itemContainer, justifyContent: 'center' }}>
-                    <Text style={{ fontFamily: 'Montserrat_600SemiBold', fontSize: 40, color: '#7045F8' }}>{`$${amount}`}</Text>
+                <View style={{ ...styles.itemContainer, justifyContent: 'center', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16 }}>{"You Receive"}</Text>
+                    <Text style={{ fontFamily: 'Montserrat_600SemiBold', fontSize: 40, color: '#7045F8' }}>{`$${createState.config.reduce((sum: number, configItem: any) => sum + configItem.amount, 0)}`}</Text>
 
                 </View>
                 <View style={{ ...styles.itemContainer, flexDirection: 'column' }}>
@@ -164,28 +204,94 @@ export default function ConfirmScreen() {
                     </CustomCard>
 
                 </View>
+
                 <View style={{ ...styles.itemContainer, flexDirection: 'column' }}>
-                    {membersData.map((item: any) => {
+                    <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'flex-start' }}>
+                        <Text style={{ fontFamily: 'Montserrat_500Medium', fontSize: 18 }}>Edit Shares</Text>
+
+                    </View>
+
+                    {membersData.length > 1 && createState.config.map((item: any) => {
 
                         const memberId = item.userId;
+                        const memberData = membersData.filter((obj) => obj.userId == item.userId)[0]
 
                         return (
                             <View style={{ width: '100%', alignItems: 'center', padding: 15, flexDirection: 'row', marginVertical: 10 }} key={memberId}>
                                 <UserIcon userId={memberId} size={30} />
-                                <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{`${item.firstName} ${item.lastName.charAt(0)}.`}</Text>
+                                <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{`${memberData?.firstName} ${memberData?.lastName.charAt(0)}.`}</Text>
                                 <View style={{ flex: 1, flexDirection: 'row-reverse' }}>
-                                    <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{`- $${subAmount}`}</Text>
+                                    <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{`$${item.amount}`}</Text>
+                                </View>
+                                <View style={{ flexDirection: 'row', marginLeft: 20, alignItems: 'center' }}>
+                                    <TouchableOpacity
+                                        style={{ borderRadius: 100, backgroundColor: '#F4F4F6', padding: 5 }}
+                                        onPress={() => {
+                                            const tempShares = { ...shares }
+                                            tempShares[memberId] = tempShares[memberId] + 1
+                                            setShares(tempShares)
+                                        }}
+                                    >
+                                        <Feather name='plus' size={20} color={"black"} />
+                                    </TouchableOpacity>
+                                    <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginHorizontal: 10 }}>{shares[memberId]}</Text>
+                                    <TouchableOpacity
+                                        style={{ borderRadius: 100, backgroundColor: '#F4F4F6', padding: 5 }}
+                                        onPress={() => {
+                                            if (shares[memberId] > 1) {
+                                                const tempShares = { ...shares }
+                                                tempShares[memberId] = tempShares[memberId] - 1
+                                                setShares(tempShares)
+                                            }
+
+                                        }}
+                                    >
+                                        <Feather name='minus' size={20} color={"black"} />
+                                    </TouchableOpacity>
                                 </View>
                             </View>
                         )
 
                     })}
+                    <View style={{ width: '100%', alignItems: 'center', padding: 15, flexDirection: 'row', marginVertical: 10 }} key={userId}>
+                        <UserIcon userId={userId} size={30} />
+                        <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{`You`}</Text>
+                        <View style={{ flex: 1, flexDirection: 'row-reverse' }}>
+                            <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{`$${((createState.type == 'card' ? transactionData.amount : createState.amount) - createState.config.reduce((sum: number, configItem: any) => sum + configItem.amount, 0)).toFixed(2)}`}</Text>
+                        </View>
+                        <View style={{ flexDirection: 'row', marginLeft: 20, alignItems: 'center' }}>
+                            <TouchableOpacity
+                                style={{ borderRadius: 100, backgroundColor: '#F4F4F6', padding: 5 }}
+                                onPress={() => {
+                                    const tempShares = { ...shares }
+                                    tempShares[userId] = tempShares[userId] + 1
+                                    setShares(tempShares)
+                                }}
+                            >
+                                <Feather name='plus' size={20} color={"black"} />
+                            </TouchableOpacity>
+                            <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginHorizontal: 10 }}>{shares[userId]}</Text>
+                            <TouchableOpacity
+                                style={{ borderRadius: 100, backgroundColor: '#F4F4F6', padding: 5 }}
+                                onPress={() => {
+                                    if (shares[userId] > 1) {
+                                        const tempShares = { ...shares }
+                                        tempShares[userId] = tempShares[userId] - 1
+                                        setShares(tempShares)
+                                    }
+
+                                }}
+                            >
+                                <Feather name='minus' size={20} color={"black"} />
+                            </TouchableOpacity>
+                        </View>
+                    </View>
                 </View>
 
 
             </ScrollView>
             <View style={styles.footerContainer}>
-                <ActionButton label={'Split'} onPress={handlePress}/>
+                <ActionButton label={'Split'} onPress={handlePress} />
 
             </View>
 
