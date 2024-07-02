@@ -82,6 +82,7 @@ export default function SplitIdScreen() {
                     }
                 })))
             }
+            console.log(chargeesData)
 
             if (!(data.groupId in allGroupData)) {
                 setLoading(true)
@@ -206,7 +207,7 @@ export default function SplitIdScreen() {
                                 <Feather name='info' size={24} color={'black'} />
                                 <View style={{ flex: 1 }}>
                                     <Text style={{ fontFamily: 'Montserrat_400Regular', marginLeft: 10 }}>
-                                        {`This split was undone by ${data.undo.userId == data.charger ? chargerData.firstName : (chargeesData.filter((obj: any) => obj.debitUserId == data.undo.userId)[0] as any).userData.firstName} on ${(new Date(data.undo.timestamp)).toDateString()}`}
+                                        {`This split was undone by ${data.undo.userId == data.charger ? chargerData?.firstName : (chargeesData.filter((obj: any) => obj.debitUserId == data.undo.userId)[0] as any)?.userData.firstName} on ${(new Date(data.undo.timestamp)).toDateString()}`}
                                     </Text>
 
                                 </View>
