@@ -211,7 +211,7 @@ export default function ConfirmScreen() {
 
                     </View>
 
-                    {membersData.length > 1 && createState.config.map((item: any) => {
+                    {membersData.length > 0 && createState.config.map((item: any) => {
 
                         const memberId = item.userId;
                         const memberData = membersData.filter((obj) => obj.userId == item.userId)[0]
