@@ -16,14 +16,14 @@ export default function SplitsScreen() {
     React.useEffect(() => {
         if (splitData) {
             const formatted = Object.keys(splitData).map((splitId) => {
-              return {
-                splitId,
-                ...splitData[splitId]
-              }
+                return {
+                    splitId,
+                    ...splitData[splitId]
+                }
             })
             formatted.sort((a: any, b: any) => b.timestamp - a.timestamp)
             setFormattedSplitData(formatted)
-          }
+        }
     }, [splitData])
 
     return (
@@ -74,7 +74,12 @@ export default function SplitsScreen() {
                                 </View>
                                 <View style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF', flexGrow: 1, alignItems: 'flex-end', marginRight: 10 }}>
                                     <Text style={{ fontSize: 16, fontFamily: 'Montserrat_500Medium' }}>{'$' + parseFloat(item.amount).toFixed(2)}</Text>
-                                    <Text style={{ fontSize: 16, fontFamily: 'Montserrat_400Regular', color: color }}>{amount}</Text>
+                                    {item.undo ? (
+                                        <Text style={{ fontSize: 16, fontFamily: 'Montserrat_400Regular', color: 'black' }}>{"Undone"}</Text>
+                                    ) : (
+                                        <Text style={{ fontSize: 16, fontFamily: 'Montserrat_400Regular', color: color }}>{amount}</Text>
+                                    )}
+
                                 </View>
                             </View>
 

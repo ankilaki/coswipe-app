@@ -4,13 +4,15 @@ import { useLocalSearchParams } from 'expo-router';
 import { useDataStore, useUserStore } from '@/store/store';
 import MapView, { Marker } from 'react-native-maps';
 import { router } from 'expo-router';
-import { getGroupData, getUserData } from '@/util/apiFunctions';
+import { getGroupData, getUserData, undoSplit } from '@/util/apiFunctions';
 import { Float } from 'react-native/Libraries/Types/CodegenTypes';
 import CustomCard from '@/components/CustomCard';
 import UserIcon from '@/components/UserIcon';
 import { Feather } from '@expo/vector-icons';
 import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 import { getUser } from '@/store/cache';
+import ActionButton from '@/components/ActionButton';
+import ConfirmDialog from '@/components/modals/ConfirmDialog';
 
 
 export default function SplitIdScreen() {
@@ -26,6 +28,42 @@ export default function SplitIdScreen() {
     const [chargeesData, setChargeesData] = React.useState<Array<Object>>([])
     const [loading, setLoading] = React.useState(false)
     const [groupData, setGroupData] = React.useState(cacheGroupData)
+    const [undoConfirmVisible, setUndoConfirmVisible] = React.useState(false)
+    const [undo, setUndo] = React.useState(() => {
+        if (data.undo) {
+
+            return {
+                undoable: false,
+                message: "This Split has already been undone."
+            }
+        }
+
+        const now = new Date();
+        const past48Hours = new Date(now.getTime() - (48 * 60 * 60 * 1000));
+        const givenDate = new Date(data.timestamp);
+        const within48hours = givenDate >= past48Hours && givenDate <= now;
+
+        if (userId == data.charger) {
+            return {
+                undoable: true
+            }
+        } else if (data.chargees.includes(userId) && within48hours && !groupData.owner.includes(userId)) {
+            const timeLeft = ((now.valueOf() - data.timestamp) / 1000 / 60 / 60).toFixed(0)
+            return {
+                undoable: true,
+                message: `${timeLeft} hours left to Undo.`
+            }
+        } else if (groupData && groupData.active && groupData.owner.includes(userId)) {
+            return {
+                undoable: true,
+                message: "You will be able to undo this transaction as long as the group is active."
+            }
+        }
+
+        return {
+            undoable: false
+        }
+    })
 
     React.useEffect(() => {
         async function doEffect() {
@@ -33,7 +71,7 @@ export default function SplitIdScreen() {
             if (data.charger == userId) {
                 setChargerData(userData)
             } else {
-                setChargerData(await getUser(data.charger, token, onLoading ))
+                setChargerData(await getUser(data.charger, token, onLoading))
             }
 
             if (data.chargees.length > 0) {
@@ -56,23 +94,63 @@ export default function SplitIdScreen() {
 
     }, [])
 
+    React.useEffect(() => {
+        if (data.undo) {
+
+            setUndo({
+                undoable: false,
+                message: "This Split has already been undone."
+            })
+        } else {
+
+            const now = new Date();
+            const past48Hours = new Date(now.getTime() - (48 * 60 * 60 * 1000));
+            const givenDate = new Date(data.timestamp);
+            const within48hours = givenDate >= past48Hours && givenDate <= now;
+
+            if (userId == data.charger) {
+                setUndo({
+                    undoable: true
+                })
+            } else if (data.chargees.includes(userId) && within48hours && !groupData.owner.includes(userId)) {
+                const timeLeft = ((now.valueOf() - data.timestamp) / 1000 / 60 / 60).toFixed(0)
+                setUndo({
+                    undoable: true,
+                    message: `${timeLeft} hours left to Undo.`
+                })
+            } else if (groupData && groupData.active && groupData.owner.includes(userId)) {
+                setUndo({
+                    undoable: true,
+                    message: "You will be able to undo this transaction as long as the group is active."
+                })
+            } else {
+                setUndo({
+                    undoable: false
+                })
+            }
+        }
+
+
+
+    }, [data])
+
 
     return (
         <View style={styles.container}>
             <CustomSafeAreaView style={styles.header}>
-            {data.transactionData.logo_url || data.transactionData.personal_finance_category_icon_url ? (
-                        <Image
+                {data.transactionData.logo_url || data.transactionData.personal_finance_category_icon_url ? (
+                    <Image
                         style={{ height: 50, width: 50, margin: 10, borderRadius: 10 }}
                         source={{
-                          uri: data.transactionData.logo_url ? data.transactionData.logo_url : data.transactionData.personal_finance_category_icon_url
+                            uri: data.transactionData.logo_url ? data.transactionData.logo_url : data.transactionData.personal_finance_category_icon_url
                         }}
-                      />
-                      ): (
-                        <View style={{height: 50, width: 50, justifyContent: 'center', alignItems: 'center', margin: 10}}>
-                          <Feather name='dollar-sign' size={40} color='black'/>
-                        </View>
-                        
-                      )}
+                    />
+                ) : (
+                    <View style={{ height: 50, width: 50, justifyContent: 'center', alignItems: 'center', margin: 10 }}>
+                        <Feather name='dollar-sign' size={40} color='black' />
+                    </View>
+
+                )}
                 <View style={styles.titleContainer}>
                     <Text style={styles.subtitleText}>{data.transactionData.category[data.transactionData.category.length - 1].toUpperCase()}</Text>
                     <Text style={styles.titleText}>{data.transactionData.name}</Text>
@@ -122,6 +200,21 @@ export default function SplitIdScreen() {
 
                         )}
                     </CustomCard>
+                    {data.undo && (
+                        <CustomCard>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', width: '100%' }}>
+                                <Feather name='info' size={24} color={'black'} />
+                                <View style={{ flex: 1 }}>
+                                    <Text style={{ fontFamily: 'Montserrat_400Regular', marginLeft: 10 }}>
+                                        {`This split was undone by ${data.undo.userId == data.charger ? chargerData.firstName : (chargeesData.filter((obj: any) => obj.debitUserId == data.undo.userId)[0] as any).userData.firstName} on ${(new Date(data.undo.timestamp)).toDateString()}`}
+                                    </Text>
+
+                                </View>
+
+                            </View>
+
+                        </CustomCard>
+                    )}
                     <CustomCard>
                         <View style={{ display: 'flex', height: 60, backgroundColor: '#FFFFF', flexDirection: 'row', flexGrow: 1 }}>
                             <View style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: '#FFFFFF', width: '100%' }}>
@@ -178,7 +271,39 @@ export default function SplitIdScreen() {
                         </View>
 
                     </CustomCard>
+                    <View style={{ width: '100%', alignItems: 'center' }}>
+                        {undo.undoable && (
+                            <>
+                                <ActionButton
+                                    label="Undo"
+                                    soft
+                                    onPress={async () => {
+                                        setUndoConfirmVisible(true)
+                                    }}
+                                    disabled={!undo.undoable}
+                                />
+                                {undo.message && (
+                                    <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 12, width: 280, textAlign: 'center' }}>{undo.message}</Text>
+                                )}
+                            </>
+                        )}
 
+
+
+
+                    </View>
+
+                    <ConfirmDialog
+                        title='Are you sure you want to undo this split?'
+                        onConfirm={async () => {
+                            setUndoConfirmVisible(false)
+                            setLoading(true)
+                            await undoSplit(id, token).catch((error) => console.error(error))
+                            setLoading(false)
+                        }}
+                        onCancel={() => setUndoConfirmVisible(false)}
+                        visible={undoConfirmVisible}
+                    />
                 </ScrollView>
             )}
 

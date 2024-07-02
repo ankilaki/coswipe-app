@@ -347,3 +347,18 @@ export async function refreshCard(cardId: string, token: string) {
         throw error
     }
 }
+
+export async function undoSplit(splitId: string, token: string) {
+    try {
+        await axios.post(API_URL + `/splits/${splitId}/undo`, {
+        }, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}

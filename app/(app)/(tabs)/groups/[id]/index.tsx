@@ -110,7 +110,7 @@ export default function GroupIdScreen() {
                                 <View style={{ width: '100%', justifyContent: 'center', alignItems: 'center', }}>
                                     <View style={{ flexDirection: 'row', width: '100%' }}>
                                         <View style={{ flexDirection: 'row-reverse', minWidth: `${Math.max(groupData.totalCharge / groupData.limit * 100, 10)}%` }}>
-                                            <Text style={styles.descriptionText} numberOfLines={1}>{'$' + groupData.totalCharge}</Text>
+                                            <Text style={styles.descriptionText} numberOfLines={1}>{'$' + groupData.totalCharge.toFixed(2)}</Text>
                                         </View>
 
                                     </View>
@@ -182,8 +182,13 @@ export default function GroupIdScreen() {
                                         </View>
 
                                         <View style={{ flexDirection: 'row', justifyContent: "flex-end", alignItems: 'center', width: 100 }}>
-                                            <Text style={{ ...styles.splitText, marginRight: 5 }}>{"$" + split.amount}</Text>
-                                            
+                                            {split.undo ? (
+                                                <Text style={{ ...styles.splitText, marginRight: 5 }}>{"Undone"}</Text>
+                                            ) : (
+                                                <Text style={{ ...styles.splitText, marginRight: 5 }}>{"$" + split.amount}</Text>
+                                            )}
+
+
                                         </View>
 
                                     </TouchableOpacity>

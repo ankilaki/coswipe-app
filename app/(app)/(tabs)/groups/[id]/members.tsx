@@ -86,7 +86,7 @@ export default function GroupsMembersScreen() {
 
                     )
                 })}
-                {Object.keys(invitedData).length > 1 && (
+                {Object.keys(invitedData).length > 0 && (
                     <>
                         <View style={{ display: 'flex', width: '100%', marginTop: 20 }}>
                             <Text style={{ fontSize: 20, fontFamily: "Montserrat_700Bold" }}>Invited</Text>
