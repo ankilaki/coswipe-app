@@ -128,17 +128,13 @@ export default function ConfirmScreen() {
         for (let configItem of createState.config) {
             tempConfig.push({
                 ...configItem,
-                amount: shares[configItem.userId] * amountPerShare
+                amount: parseFloat((shares[configItem.userId] * amountPerShare).toFixed(2))
             })
 
         }
         setConfig(tempConfig)
 
     }, [shares])
-
-    React.useEffect(() => {
-        console.log(createState.config)
-    }, [createState.config])
 
     if (loading) {
         return (
@@ -159,7 +155,7 @@ export default function ConfirmScreen() {
             <ScrollView contentContainerStyle={styles.scrollContainer}>
                 <View style={{ ...styles.itemContainer, justifyContent: 'center', flexDirection: 'column' }}>
                     <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16 }}>{"You Receive"}</Text>
-                    <Text style={{ fontFamily: 'Montserrat_600SemiBold', fontSize: 40, color: '#7045F8' }}>{`$${createState.config.reduce((sum: number, configItem: any) => sum + configItem.amount, 0)}`}</Text>
+                    <Text style={{ fontFamily: 'Montserrat_600SemiBold', fontSize: 40, color: '#7045F8' }}>{`$${(createState.config.reduce((sum: number, configItem: any) => sum + configItem.amount, 0)).toFixed(2)}`}</Text>
 
                 </View>
                 <View style={{ ...styles.itemContainer, flexDirection: 'column' }}>

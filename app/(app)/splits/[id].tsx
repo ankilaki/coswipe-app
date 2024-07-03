@@ -153,7 +153,7 @@ export default function SplitIdScreen() {
 
                 )}
                 <View style={styles.titleContainer}>
-                    <Text style={styles.subtitleText}>{data.transactionData.category[data.transactionData.category.length - 1].toUpperCase()}</Text>
+                    <Text style={styles.subtitleText}>{data.transactionData.category && data.transactionData.category[data.transactionData.category.length - 1].toUpperCase()}</Text>
                     <Text style={styles.titleText}>{data.transactionData.name}</Text>
                 </View>
             </CustomSafeAreaView>
