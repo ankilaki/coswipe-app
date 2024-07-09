@@ -17,11 +17,7 @@ export default function SplitsLayout() {
                 headerTitleStyle: {
                     fontFamily: 'Montserrat_400Regular'
                 },
-            }} />
-            <Stack.Screen name="[id]" options={{
-                title: "Id",
-                headerShown: false,
-            }} />  
+            }} /> 
         </Stack>
     )
 }

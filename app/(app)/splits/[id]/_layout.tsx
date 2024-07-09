@@ -1,0 +1,24 @@
+import React from 'react';
+import { View, Text, TouchableOpacity, Platform } from 'react-native';
+import { Stack, router, useLocalSearchParams } from 'expo-router';
+import { useDataStore, useUserStore } from '@/store/store';
+import { Feather } from '@expo/vector-icons';
+
+export default function SplitIdLayout() {
+    const { id } = useLocalSearchParams<any>()
+    const userId = useUserStore((state: any) => state.userId)
+    const data = useDataStore((state: any) => state.splitData[id])
+    return (
+        <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="index" options={{
+                headerShown: true,
+                headerTitle: () => (<Text style={{ fontSize: 20, fontFamily: "Montserrat_600SemiBold" }}>{data.transactionData.name.substring(0, 20)}</Text>),
+                headerLeft: Platform.OS == 'ios'? () => (
+                    <TouchableOpacity onPress={() => router.back()}>
+                        <Feather name="chevron-left" size={24} color="black"></Feather>
+                    </TouchableOpacity>
+                ) : undefined,
+            }} />
+        </Stack>
+    )
+}

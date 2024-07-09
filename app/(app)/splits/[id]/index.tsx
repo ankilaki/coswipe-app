@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image, ScrollView, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, Image, ScrollView, ActivityIndicator, Platform } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useDataStore, useUserStore } from '@/store/store';
 import MapView, { Marker } from 'react-native-maps';
@@ -56,7 +56,7 @@ export default function SplitIdScreen() {
         } else if (groupData && groupData.active && groupData.owner.includes(userId)) {
             return {
                 undoable: true,
-                message: "You will be able to undo this transaction as long as the group is active."
+                message: "Admins will be able to undo this split as long as the group is active."
             }
         }
 
@@ -122,7 +122,7 @@ export default function SplitIdScreen() {
             } else if (groupData && groupData.active && groupData.owner.includes(userId)) {
                 setUndo({
                     undoable: true,
-                    message: "You will be able to undo this transaction as long as the group is active."
+                    message: "Admins will be able to undo this split as long as the group is active."
                 })
             } else {
                 setUndo({
@@ -135,73 +135,126 @@ export default function SplitIdScreen() {
 
     }, [data])
 
+    function GenerateYourShareCard() {
+        if (data.charger == userId) {
+            return (
+                <CustomCard>
+                    <Text style={{ fontFamily: 'Montserrat_400Regular' }}>{"You Received"}</Text>
+                    <Text style={{ fontSize: 32, fontFamily: 'Montserrat_500Medium', color: '#7045F8' }}>
+                        {'+$' + (data.charges.reduce((sum: Float, val: any) => sum + parseFloat(val.amount), 0))}
+                    </Text>
+
+                </CustomCard>
+
+            )
+        } else if (data.charges.map((charge: any) => charge.debitUserId).includes(userId)) {
+            const chargeData = data.charges.filter((charge: any) => charge.debitUserId == userId)[0]
+
+            return (
+                <CustomCard>
+                    <Text style={{ fontFamily: 'Montserrat_400Regular' }}>{"You Paid"}</Text>
+                    <Text style={{ fontSize: 32, fontFamily: 'Montserrat_500Medium', marginBottom: 5 }}>
+                        {'$' + (chargeData.amount).toFixed(2)}
+                    </Text>
+                    <Text style={{ fontFamily: "Montserrat_400Regular" }}>{`Through your ${chargeData.transactionMethod == 'balance' ? "CoSwipe Balance" : "Bank Account"}`}</Text>
+
+                </CustomCard>
+            )
+        }
+    }
+
 
     return (
         <View style={styles.container}>
-            <CustomSafeAreaView style={styles.header}>
-                {data.transactionData.logo_url || data.transactionData.personal_finance_category_icon_url ? (
-                    <Image
-                        style={{ height: 50, width: 50, margin: 10, borderRadius: 10 }}
-                        source={{
-                            uri: data.transactionData.logo_url ? data.transactionData.logo_url : data.transactionData.personal_finance_category_icon_url
-                        }}
-                    />
-                ) : (
-                    <View style={{ height: 50, width: 50, justifyContent: 'center', alignItems: 'center', margin: 10 }}>
-                        <Feather name='dollar-sign' size={40} color='black' />
-                    </View>
-
-                )}
-                <View style={styles.titleContainer}>
-                    <Text style={styles.subtitleText}>{data.transactionData.category && data.transactionData.category[data.transactionData.category.length - 1].toUpperCase()}</Text>
-                    <Text style={styles.titleText}>{data.transactionData.name}</Text>
-                </View>
-            </CustomSafeAreaView>
             {loading ? (
                 <View style={{ ...styles.infoContainer, alignItems: 'center', flex: 1 }}>
                     <ActivityIndicator size="large" color="#7045F8" />
                 </View>
             ) : (
                 <ScrollView contentContainerStyle={styles.infoContainer}>
-                    <CustomCard borderless>
-                        <View style={styles.detailsHeaderContainer}>
-                            <UserIcon size={40} userId={data.charger} />
-                            <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'flex-start', flex: 1, paddingHorizontal: 5, height: 40 }}>
-                                <Text style={styles.dateText}>{chargerData.firstName}</Text>
-                                <Text style={styles.dateText}>{chargerData.lastName}</Text>
+                    <CustomCard>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', width: `100%` }}>
+                            <UserIcon userId={data.charger} size={24} />
+                            <Text style={{ ...styles.infoText, marginLeft: 10 }}>{chargerData && `${chargerData.firstName} ${chargerData.lastName}`}</Text>
+                            <View style={{ flex: 1, flexDirection: 'row-reverse', alignItems: 'center' }}>
+                                <Text style={styles.infoText}>{`${(new Date(data.timestamp)).toDateString()}`}</Text>
+
                             </View>
-                            <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-                                <Text style={styles.dateText}>{data.transactionData.date}</Text>
-                                <Text style={styles.amountText}>{'$' + parseFloat(data.amount).toFixed(2)}</Text>
-                            </View>
+
 
                         </View>
-                        {data.transactionData.location && data.transactionData.location.lat !== null && (
-                            <View style={styles.mapContainer}>
-                                <MapView
-                                    style={styles.map}
-                                    pitchEnabled={false}
-                                    rotateEnabled={false}
-                                    scrollEnabled={false}
-                                    zoomEnabled={false}
-                                    initialRegion={{
-                                        latitude: data.transactionData.location.lat,
-                                        longitude: data.transactionData.location.lon,
-                                        latitudeDelta: 0.0005,
-                                        longitudeDelta: 0.005,
-                                    }}
-                                >
-                                    <Marker
-                                        coordinate={{ latitude: data.transactionData.location.lat, longitude: data.transactionData.location.lon }}
-                                        title={data.transactionData.name}
+                    </CustomCard>
+                    <CustomCard borderless>
+
+
+
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', flex: 1, padding: 15, marginTop: 5 }}>
+                            <View style={{ justifyContent: 'center' }}>
+                                {data.transactionData.logo_url || data.transactionData.personal_finance_category_icon_url ? (
+                                    <Image
+                                        style={{ height: 50, width: 50, borderRadius: 10 }}
+                                        source={{
+                                            uri: data.transactionData.logo_url ? data.transactionData.logo_url : data.transactionData.personal_finance_category_icon_url
+                                        }}
                                     />
-                                </MapView>
+                                ) : (
+                                    <View style={{ height: 40, width: 40, justifyContent: 'center', alignItems: 'flex-start' }}>
+                                        <Feather name='dollar-sign' size={40} color='black' />
+                                    </View>
+
+                                )}
 
                             </View>
 
-                        )}
+                            <View style={{ flex: 1 }}>
+                                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginLeft: 10 }}>
+                                    <Text style={styles.subtitleText}>{data.transactionData.category && data.transactionData.category[data.transactionData.category.length - 1].toUpperCase()}</Text>
+                                    <Text style={styles.dateText}>{data.transactionData.date}</Text>
+                                </View>
+                                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginLeft: 10 }}>
+                                    <View style={{ flex: 1 }}>
+                                        <Text style={styles.titleText}>{data.transactionData.name}</Text>
+
+                                    </View>
+                                    <View style={{ justifyContent: 'flex-end', alignItems: 'flex-end' }}>
+                                        <Text style={styles.amountText}>{'$' + parseFloat(data.amount).toFixed(2)}</Text>
+
+                                    </View>
+
+                                </View>
+
+                            </View>
+
+                            {Platform.OS == 'ios' && data.transactionData.location && data.transactionData.location.lat !== null && (
+                                <View style={styles.mapContainer}>
+                                    <MapView
+                                        style={styles.map}
+                                        pitchEnabled={false}
+                                        rotateEnabled={false}
+                                        scrollEnabled={false}
+                                        zoomEnabled={false}
+                                        initialRegion={{
+                                            latitude: data.transactionData.location.lat,
+                                            longitude: data.transactionData.location.lon,
+                                            latitudeDelta: 0.0005,
+                                            longitudeDelta: 0.005,
+                                        }}
+                                    >
+                                        <Marker
+                                            coordinate={{ latitude: data.transactionData.location.lat, longitude: data.transactionData.location.lon }}
+                                            title={data.transactionData.name}
+                                        />
+                                    </MapView>
+
+                                </View>
+
+                            )}
+
+
+                        </View>
+
                     </CustomCard>
-                    {data.undo && (
+                    {data.undo ? (
                         <CustomCard>
                             <View style={{ flexDirection: 'row', alignItems: 'center', width: '100%' }}>
                                 <Feather name='info' size={24} color={'black'} />
@@ -215,11 +268,13 @@ export default function SplitIdScreen() {
                             </View>
 
                         </CustomCard>
+                    ) : (
+                        <GenerateYourShareCard />
                     )}
                     <CustomCard>
-                        <View style={{ display: 'flex', height: 60, backgroundColor: '#FFFFF', flexDirection: 'row', flexGrow: 1 }}>
+                        <View style={{ display: 'flex', backgroundColor: '#FFFFF', flexDirection: 'row', flexGrow: 1 }}>
                             <View style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: '#FFFFFF', width: '100%' }}>
-                                <Text style={{ fontSize: 18, fontFamily: 'Montserrat_400Regular', flexWrap: 'wrap', marginBottom: 10 }}>{groupData ? groupData.name : "Exited"}</Text>
+                                <Text style={{ fontSize: 16, fontFamily: 'Montserrat_400Regular', flexWrap: 'wrap', marginBottom: groupData && "totalCharge" in groupData ? 10 : 0 }}>{groupData ? groupData.name : "Exited"}</Text>
                                 {groupData && "totalCharge" in groupData && (
                                     <View style={{ height: 15, width: '100%', borderRadius: 10, backgroundColor: '#F4F4F6', padding: 2, display: 'flex', flexDirection: 'row', justifyContent: 'flex-start' }}>
                                         <View style={{ backgroundColor: '#E0D7FD', borderRadius: 10, width: `${Math.max(groupData.totalCharge / groupData.limit * 100, 5)}%`, height: 13 }} />
@@ -228,48 +283,54 @@ export default function SplitIdScreen() {
 
                             </View>
                         </View>
+
+                    </CustomCard>
+                    <CustomCard>
+                        <View style={{ width: '100%', flexDirection: 'row' }}>
+                            <Text style={{ fontFamily: 'Montserrat_500Medium', fontSize: 18 }}>Shares</Text>
+                        </View>
+
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', flex: 1, marginVertical: 10 }}>
-                            {chargeesData.map((charge: any) => {
+                            <View style={styles.separator} />
+
+                            {chargeesData && chargeesData.map((charge: any) => {
                                 return (
-                                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }} key={charge.debitUserId}>
-                                        <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
-                                            <UserIcon size={40} userId={charge.debitUserId} />
-                                            <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'flex-start', marginLeft: 5 }}>
-                                                <Text style={styles.dateText}>{charge.userData.firstName}</Text>
-                                                <Text style={styles.dateText}>{charge.userData.lastName}</Text>
+                                    <>
+                                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }} key={charge.debitUserId}>
+                                            <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
+                                                <UserIcon size={24} userId={charge.debitUserId} />
+                                                <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'flex-start', marginLeft: 10 }}>
+                                                    <Text style={styles.infoText}>{charge.userData.firstName + " " + charge.userData.lastName}</Text>
+                                                </View>
+
                                             </View>
 
+                                            <Text style={styles.infoText}>{'$' + charge.amount}</Text>
+
                                         </View>
-
-                                        <Text style={{
-                                            color: 'black',
-                                            fontSize: 18,
-                                            fontFamily: 'Montserrat_400Regular'
-                                        }}>{'-$' + charge.amount}</Text>
-
-                                    </View>
+                                        <View style={styles.separator} />
+                                    </>
                                 )
                             })}
+                            <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }}>
+                                <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
+                                    <UserIcon size={24} userId={data.charger} />
+                                    <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'flex-start', marginLeft: 10 }}>
+                                        <Text style={styles.infoText}>{chargerData.firstName + " " + chargerData.lastName}</Text>
+                                    </View>
 
-                        </View>
-                        <View style={styles.separator} />
-                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginVertical: 10 }}>
-                            <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
-                                <UserIcon size={40} userId={data.charger} />
-                                <View style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'flex-start', marginLeft: 5 }}>
-                                    <Text style={styles.dateText}>{chargerData.firstName}</Text>
-                                    <Text style={styles.dateText}>{chargerData.lastName}</Text>
                                 </View>
 
+                                <Text style={styles.infoText}>{'$' + (data.amount - data.charges.reduce((sum: Float, val: any) => sum + parseFloat(val.amount), 0)).toFixed(2)}</Text>
+
+                            </View>
+                            <View style={styles.separator} />
+                            <View style={{ flexDirection: 'row', justifyContent: 'flex-end', width: '100%', marginVertical: 10 }}>
+                                <Text style={styles.infoText}>Total: <Text style={{ fontFamily: 'Montserrat_600SemiBold' }}>{"$" + data.amount.toFixed(2)}</Text></Text>
                             </View>
 
-                            <Text style={{
-                                color: 'black',
-                                fontSize: 18,
-                                fontFamily: 'Montserrat_400Regular'
-                            }}>{'+$' + data.charges.reduce((sum: Float, val: any) => sum + parseFloat(val.amount), 0)}</Text>
-
                         </View>
+
 
                     </CustomCard>
                     <View style={{ width: '100%', alignItems: 'center' }}>
@@ -440,5 +501,9 @@ const styles = StyleSheet.create({
         width: '100%',
         backgroundColor: '#E3E3E3'
     },
+    infoText: {
+        fontFamily: 'Montserrat_400Regular',
+        fontSize: 16,
+    }
 
 })

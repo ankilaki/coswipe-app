@@ -50,7 +50,7 @@ export default function UserIcon({ size, userId }: UserIcon) {
     if (firstName && lastName) {
         return (
             <View style={{ height: size, width: size, borderRadius: size, backgroundColor: '#E0D7FD', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                <Text style={{color: 'black',fontSize: 16, fontFamily: 'Montserrat_700Bold'}}>{firstName.charAt(0).toUpperCase() + lastName.charAt(0).toUpperCase()}</Text>
+                <Text style={{color: 'black',fontSize: size * 1 / 2 , fontFamily: 'Montserrat_700Bold'}}>{firstName.charAt(0).toUpperCase() + lastName.charAt(0).toUpperCase()}</Text>
             </View>
         )
     }
