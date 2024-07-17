@@ -11,6 +11,7 @@ export default function SplitIdLayout() {
         <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="index" options={{
                 headerShown: true,
+                title: 'Splits',
                 headerTitle: () => {
                     const data = useDataStore((state: any) => state.splitData[id])
                     if (data) {

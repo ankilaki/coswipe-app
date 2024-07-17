@@ -296,10 +296,6 @@ export default function TabOneScreen() {
             )}
 
           </CustomCard>
-          <TouchableOpacity onPress={() => router.navigate("/splits/lajsdflkajsdflkj")}>
-            <Text>Test</Text>
-          </TouchableOpacity>
-
 
 
         </View>
