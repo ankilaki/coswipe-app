@@ -102,6 +102,10 @@ export default function AuthenticatedAppLayout() {
         if (userId) {
             const unsubAppState = AppState.addEventListener('change', nextAppState => {
                 if (nextAppState == 'active') {
+                    const state: any = useAppUtilStore.getState()
+                    if (state.unsubscribeToData) {
+                        state.unsubscribeToData()
+                    }
                     const currentUser = auth().currentUser
                     if (currentUser) {
                         currentUser.getIdToken(true).then((newToken) => {
@@ -111,9 +115,6 @@ export default function AuthenticatedAppLayout() {
 
                     }
 
-                } else {
-                    const state: any = useAppUtilStore.getState()
-                    state.unsubscribeToData()
                 }
             })
             setRenewConnections(true)

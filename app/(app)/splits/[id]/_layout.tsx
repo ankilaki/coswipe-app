@@ -13,8 +13,15 @@ export default function SplitIdLayout() {
             <Stack.Screen name="index" options={{
                 headerShown: true,
                 headerTitle: () => (<Text style={{ fontSize: 20, fontFamily: "Montserrat_600SemiBold" }}>{data.transactionData.name.substring(0, 20)}</Text>),
-                headerLeft: Platform.OS == 'ios'? () => (
-                    <TouchableOpacity onPress={() => router.back()}>
+                headerLeft: Platform.OS == 'ios' ? () => (
+                    <TouchableOpacity onPress={() => {
+                        if (router.canGoBack()) {
+                            router.back()
+                        } else {
+                            router.navigate("/")
+                        }
+                        
+                    }}>
                         <Feather name="chevron-left" size={24} color="black"></Feather>
                     </TouchableOpacity>
                 ) : undefined,

@@ -69,7 +69,7 @@ export default function ConfirmScreen() {
             type: createState.type,
         })
         await analytics().logPurchase({
-            value: (createState.type == 'card' ? transactionData.amount : createState.amount).toFixed(2),
+            value: createState.type == 'card' ? transactionData.amount : createState.amount,
             currency: 'usd'
         })
         setSuccess(true)
