@@ -13,9 +13,24 @@ import CustomSafeAreaView from '@/components/CustomSafeAreaView';
 import { getUser } from '@/store/cache';
 import ActionButton from '@/components/ActionButton';
 import ConfirmDialog from '@/components/modals/ConfirmDialog';
+import LoadingModal from '@/components/LoadingModal';
+
+export default function SplitIdScreenWrapper() {
+    const { id } = useLocalSearchParams<any>()
+
+    const data = useDataStore((state: any) => state.splitData[id])
+    console.log(id)
+    console.log(data)
+
+    if (data && data.groupId) {
+        return <SplitIdScreen/>
+    } else {
+        return <LoadingModal loading={true}/>
+    }
 
 
-export default function SplitIdScreen() {
+}
+function SplitIdScreen() {
     const { id } = useLocalSearchParams<any>()
 
     const data = useDataStore((state: any) => state.splitData[id])

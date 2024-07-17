@@ -6,7 +6,6 @@ export async function signInUser(email:string, password:string) {
     await auth().signInWithEmailAndPassword(email, password)
         .then(user => {
             if (user) {
-                console.log(user)
                 router.replace("/")
             }
         }).catch(error => {

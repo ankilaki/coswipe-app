@@ -22,7 +22,6 @@ export default function GroupsScreen() {
                 })
             }))
             setInvitedData(tempInvitedData)
-            console.log(invitedData)
         }
 
         doEffect()

@@ -86,7 +86,6 @@ export default function AuthenticatedAppLayout() {
                 try {
 
                     const data = await getItemData(userData.bank, token)
-                    console.log(data)
                     setBankData(data)
 
                 } catch (error) {

@@ -7,12 +7,16 @@ import { Feather } from '@expo/vector-icons';
 export default function SplitIdLayout() {
     const { id } = useLocalSearchParams<any>()
     const userId = useUserStore((state: any) => state.userId)
-    const data = useDataStore((state: any) => state.splitData[id])
     return (
         <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="index" options={{
                 headerShown: true,
-                headerTitle: () => (<Text style={{ fontSize: 20, fontFamily: "Montserrat_600SemiBold" }}>{data.transactionData.name.substring(0, 20)}</Text>),
+                headerTitle: () => {
+                    const data = useDataStore((state: any) => state.splitData[id])
+                    if (data) {
+                        return (<Text style={{ fontSize: 20, fontFamily: "Montserrat_600SemiBold" }}>{data ? data.transactionData.name.substring(0, 20) : ""}</Text>)
+                    }  
+                },
                 headerLeft: Platform.OS == 'ios' ? () => (
                     <TouchableOpacity onPress={() => {
                         if (router.canGoBack()) {
