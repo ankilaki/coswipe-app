@@ -182,7 +182,7 @@ export default function TabOneScreen() {
                 let color = 'black'
                 if (userId == item.charger) {
                   const sum = item.charges.reduce((total: number, charge: any) => total + parseFloat(charge.amount), 0)
-                  amount = `+$${sum}`
+                  amount = `+$${sum.toFixed(2)}`
                   color = 'green'
                 } else {
 

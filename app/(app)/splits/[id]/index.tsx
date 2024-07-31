@@ -156,7 +156,7 @@ function SplitIdScreen() {
                 <CustomCard>
                     <Text style={{ fontFamily: 'Montserrat_400Regular' }}>{"You Received"}</Text>
                     <Text style={{ fontSize: 32, fontFamily: 'Montserrat_500Medium', color: '#7045F8' }}>
-                        {'+$' + (data.charges.reduce((sum: Float, val: any) => sum + parseFloat(val.amount), 0))}
+                        {'+$' + (data.charges.reduce((sum: Float, val: any) => sum + parseFloat(val.amount), 0)).toFixed(2)}
                     </Text>
 
                 </CustomCard>
