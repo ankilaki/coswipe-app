@@ -129,9 +129,6 @@ const styles = StyleSheet.create({
         flexDirection: 'column',
         padding: 20,
         alignItems: 'center',
-        flex: 1,
-        flexGrow: 1,
-        width: '100%',
         backgroundColor: '#FFFFFF'
     },
     footerContainer: {
