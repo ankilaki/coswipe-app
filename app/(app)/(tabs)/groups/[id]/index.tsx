@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, Image, ScrollView, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useDataStore, useUserStore } from '@/store/store';
-import { deactivateGroup, getUserData, leaveGroup } from '@/util/apiFunctions';
+import { deactivateGroup, getSplit, getUserData, leaveGroup } from '@/util/apiFunctions';
 import { AntDesign, Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import UserIcon from '@/components/UserIcon';
@@ -14,34 +14,71 @@ import { getUser } from '@/store/cache';
 export default function GroupIdScreen() {
     const { id } = useLocalSearchParams<any>()
 
-    const [splitData, dataWithHeaders] = useDataStore((state: any) => {
+    const groupData = useDataStore((state: any) => state.groupData[id])
+    const allSplitData = useDataStore((state: any) => state.splitData)
+    const [splitData, setSplitData] = useDataStore((state: any) => {
         const filteredData: any = {}
         for (const splitId of Object.keys(state.splitData)) {
             if (state.splitData[splitId].groupId == id) {
                 filteredData[splitId] = { ...state.splitData[splitId], splitId }
             }
         }
-
-        const sortedData = Object.values(filteredData).sort((a: any, b: any) => b.timestamp - a.timestamp)
-        const dataAndHeaders: Array<Object> = []
-        let currentMonth: null | string = null
-        sortedData.forEach((item: any) => {
-            const date = new Date(item.timestamp)
-            const month = date.toLocaleString('default', { month: 'long' });
-            const year = date.getFullYear()
-            if (month !== currentMonth) {
-                dataAndHeaders.push({ type: 'header', month: `${month} ${year}`, first: currentMonth == null });
-                currentMonth = month;
-            }
-            dataAndHeaders.push({ type: 'item', ...item });
-        })
-
-        return [filteredData, dataAndHeaders]
+        return [filteredData, state.setSplitData]
     })
-    const groupData = useDataStore((state: any) => state.groupData[id])
+    
     const token = useUserStore((state: any) => state.token)
     const [loading, setLoading] = React.useState(false)
+    const [dataWithHeaders, setDataWithHeaders] = React.useState<Object[]>(() => {
+        const sortedData = Object.values(splitData).sort((a: any, b: any) => b.timestamp - a.timestamp)
+            const dataAndHeaders: Array<Object> = []
+            let currentMonth: null | string = null
+            sortedData.forEach((item: any) => {
+                const date = new Date(item.timestamp)
+                const month = date.toLocaleString('default', { month: 'long' });
+                const year = date.getFullYear()
+                if (month !== currentMonth) {
+                    dataAndHeaders.push({ type: 'header', month: `${month} ${year}`, first: currentMonth == null });
+                    currentMonth = month;
+                }
+                dataAndHeaders.push({ type: 'item', ...item });
+            })
+            return dataAndHeaders
+
+    })
     const userId = useUserStore((state: any) => state.userId)
+
+    React.useEffect(() => {
+        async function doEffect(){
+
+            for (const splitId of groupData.splits) {
+                if (!(splitId in allSplitData)) {
+                    const newSplitData = await getSplit(splitId, token)
+                    splitData[splitId] = {...newSplitData, splitId}
+                    allSplitData[splitId] = newSplitData
+                }
+            }
+            setSplitData(allSplitData)
+    
+            const sortedData = Object.values(splitData).sort((a: any, b: any) => b.timestamp - a.timestamp)
+            const dataAndHeaders: Array<Object> = []
+            let currentMonth: null | string = null
+            sortedData.forEach((item: any) => {
+                const date = new Date(item.timestamp)
+                const month = date.toLocaleString('default', { month: 'long' });
+                const year = date.getFullYear()
+                if (month !== currentMonth) {
+                    dataAndHeaders.push({ type: 'header', month: `${month} ${year}`, first: currentMonth == null });
+                    currentMonth = month;
+                }
+                dataAndHeaders.push({ type: 'item', ...item });
+            })
+            setDataWithHeaders(dataAndHeaders)
+
+
+        }
+        doEffect()
+        
+    }, [])
 
 
 
@@ -157,7 +194,7 @@ export default function GroupIdScreen() {
                                             height: 60
                                         }}
                                         key={split.splitId}
-                                        onPress={() => router.push(`/splits/${split.splitId}`)}
+                                        onPress={() => router.navigate(`/splits/${split.splitId}`)}
                                     >
                                         <View style={{ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', flex: 1, marginRight: 5 }}>
                                             {split.transactionData.logo_url || split.transactionData.personal_finance_category_icon_url ? (

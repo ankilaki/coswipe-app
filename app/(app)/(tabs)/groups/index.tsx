@@ -4,6 +4,7 @@ import { useDataStore, useUserStore } from '@/store/store';
 import { router } from 'expo-router';
 import { cancelInvite, getGroupData, joinGroup } from '@/util/apiFunctions';
 import CustomCard from '@/components/CustomCard';
+import { Feather } from '@expo/vector-icons';
 
 export default function GroupsScreen() {
 
@@ -30,7 +31,7 @@ export default function GroupsScreen() {
     return (
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.groupContainer}>
-            {Object.keys(groupData).filter((groupId) => groupData[groupId].active).length < 1 && (
+                {Object.keys(groupData).filter((groupId) => groupData[groupId].active).length < 1 && (
                     <View style={styles.sectionContainer}>
                         <Text style={styles.descriptionText}>Create a Group to start splitting transactions</Text>
                         <TouchableOpacity onPress={() => router.navigate('/groups/create')} style={styles.button}>
@@ -112,19 +113,18 @@ export default function GroupsScreen() {
                         />
                     )
                 })}
-                <View style={{ width: '100%', marginBottom: 5, marginTop: 40 }}>
-                    <Text style={{ fontSize: 18, fontFamily: "Montserrat_600SemiBold" }}>Archived</Text>
-                </View>
-                {Object.keys(groupData).filter((groupId) => !groupData[groupId].active).map((groupId) => {
+                <CustomCard borderless>
+                    <TouchableOpacity
+                        style={{width: '100%', flexDirection: 'row', justifyContent: 'space-between', padding: 10}}
+                        onPress={() => router.navigate('/groups/archived')}
+                    >
+                        <Text style={{ fontSize: 18, fontFamily: "Montserrat_400Regular"}}>
+                            Archived
+                        </Text>
+                        <Feather name='chevron-right' size={24} color={'black'}/>
 
-                    return (
-                        <GroupCard
-                            key={groupId}
-                            id={groupId}
-                            onPress={() => router.push(`/groups/${groupId}/`)}
-                        />
-                    )
-                })}
+                    </TouchableOpacity>
+                </CustomCard>
 
             </ScrollView>
         </View>
@@ -184,7 +184,6 @@ const styles = StyleSheet.create({
     },
 
     groupContainer: {
-        flex: 1,
         flexDirection: 'column',
         backgroundColor: '#F4F4F6',
         paddingHorizontal: 25,

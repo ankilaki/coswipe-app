@@ -23,9 +23,9 @@ export default function SplitIdScreenWrapper() {
     console.log(data)
 
     if (data && data.groupId) {
-        return <SplitIdScreen/>
+        return <SplitIdScreen />
     } else {
-        return <LoadingModal loading={true}/>
+        return <LoadingModal loading={true} />
     }
 
 
@@ -239,34 +239,34 @@ function SplitIdScreen() {
                                 </View>
 
                             </View>
-
-                            {Platform.OS == 'ios' && data.transactionData.location && data.transactionData.location.lat !== null && (
-                                <View style={styles.mapContainer}>
-                                    <MapView
-                                        style={styles.map}
-                                        pitchEnabled={false}
-                                        rotateEnabled={false}
-                                        scrollEnabled={false}
-                                        zoomEnabled={false}
-                                        initialRegion={{
-                                            latitude: data.transactionData.location.lat,
-                                            longitude: data.transactionData.location.lon,
-                                            latitudeDelta: 0.0005,
-                                            longitudeDelta: 0.005,
-                                        }}
-                                    >
-                                        <Marker
-                                            coordinate={{ latitude: data.transactionData.location.lat, longitude: data.transactionData.location.lon }}
-                                            title={data.transactionData.name}
-                                        />
-                                    </MapView>
-
-                                </View>
-
-                            )}
-
-
                         </View>
+                        {Platform.OS == 'ios' && data.transactionData.location && data.transactionData.location.lat !== null && (
+                            <View style={styles.mapContainer}>
+                                <MapView
+                                    style={styles.map}
+                                    pitchEnabled={false}
+                                    rotateEnabled={false}
+                                    scrollEnabled={false}
+                                    zoomEnabled={false}
+                                    initialRegion={{
+                                        latitude: data.transactionData.location.lat,
+                                        longitude: data.transactionData.location.lon,
+                                        latitudeDelta: 0.0005,
+                                        longitudeDelta: 0.005,
+                                    }}
+                                >
+                                    <Marker
+                                        coordinate={{ latitude: data.transactionData.location.lat, longitude: data.transactionData.location.lon }}
+                                        title={data.transactionData.name}
+                                    />
+                                </MapView>
+
+                            </View>
+
+                        )}
+
+
+
 
                     </CustomCard>
                     {data.undo ? (

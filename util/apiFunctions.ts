@@ -361,3 +361,17 @@ export async function undoSplit(splitId: string, token: string) {
         throw error
     }
 }
+
+export async function getSplit(splitId: string, token: string) {
+    try {
+        const response = await axios.get(API_URL + `/splits/${splitId}`, {
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        return response.data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}

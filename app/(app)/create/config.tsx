@@ -66,6 +66,28 @@ export default function ConfigScreen() {
             <ScrollView contentContainerStyle={styles.scrollContainer}>
                 <View style={styles.itemContainer}>
                     <Text style={styles.itemHeaderText}>Select Users</Text>
+                    <View
+                        style={{
+                            shadowColor: 'darkgrey',
+                            shadowOffset: { width: 0, height: 1 },
+                            shadowOpacity: 0.8,
+                            shadowRadius: 1,
+                            backgroundColor: 'transparent',
+                        }}
+                    >
+                        <TouchableOpacity
+                            style={{ padding: 5, paddingHorizontal: 10, backgroundColor: users.length > 0 ? '#E0D7FD' : '#FFFFFF', borderRadius: 10 }}
+                            onPress={() => {
+                                if (users.length == 0) {
+                                    setUsers(members)
+                                } else {
+                                    setUsers([])
+                                } 
+                            }}
+                        >
+                            <Text style={{fontSize: 16, fontFamily: 'Montserrat_400Regular'}}>{`${users.length} Selected`}</Text>
+                        </TouchableOpacity>
+                    </View>
                 </View>
                 <View style={{ ...styles.itemContainer, flexDirection: 'column' }}>
                     {membersData.map((data: any) => {
@@ -140,7 +162,7 @@ const styles = StyleSheet.create({
     itemContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'flex-start',
+        justifyContent: 'space-between',
         paddingVertical: 10,
         borderRadius: 10,
         width: '100%'
