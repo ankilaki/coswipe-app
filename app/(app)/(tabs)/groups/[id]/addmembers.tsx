@@ -44,7 +44,7 @@ export default function AddMembersScreen() {
                     <TextInput
                         style={styles.input}
                         onChangeText={(s: any) => setSearchTerm(s)}
-                        placeholder='Search a Name, Email, or Phone Number'
+                        placeholder='Enter an Email'
                     />
 
                 </View>
