@@ -15,9 +15,6 @@
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": false,
-      "infoPlist": {
-        "UIUserInterfaceStyle": "Light"
-      },
       "googleServicesFile": "./GoogleService-Info.plist",
       "bundleIdentifier": "net.coswipe.app",
       "config": {},
