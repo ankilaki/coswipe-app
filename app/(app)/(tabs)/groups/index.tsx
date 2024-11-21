@@ -135,6 +135,10 @@ function GroupCard(props: any) {
 
     const item = useDataStore((state: any) => state.groupData[props.id])
 
+    if (!item) {
+        return null
+    }
+
     return (
         <CustomCard borderless>
             <TouchableOpacity

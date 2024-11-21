@@ -18,7 +18,10 @@
       "googleServicesFile": "./GoogleService-Info.plist",
       "bundleIdentifier": "net.coswipe.app",
       "config": {},
-      "associatedDomains": ["applinks:coswipe.net"]
+      "associatedDomains": ["applinks:coswipe.net"], 
+      "privacyManifests": {
+        "NSPrivacyTracking": false
+      }
     },
     "android": {
       "adaptiveIcon": {

@@ -247,7 +247,7 @@ export default function GroupIdScreen() {
                                     <ActionButton label='Leave' soft={true} onPress={async () => {
                                         setLoading(true)
                                         await leaveGroup(id, token)
-                                        router.navigate('/groups/')
+                                        router.navigate('/groups')
                                         setLoading(false)
                                     }} />
                                 )}
