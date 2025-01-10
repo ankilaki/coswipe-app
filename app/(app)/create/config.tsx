@@ -73,10 +73,11 @@ export default function ConfigScreen() {
                             shadowOpacity: 0.8,
                             shadowRadius: 1,
                             backgroundColor: 'transparent',
+
                         }}
                     >
                         <TouchableOpacity
-                            style={{ padding: 5, paddingHorizontal: 10, backgroundColor: users.length > 0 ? '#E0D7FD' : '#FFFFFF', borderRadius: 10 }}
+                            style={{ padding: 5, paddingHorizontal: 10, backgroundColor: users.length > 0 ? '#E0D7FD' : '#FFFFFF', borderRadius: 10, elevation: 1 }}
                             onPress={() => {
                                 if (users.length == 0) {
                                     setUsers(members)
@@ -103,7 +104,8 @@ export default function ConfigScreen() {
                                             width: '100%',
                                             borderRadius: 10,
                                             backgroundColor: users.includes(data.userId) ? '#E0D7FD' : '#FFFFFF',
-                                            flexDirection: 'row'
+                                            flexDirection: 'row',
+                                            elevation: 1
                                         }}
                                         onPress={() => {
                                             if (users.includes(data.userId)) {

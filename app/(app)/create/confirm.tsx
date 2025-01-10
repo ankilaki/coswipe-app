@@ -10,7 +10,7 @@ import { createCashSplit, createSplit, getUserData } from '@/util/apiFunctions';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
-import { ScrollView, TouchableOpacity, View, StyleSheet, Text, TextInput, Image, Animated, Easing } from 'react-native';
+import { ScrollView, TouchableOpacity, View, StyleSheet, Text, TextInput, Image, Animated, Easing, Platform } from 'react-native';
 import analytics, { FirebaseAnalyticsTypes } from '@react-native-firebase/analytics'
 import { getUser } from '@/store/cache';
 
@@ -158,7 +158,7 @@ export default function ConfirmScreen() {
                     <CustomCard>
                         {createState.type == 'card' ? (
                             <View
-                                style={{ display: 'flex', height: 60, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden' }}
+                                style={{ display: 'flex', height: 60, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden', elevation: 1 }}
                             >
                                 <Image
                                     style={{ height: 40, width: 40, marginHorizontal: 10, borderRadius: 10 }}
@@ -181,7 +181,7 @@ export default function ConfirmScreen() {
 
                         ) : (
                             <View
-                                style={{ display: 'flex', width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden', justifyContent: 'space-between' }}
+                                style={{ display: 'flex', width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden', justifyContent: 'space-between', elevation: 1, padding: Platform.OS == 'android' ? 10 : 0 }}
                             >
                                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                                     <Feather name='dollar-sign' size={24} color={'black'} />
@@ -213,7 +213,7 @@ export default function ConfirmScreen() {
                                 <UserIcon userId={memberId} size={30} />
                                 <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{`${memberData?.firstName} ${memberData?.lastName.charAt(0)}.`}</Text>
                                 <View style={{ flex: 1, flexDirection: 'row-reverse' }}>
-                                    <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{`$${item.amount}`}</Text>
+                                    <Text style={{ fontFamily: 'Montserrat_400Regular', fontSize: 16, marginLeft: 10 }}>{`$${parseFloat(item.amount).toFixed(2)}`}</Text>
                                 </View>
                                 <View style={{ flexDirection: 'row', marginLeft: 20, alignItems: 'center' }}>
                                     <TouchableOpacity
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
         flex: 1,
         flexDirection: 'column',
         backgroundColor: '#FFFFFF',
-        paddingBottom: 40
+        paddingBottom: Platform.OS == 'android' ? 0 : 40
     },
     scrollContainer: {
         flexDirection: 'column',
@@ -311,7 +311,8 @@ const styles = StyleSheet.create({
         flexDirection: 'column',
         padding: 20,
         alignItems: 'center',
-        backgroundColor: '#FFFFFF'
+        backgroundColor: '#FFFFFF',
+        elevation: 10
     },
     itemContainer: {
         flexDirection: 'row',

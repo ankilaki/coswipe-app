@@ -69,7 +69,10 @@ export default function AddBankAccount() {
                                 noLoadingState: false,
                                 logLevel: LinkLogLevel.ERROR
                             }}
-                            onSuccess={(success:LinkSuccess) => exchangeToken(success.publicToken, "bank", token, success.metadata)}
+                            onSuccess={(success:LinkSuccess) => {
+                                setLoading(true)
+                                exchangeToken(success.publicToken, "bank", token, success.metadata)
+                            }}
 
                             onExit={(exit:LinkExit) => console.log(exit.error)}
                             

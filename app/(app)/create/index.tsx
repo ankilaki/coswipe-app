@@ -26,7 +26,7 @@ export default function CreateIndex() {
                     <CustomCard borderless>
                         <View style={{ width: '100%', backgroundColor: '#F4F4F6', borderRadius: 10 }}>
                             <TouchableOpacity
-                                style={{ justifyContent: 'flex-start', alignItems: 'center', padding: 15, width: '100%', borderRadius: 10, backgroundColor: 'white', flexDirection: 'row' }}
+                                style={{ justifyContent: 'flex-start', alignItems: 'center', padding: 15, width: '100%', borderRadius: 10, backgroundColor: 'white', flexDirection: 'row', elevation: 1 }}
                                 onPress={() => {
                                     clear()
                                     setType('card')
@@ -43,7 +43,7 @@ export default function CreateIndex() {
                     <CustomCard borderless>
                         <View style={{ width: '100%', backgroundColor: '#F4F4F6', borderRadius: 10 }}>
                             <TouchableOpacity
-                                style={{ justifyContent: 'flex-start', alignItems: 'center', padding: 15, width: '100%', borderRadius: 10, backgroundColor: 'white', flexDirection: 'row' }}
+                                style={{ justifyContent: 'flex-start', alignItems: 'center', padding: 15, width: '100%', borderRadius: 10, backgroundColor: 'white', flexDirection: 'row', elevation: 1 }}
                                 onPress={() => {
                                     clear()
                                     setType('cash')

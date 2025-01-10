@@ -10,7 +10,7 @@ import { createCashSplit } from '@/util/apiFunctions';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
-import { ScrollView, TouchableOpacity, View, StyleSheet, Text, TextInput, } from 'react-native';
+import { ScrollView, TouchableOpacity, View, StyleSheet, Text, TextInput, Platform, } from 'react-native';
 
 
 export default function Cash() {
@@ -46,11 +46,12 @@ export default function Cash() {
                     />
                 </View>
                 <CustomTextInput
-                    placeholder='What is it for?'
+                    placeholder="What's it for?"
                     textContentType={'none'}
                     autoCapitalize='words'
                     onChangeText={(s: string) => setTitle(s)}
                     value={title ? title : undefined}
+                    maxLength={50}
                 />
 
             </ScrollView>
@@ -119,11 +120,12 @@ const styles = StyleSheet.create({
         backgroundColor: '#E3E3E3'
     },
     amountEntry: {
-        padding: 10,
+        padding: Platform.OS == 'android' ? 0 : 10,
         margin: 0,
         fontSize: 36,
         height: 50,
-        fontFamily: 'Montserrat_400Regular'
+        fontFamily: 'Montserrat_400Regular', 
+        minWidth: 30
     },
     groupButton: {
         backgroundColor: '#FBFBFB',

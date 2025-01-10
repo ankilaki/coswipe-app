@@ -13,7 +13,7 @@ export default function GroupCard(props: GroupCardProps) {
 
     return (
         <TouchableOpacity
-            style={{ display: 'flex', height: 60, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden' }}
+            style={{ display: 'flex', height: 60, width: '100%', flexDirection: 'row', borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', overflow: 'hidden', elevation: 1, marginVertical: 5 }}
             onPress={() => props.onPress()}
         >
             <View style={{ display: 'flex', height: '100%', padding: 10, backgroundColor: '#FFFFFF', flexDirection: 'row', flexGrow: 1 }}>

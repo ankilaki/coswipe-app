@@ -222,7 +222,7 @@ export default function GroupIdScreen() {
                                             {split.undo ? (
                                                 <Text style={{ ...styles.splitText, marginRight: 5 }}>{"Undone"}</Text>
                                             ) : (
-                                                <Text style={{ ...styles.splitText, marginRight: 5 }}>{"$" + split.amount}</Text>
+                                                <Text style={{ ...styles.splitText, marginRight: 5 }}>{"$" + parseFloat(split.amount).toFixed(2)}</Text>
                                             )}
 
 
