@@ -70,14 +70,14 @@ export default function Address() {
     }
 
     return (
-        <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}>
+        <KeyboardAvoidingView style={styles.keyboardContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
             <CustomSafeAreaView style={styles.container}>
                 <Feather name='chevron-left' size={24} onPress={() => router.navigate({
                     pathname: '/signup/phone'
                 })} />
             </CustomSafeAreaView>
             <Text style={styles.header}>Address</Text>
-            <ScrollView contentContainerStyle={styles.contentContainer}>
+            <ScrollView contentContainerStyle={styles.contentContainer} keyboardShouldPersistTaps="handled">
                 <CustomTextInput
                     onChangeText={(s: string) => setAddress({ ...address, address1: s })}
                     placeholder='Address Line 1'
