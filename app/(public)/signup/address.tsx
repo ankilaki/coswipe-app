@@ -77,7 +77,8 @@ export default function Address() {
                 })} />
             </CustomSafeAreaView>
             <Text style={styles.header}>Address</Text>
-            <ScrollView contentContainerStyle={styles.contentContainer} keyboardShouldPersistTaps="handled">
+            {/* <ScrollView contentContainerStyle={styles.contentContainer} keyboardShouldPersistTaps="handled"> */}
+            <View style={styles.contentContainer}>
                 <CustomTextInput
                     onChangeText={(s: string) => setAddress({ ...address, address1: s })}
                     placeholder='Address Line 1'
@@ -123,7 +124,8 @@ export default function Address() {
                 />
                 {error.zip && (<View style={{width: 280}}><Text style={styles.errorText}>{error.zip}</Text></View>)}
 
-            </ScrollView>
+            {/* </ScrollView> */}
+            </View>
             <TouchableOpacity style={styles.nextButton} onPress={() => handlePress()} >
                 <Text style={styles.nextText}  >Next</Text>
                 <Feather name='chevron-right' color='#7045F8' size={24} />
